@@ -21,6 +21,9 @@ Last updated: 29 Nov 2026. **Fresh session? Read section 0 first.**
    **The user asked on 29 Nov to test-fire it** (session `cse_013sUuJqjDDPcnSFvi3JQ5DG`, 12:01 PM IST); the user will confirm from Telegram whether it delivered.
    **Unanswered:** does the user get a second copy of each daily report around 5:13 PM? If yes, the routine works and the backup can be paused
    (needs the user's say-so; `update_trigger enabled=false`); if no, keep the backup.
+   **Result 29 Nov: the test-fired routine DELIVERED at 12:02 PM IST** (user's Telegram screenshots: image, plain photo caption, full report in a code block, and the third short
+   WhatsApp-caption block with Copy button, all present). One success is not proof (it delivered 1 Nov, blocked 12 Nov): keep the backup until the user has seen the routine's own
+   scheduled ~5:12 PM copy on several days, then ask before pausing it. Quirk: a report run at midday still prints "5:00 PM IST" in its header and uses the page data of that moment.
 - The session also sends, as self-re-arming one-off `send_later` reminders: the **Sunday weekly wrap** (11:40 UTC; the 29 Nov one is `trig_01NARSUQmCSTtXVpzMwZu88A`;
   each one must re-arm the next Sunday and schedule the coming week's scorecards) and the **evening listing scorecards** (14:00 UTC = 7:30 PM IST, run
   `--mode listing` in the background, NSE's listing date wins). Done: Crystal Crop (26 Nov, +2.21% vs GMP 5.51%), Mahanadi Coalfields (27 Nov, -1.47% vs GMP 0.00%).
