@@ -55,6 +55,8 @@ free route breaks WhatsApp's terms. Telegram plus the short caption (below) stay
 (`trig_01LNsoVNPtXYDjwPG5w2HoNV`). Integris Medtech has no verified dates yet: schedule when it does. **The Sunday weekly-wrap reminder must also schedule the coming week's closing-day reminders
 from the latest daily report (closing dates), next to the listing scorecards.** Tested 29 Nov: the mode runs and, with nothing closing, says so and sends nothing.
 
+**Re-armed 29 Nov (weekly wrap sent, Telegram delivered):** next weekly wrap Sun 6 Dec 11:40 UTC (`trig_01GCvZDPEjCKMoctZ2X2FCNy`). Listing scorecards at 14:00 UTC (7:30 PM IST): 3 Dec Foodlink (`trig_01KZfNmPnVbS7zMs5Y6h9Snz`), 8 Dec Matangi Rubber (`trig_01TbnQqh3niTETV1wQwgybHx`), 9 Dec Swara + Monomark (`trig_01L1sjQKZN5YYZPGRG2KJNRm`), 10 Dec Encube Ethicals (`trig_01FNjb8ndLW9ReNvK9mC5VyM`). Dates are IPOWatch's; NSE's date wins, so check at each wrap.
+
 **Other open user questions:** (a) ~~did the short caption arrive and paste untrimmed~~ **CLOSED 29 Nov by the user** (the 29 Nov routine test-fire delivered all three messages; the user's WhatsApp screenshot showed the full report pasted as a caption, 2,203 characters over the 1,024 limit, which is why the short caption exists; they were given the 3-step use: share the image, paste the LAST short Telegram message as its caption, paste the long message as a normal chat message; the user closed the point); (b) the two-reports-a-day question above; (c) ~~closing-day update~~ answered yes 29 Nov (see above); (d) the narrow name-matching rule
 for names IPOWatch splits across its two pages (SFC Environmental); (e) whether to resend the corrected BLS scorecard (recommended no).
 
