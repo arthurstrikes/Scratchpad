@@ -49,7 +49,7 @@ marketing category Rs0.8631 (+GST, about Rs372 a year); a daily market summary m
 from the sandbox; templates need a fixed format; setup (spare number, business verification) only the user can do. Other free routes are against WhatsApp's terms. **Needs from the user:
 how many recipients and whether a group or individual chats.**
 
-**Other open user questions:** (a) did the short caption arrive and paste untrimmed; (b) the two-reports-a-day question above; (c) a **closing-day update** (`--mode midday`) is
+**Other open user questions:** (a) ~~did the short caption arrive and paste untrimmed~~ **CLOSED 29 Nov by the user** (the 29 Nov routine test-fire delivered all three messages; the user's WhatsApp screenshot showed the full report pasted as a caption, 2,203 characters over the 1,024 limit, which is why the short caption exists; they were given the 3-step use: share the image, paste the LAST short Telegram message as its caption, paste the long message as a normal chat message; the user closed the point); (b) the two-reports-a-day question above; (c) a **closing-day update** (`--mode midday`) is
 NOT scheduled anywhere, it only runs by hand; the user was asked whether to send one on closing days (Foodlink closes 30 Nov) and has not answered; (d) the narrow name-matching rule
 for names IPOWatch splits across its two pages (SFC Environmental); (e) whether to resend the corrected BLS scorecard (recommended no).
 
