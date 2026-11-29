@@ -755,6 +755,11 @@ self-re-arming `send_later` reminders. If the Routine goes silent again, re-enab
 into this session). The Routine is therefore intermittent, not fixed: 1 Nov delivered, 12 Nov blocked. The backup's stored prompt
 still says `~/Scratchpad`; use `/home/user/Scratchpad` (it has the saved reports). If both fire on a day the user gets two reports.
 
+**Save point, 29 Nov 2026: read ROADMAP.md, top block ("STATE OF PLAY"), for the current schedule, reminder ids, GitHub dry-run streak (2 of 3), decisions and open questions.**
+Operational facts that changed since the sections above were written: the built-in GitHub tools are retired, so use `gh api` (REST) for dispatches, PRs and merges;
+the backup session's container is reset from time to time (use `python3 -m pip install -r requirements.txt`, the saved reports come back from the `history` branch by themselves);
+the 12 Nov line saying the backup trigger is "switched back on" is still true on 29 Nov, and the 5:00 PM routine was test-fired on 29 Nov at the user's request.
+
 ## If a scheduled run reports a problem
 
 The run fails closed, so a failure means no report was sent — not a wrong
