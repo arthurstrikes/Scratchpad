@@ -268,7 +268,7 @@ decisions. So:
 
 ## Delivery: Telegram, plus the Claude session as a backup
 
-**Direct WhatsApp delivery was researched on 29 Aug 2026 and declined** - do
+**Direct WhatsApp delivery was researched on 29 Aug 2026 and declined, and scrapped again on 29 Nov 2026 (user) after a second round of cost research** - do
 not rebuild it without a fresh decision from the user:
 
 - WhatsApp has no free, terms-compliant way for software to post into a
@@ -687,6 +687,8 @@ characters, and the full report is 1,500+ even on a quiet day, so pasting it und
 sends a third message, LAST, as a tap-to-copy block: `report.build_caption(ds, whatsapp=True)`, same figures with WhatsApp bold/italic,
 kept to 1,000 characters (lowest-ranked IPOs drop with a "+N more in the image" line). Its failure never fails the delivery. The full
 report is unchanged; the two-message route (image, then the text as a normal message) also still works.
+**Closing-day updates are ON (user, 29 Nov 2026):** `--mode midday` is run at 2:00 PM IST on each closing day by `send_later` reminders in the bound session (ids in ROADMAP.md).
+
 **How the user uses it (closed 29 Nov 2026):** share the image to WhatsApp, paste the LAST (short) Telegram message as its caption, then paste the long message into the chat as a normal
 message. Pasting the long report as a caption fails (WhatsApp shows a negative character counter), which is the mistake the user made on 29 Nov. **Session note:** the 5:05 PM backup trigger and
 the `send_later` reminders are bound to the long-running interactive session, so keep working in THAT session (compact it, do not start a fresh one) or they will fire into nothing.
