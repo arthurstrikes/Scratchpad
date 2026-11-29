@@ -8,7 +8,60 @@ the rules and the technical history; this page holds the plan.
 (done, found, decided, still open). Dated entries, newest first. Nothing here
 is ever deleted, only marked done.
 
-Last updated: 1 Nov 2026. **Fresh session? Read section 0 first.**
+Last updated: 29 Nov 2026. **Fresh session? Read section 0 first.**
+
+### 29 Nov 2026: STATE OF PLAY - save point, read this first (everything below it is history)
+
+**How the daily update reaches the user now.** Two paths, both live:
+1. The **5:05 PM IST backup** trigger `trig_01AnmiV5iED3Xe8jVFkVd7zD` (switched back on 12 Nov) fires into the long-running interactive session, which
+   runs the report by hand: work in `/home/user/Scratchpad` (NOT `~/Scratchpad`), `python3 -m pip install -q -r requirements.txt`, curl-check IPOWatch (200),
+   `python3 -m ipo_watch.run --outdir output > /tmp/runNN.log 2>&1`, send PNG + .txt with SendUserFile, paste the report in a code block, quote the Telegram
+   line, flag odd things. Cross-check a few figures against the saved snapshot in `output/snapshots/` (all 12 days so far matched).
+2. The **5:00 PM routine** `trig_01RLth6vAxrBZNfhHCXmWNDV` (fires about 5:12 PM IST) is intermittent: delivered 1 Nov, blocked by the permission checker 12 Nov.
+   **The user asked on 29 Nov to test-fire it** (session `cse_013sUuJqjDDPcnSFvi3JQ5DG`, 12:01 PM IST); the user will confirm from Telegram whether it delivered.
+   **Unanswered:** does the user get a second copy of each daily report around 5:13 PM? If yes, the routine works and the backup can be paused
+   (needs the user's say-so; `update_trigger enabled=false`); if no, keep the backup.
+- The session also sends, as self-re-arming one-off `send_later` reminders: the **Sunday weekly wrap** (11:40 UTC; the 29 Nov one is `trig_01NARSUQmCSTtXVpzMwZu88A`;
+  each one must re-arm the next Sunday and schedule the coming week's scorecards) and the **evening listing scorecards** (14:00 UTC = 7:30 PM IST, run
+  `--mode listing` in the background, NSE's listing date wins). Done: Crystal Crop (26 Nov, +2.21% vs GMP 5.51%), Mahanadi Coalfields (27 Nov, -1.47% vs GMP 0.00%).
+  **To schedule at the 29 Nov wrap:** Foodlink F&B Holdings lists 3 Dec, Matangi Rubber 8 Dec, Swara Baby Products 9 Dec (IPOWatch dates; NSE wins);
+  Monomark Engineering 9 Dec, Encube Ethicals 10 Dec, Integris Medtech undated.
+- **GitHub dry-run check** (`trig_01P5bUqYnxfojzDfwuMvF7JZ`, Mondays 12:15 UTC): 16 Nov PASS, 23 Nov PASS = **2 of 3**. A third pass on 30 Nov means asking the user
+  (plain words, wait for an explicit yes) about going live: cron lines `30 11 * * *` daily, `30 8 * * *` midday, `55 11 * * *` watchdog, `30 13 * * 1-5` listing,
+  `30 12 * * 0` weekly (UTC), retire the 5:05 PM backup, the user deletes the 5:00 PM routine. New-layout pass rule: log shows `image data check passed`, no
+  403/ABORTED, and the rows read match the page's announced counts (the old "100 subscription rows" rule no longer applies: that page lists only open IPOs).
+  **The built-in GitHub tools were retired in late Nov: use `gh api` (REST only; `gh pr` / GraphQL refused). Dispatch:
+  `gh api -X POST repos/arthurstrikes/Scratchpad/actions/workflows/ipo-watch.yml/dispatches -f ref=main -f 'inputs[send_telegram]=false'`;
+  open a PR with `gh api -X POST repos/.../pulls`, merge with `gh api -X PUT repos/.../pulls/N/merge -f merge_method=squash`.**
+
+**Decisions the user has made (do not undo without asking):**
+- 17 Nov, "let's go with your recommendations": every daily send ends with a third **short WhatsApp caption** message (under 1,000 characters, tap-to-copy), because WhatsApp
+  trims an image caption at 1,024 characters and the full report is longer. The full report is unchanged. **Not yet confirmed by the user that it arrived and pastes untrimmed.**
+- Earlier, still in force: Telegram is the delivery channel (direct WhatsApp automation declined 29 Aug; unofficial libraries and phone automation will not be built);
+  saved reports go to the `history` branch automatically (12 Nov); High GMP flag above 25%; GMP % shown whole from 10%; urgency tags only for closing today/tomorrow;
+  QIB/NII never shown; never guess a number; no investment advice; merge low-risk fixes myself and tell the user.
+
+**Researched, nothing built, waiting on the user (19-20 Nov):** WhatsApp Cloud API cost per recipient per daily message: utility category about Rs0.115 (+18% GST, about Rs50 a year),
+marketing category Rs0.8631 (+GST, about Rs372 a year); a daily market summary may well be classed as marketing; figures are third-party, Meta's own page was not reachable
+from the sandbox; templates need a fixed format; setup (spare number, business verification) only the user can do. Other free routes are against WhatsApp's terms. **Needs from the user:
+how many recipients and whether a group or individual chats.**
+
+**Other open user questions:** (a) did the short caption arrive and paste untrimmed; (b) the two-reports-a-day question above; (c) a **closing-day update** (`--mode midday`) is
+NOT scheduled anywhere, it only runs by hand; the user was asked whether to send one on closing days (Foodlink closes 30 Nov) and has not answered; (d) the narrow name-matching rule
+for names IPOWatch splits across its two pages (SFC Environmental); (e) whether to resend the corrected BLS scorecard (recommended no).
+
+**What went wrong lately (and the lessons):**
+- 18 Nov: nine old listed SME cards on the open-IPO page leaked "could not confirm Mainboard vs SME" notes into the report; closed unknown-board rows are now silent (PR 71).
+- 24 Nov: IPOWatch added a recently-listed table on the GMP page ("List Date", "Issue Price"); its rows were read as live IPOs; the announced-count check stopped the run; fixed, fixture pinned (PR 73).
+- 25 Nov: the GMP table became paged (10 a page) and is served with only page 1; the reader now renders in a browser and clicks through every page (PR 74). Three "could not run"
+  notices reached the user on 25 Nov and one on 24 Nov before the fixes; the user was told to ignore them.
+- 27 Nov: the backup container was reset again (Python add-ons and `output/` gone); `python3 -m pip install -r requirements.txt` then the run restored 120 saved files from the `history` branch by itself.
+  **The routine's and the backup's stored prompts say `pip install` and `~/Scratchpad`: use `python3 -m pip` and `/home/user/Scratchpad`.**
+- Lesson, three times now: IPOWatch changes its pages with no notice; the count check and the layout canary catch it; fix the same day, pin the real page as a fixture, add a test, log it.
+- Weekends: IPOWatch does not refresh subscription figures; the report says so ("Subscription figures are from <date>").
+
+**Daily duties for whoever runs this:** fetch/pull main; curl-check; run; grep the log for `ABORTED`, `LAYOUT CHANGE`, `telegram ->`; compare a few figures with the snapshot; send files; paste the report;
+flag only what is odd; never message the user about a GitHub dry-run FAIL; ask before changing schedules, delivery, published numbers or design. 118 tests pass (`python3 -m pytest tests -q`).
 
 ### 25 Nov 2026: the GMP table became paged and stopped the run again
 IPOWatch tracked 11 IPOs, showing 10 a page; the reader saw 10 and the count check aborted (nothing wrong published, three 'could not run' notices were sent before the fix). Fixed by clicking through every page in the browser (PR 74). Lesson: two IPOWatch layout surprises in two days, both caught by the count check; keep it.
