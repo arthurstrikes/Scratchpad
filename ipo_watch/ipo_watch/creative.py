@@ -18,7 +18,7 @@ import html
 import os
 from typing import Optional
 
-from .config import BRAND_NAME, CHROMIUM_PATH, GMP_HIGHLIGHT_THRESHOLD_PCT, SOURCE_NAME
+from .config import BRAND_INITIAL, BRAND_NAME, CHROMIUM_PATH, GMP_HIGHLIGHT_THRESHOLD_PCT, SOURCE_NAME
 from .fonts import DISPLAY_STACK, FONT_STACK, font_face_css
 from .listing import strip_listings
 from .merge import Dataset, rank_by_gmp
@@ -192,6 +192,8 @@ svg.spark{{display:block;flex:none}}
 .brand{{display:inline-flex;align-items:center;gap:8px;color:var(--ink-3);letter-spacing:3px;
        text-transform:uppercase;font-size:13px;font-weight:500;opacity:.85}}
 .brand svg{{display:block;flex:none}}
+.brand .sig{{font-style:normal;text-transform:none;letter-spacing:.5px;font-size:16px;font-weight:700;
+            color:var(--brand);opacity:.9;margin-left:2px;padding-left:12px;border-left:1px solid var(--line)}}
 .src .stale{{color:var(--warn)}}
 """
 
@@ -281,8 +283,6 @@ def _row(ipo: IPO, idx: int, show_sub: bool, today=None) -> str:
     else:
         if ipo.min_invest_text:
             fields.append(_field("", ipo.min_invest_text, f"{kid}.min", False))
-        if ipo.allotment_text:
-            fields.append(_field("Allot", ipo.allotment_text, f"{kid}.allot", False))
         if ipo.listing_text:
             fields.append(_field("List", ipo.listing_text, f"{kid}.list", False))
 
@@ -291,8 +291,6 @@ def _row(ipo: IPO, idx: int, show_sub: bool, today=None) -> str:
         extra = []
         if ipo.min_invest_text:
             extra.append(_field("", ipo.min_invest_text, f"{kid}.min", False))
-        if ipo.allotment_text:
-            extra.append(_field("Allotment", ipo.allotment_text, f"{kid}.allot", False))
         if ipo.listing_text:
             extra.append(_field("Listing", ipo.listing_text, f"{kid}.list", False))
         if extra:
@@ -318,8 +316,6 @@ def _await_row(ipo: IPO, idx: int) -> str:
               _field("Retail", ipo.retail_text, f"{k}.retail", ipo.retail_sub is None),
               _field("Total", ipo.total_text, f"{k}.total", ipo.total_sub is None)]
     dates = []
-    if ipo.allotment_text:
-        dates.append(_field("Allotment", ipo.allotment_text, f"{k}.allot", False))
     if ipo.listing_text:
         dates.append(_field("Listing", ipo.listing_text, f"{k}.list", False))
     fine = f'<div class="fine">{"".join(dates)}</div>' if dates else ""
@@ -390,7 +386,8 @@ def _brand_html() -> str:
     ring = ("<svg width='15' height='15' viewBox='0 0 100 100' fill='none' stroke='currentColor' stroke-width='9'>"
             "<circle cx='50' cy='50' r='42'/><circle cx='50' cy='50' r='22'/>"
             "<circle cx='50' cy='50' r='7' fill='currentColor' stroke='none'/></svg>")
-    return f'<div class="brand">{ring}<span>{_e(BRAND_NAME)}</span></div>'
+    sig = f'<i class="sig">{_e(BRAND_INITIAL)}</i>' if BRAND_INITIAL else ""
+    return f'<div class="brand">{ring}<span>{_e(BRAND_NAME)}</span>{sig}</div>'
 
 
 def build_html(ds: Dataset, tier: int = 0, strip_rows: Optional[int] = None) -> str:

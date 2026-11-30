@@ -42,8 +42,6 @@ def expected_map(ds: Dataset, strip_rows: Optional[int] = None) -> dict[str, str
                     f"{k}.closed": f"Closed {ipo.close_date.strftime('%d %b')}",
                     f"{k}.price": ipo.price_display,
                     f"{k}.retail": ipo.retail_text, f"{k}.total": ipo.total_text})
-        if ipo.allotment_text:
-            out[f"{k}.allot"] = ipo.allotment_text
         if ipo.listing_text:
             out[f"{k}.list"] = ipo.listing_text
 
@@ -61,8 +59,6 @@ def expected_map(ds: Dataset, strip_rows: Optional[int] = None) -> dict[str, str
             closes = ipo.closes_label(ds.run_date)
             if closes:
                 out[f"{k}.closes"] = closes
-        if ipo.allotment_text:
-            out[f"{k}.allot"] = ipo.allotment_text
         if ipo.listing_text:
             out[f"{k}.list"] = ipo.listing_text
 

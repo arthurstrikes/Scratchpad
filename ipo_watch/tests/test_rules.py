@@ -530,7 +530,7 @@ def test_every_figure_drawn_on_the_image_is_checked_against_the_dataset():
     ds = build_dataset([], [_rich()], D)
     painted = set(re.findall(r'data-verify="([^"]+)"', build_html(ds)))
     assert painted == set(expected_map(ds))
-    assert {"ipo0.trend", "ipo0.min", "ipo0.allot", "ipo0.list"} <= painted
+    assert {"ipo0.trend", "ipo0.min", "ipo0.list"} <= painted and "ipo0.allot" not in painted
 
 
 def test_telegram_failure_notice_is_plain_text_and_scrubs_the_token(monkeypatch):
@@ -1596,16 +1596,16 @@ def test_brand_mark_is_quiet_unverified_and_can_be_switched_off(monkeypatch):
     from ipo_watch import creative
     ds = build_dataset([mk("Alpha Co", Decimal("20"), Decimal("100"), o=D, c=D)], [], D)
     html = creative.build_html(ds)
-    assert 'class="brand"' in html and "Inner Circle" in html
+    assert 'class="brand"' in html and "Inner Circle" in html and ">_mj<" in html
     assert not re.search(r'data-verify="[^"]*brand', html)       # a signature, never a data figure
     monkeypatch.setattr(creative, "BRAND_NAME", "")
     assert 'class="brand"' not in creative.build_html(ds)
 
 
-def test_upcoming_rows_show_allotment_and_listing_dates_in_the_image():
+def test_image_shows_listing_date_only_never_allotment():
     from ipo_watch.creative import build_html
     up = mk("Beta Co", Decimal("20"), Decimal("100"), o=D + timedelta(days=2), c=D + timedelta(days=4))
     up.allotment_date, up.listing_date = D + timedelta(days=7), D + timedelta(days=9)
     ds = build_dataset([up], [], D)
     html = build_html(ds)
-    assert 'data-verify="ipo0.allot"' in html and 'data-verify="ipo0.list"' in html
+    assert 'data-verify="ipo0.list"' in html and ".allot" not in html

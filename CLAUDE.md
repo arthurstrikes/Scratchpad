@@ -694,9 +694,9 @@ report is unchanged; the two-message route (image, then the text as a normal mes
 
 **Leaner delivery + brand mark (30 Nov 2026, user: retire the lengthy content, add a subtle watermark, "decide" the rest).** The daily Telegram delivery is now three messages: the image with a two-line caption
 (`report.build_photo_caption`: date + glance counts), the full report as ONE document `ipo-watch-<date>.txt` (`send_report(..., report_as_file=True)`; open it to copy everything), then the short WhatsApp block LAST
-(unchanged). Midday, weekly and listing messages are unchanged. The image's upcoming rows now also show **Allot** and **List** dates (`ipoN.allot`/`ipoN.list` are data-verify keys for upcoming rows too), and a quiet signature
-sits centred in the footer plus a faint ring watermark in the orange band: `config.BRAND_NAME` (default "Inner Circle", from the house style; env `IPOWATCH_BRAND` changes it, empty switches it off; not a data figure, never verified).
-**The brand wording is a placeholder the user has not confirmed; swap it when they give the exact text or a logo.**
+(unchanged). Midday, weekly and listing messages are unchanged. The image's rows show the **listing date only** (user, 30 Nov: drop Allot; applied to open, upcoming and awaiting rows alike; allotment stays in the text report/file; `ipoN.list` is a data-verify key for upcoming rows too), and a quiet signature
+sits centred in the footer (ring mark, INNER CIRCLE, hairline, the author's initial `_mj` in brand orange) plus a faint ring watermark in the orange band: `config.BRAND_NAME` ("Inner Circle", user-confirmed for now) and `config.BRAND_INITIAL` ("_mj"); env `IPOWATCH_BRAND` / `IPOWATCH_INITIAL` change them, empty hides; not data figures, never verified.
+**The user will share a logo later: swap it in for the ring mark then.**
 
 **How the user uses it (closed 29 Nov 2026):** share the image to WhatsApp, paste the LAST (short) Telegram message as its caption; the long report is now the attached .txt file (open it and copy if wanted; before 30 Nov it was a chat message, to be pasted as a normal message). Pasting the long report as a caption fails (WhatsApp shows a negative character counter), which is the mistake the user made on 29 Nov. **Session note:** the 5:05 PM backup trigger and
 the `send_later` reminders are bound to the long-running interactive session, so keep working in THAT session (compact it, do not start a fresh one) or they will fire into nothing.
