@@ -1,0 +1,101 @@
+*📊 DAILY MAINBOARD IPO WATCH*
+📅 30 Nov 2026 | 5:00 PM IST
+🔎 1 open (1 closes today) · 6 upcoming · 2 above 25% GMP
+
+*🟢 OPEN MAINBOARD IPOs*
+
+*FOODLINK F&B HOLDINGS*
+📅 26 Nov – 30 Nov | ⏰ Closes today
+💰 Price: ₹181–191 | Min ₹14,898 (78 shares)
+👥 Retail: 7.23x (▲ from 4.07x)
+📊 Total: 3.09x (▲ from 1.49x)
+🟢 GMP: ₹1 | *0.52%*
+📈 GMP trend: ▼ ₹2 vs yesterday (₹3 → ₹1)
+🗓️ Allotment: 01 Dec | Listing: 03 Dec
+
+*🔵 UPCOMING MAINBOARD IPOs*
+
+*🔥 MONOMARK ENGINEERING*
+📅 02 Dec – 04 Dec
+💰 Price: ₹60–65 | Min ₹14,625 (225 shares)
+🟢 GMP: ₹17 | *26%*
+📈 GMP trend: ▼ ₹3 vs yesterday (₹20 → ₹17)
+🗓️ Allotment: 07 Dec | Listing: 09 Dec
+
+*🔥 ENCUBE ETHICALS*
+📅 03 Dec – 07 Dec
+💰 Price: ₹625–657 | Min ₹14,454 (22 shares)
+🟢 GMP: ₹167 | *25%*
+📈 GMP trend: ▲ ₹167 vs yesterday (₹0 → ₹167)
+🗓️ Allotment: 08 Dec | Listing: 10 Dec
+
+*MATANGI RUBBER*
+📅 01 Dec – 03 Dec
+💰 Price: ₹163–172 | Min ₹14,964 (87 shares)
+🟢 GMP: ₹29 | *17%*
+📈 GMP trend: ▼ ₹1 vs yesterday (₹30 → ₹29)
+🗓️ Allotment: 04 Dec | Listing: 08 Dec
+
+*INTEGRIS MEDTECH*
+📅 04 Dec – 08 Dec
+💰 Price: ₹450–473 | Min ₹14,663 (31 shares)
+🟢 GMP: ₹70 | *15%*
+📈 GMP trend: ▲ ₹70 vs yesterday (₹0 → ₹70)
+🗓️ Allotment: 09 Dec | Listing: 11 Dec
+
+*SWARA BABY PRODUCTS*
+📅 02 Dec – 04 Dec
+💰 Price: ₹105–111
+🟢 GMP: ₹1 | *0.90%*
+📈 GMP trend: ▼ ₹2 vs yesterday (₹3 → ₹1)
+🗓️ Allotment: 07 Dec | Listing: 09 Dec
+
+*TMC TRANSFORMERS*
+📅 04 Dec – 08 Dec
+💰 Price: Not updated
+🟢 GMP: ₹0 | *Not verified*
+📈 GMP trend: New (first GMP today)
+🗓️ Allotment: 09 Dec | Listing: 11 Dec
+
+*🏁 RECENTLY LISTED*
+
+*MAHANADI COALFIELDS* - listed 27 Nov
+💰 Issue ₹136 → Listed ₹134 | *-1.47%*
+📈 Day 1 close ₹132.50 (-1.12% from open)
+🎯 GMP said ₹0 (0.00%) | Gap -1.47 pts
+
+_Prices from NSE. Gap = actual listing gain minus the GMP % we last reported._
+
+*🏆 CURRENT GMP RANKING*
+
+1. Monomark Engineering — *26%* (₹17) 🔵 ▼ ₹3
+2. Encube Ethicals — *25%* (₹167) 🔵 ▲ ₹167
+3. Matangi Rubber — *17%* (₹29) 🔵 ▼ ₹1
+4. Integris Medtech — *15%* (₹70) 🔵 ▲ ₹70
+5. Swara Baby Products — *0.90%* (₹1) 🔵 ▼ ₹2
+6. Foodlink F&B Holdings — *0.52%* (₹1) 🟢 ▼ ₹2
+7. Tmc Transformers — *Not verified* (₹0) 🔵
+
+🔥 Highest GMP: Monomark Engineering — 26%
+👥 Highest Retail Subscription: Foodlink F&B Holdings — 7.23x
+📊 Highest Total Subscription: Foodlink F&B Holdings — 3.09x
+
+*📊 GMP TRACK RECORD · LAST 25 LISTINGS*
+
+📈 Average listing gain: *+14.6%*
+✅ Opened above issue price: *18 of 25*
+🕘 Average first day (open to close): *-2.1%*
+🎯 GMP accuracy: listed within 10 points of GMP in *13 of 20* (average miss 10.2 pts; GMP was too high in 12)
+_Listing gain = issue price to first-day open, from NSE._
+
+📌 _GMP = Grey Market Premium_
+📈 _GMP % calculated on upper price band_
+🔥 _Flag = GMP above 25%_
+👥 _▲/▼ on subscription = change since our previous update._
+⚠️ _GMP is unofficial and can change before listing._
+Source: IPOWatch
+🕒 Subscription data: 30 Nov 2026 | GMP data: 30 Nov 2026
+
+ℹ️ Data notes:
+• Tmc Transformers: GMP present but no upper price band - GMP % not verifiable
+• Minimum investment not available for: Swara Baby Products, Tmc Transformers (not found on IPOWatch, or did not equal shares x cap price)
