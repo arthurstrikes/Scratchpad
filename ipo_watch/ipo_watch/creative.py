@@ -18,7 +18,7 @@ import html
 import os
 from typing import Optional
 
-from .config import CHROMIUM_PATH, GMP_HIGHLIGHT_THRESHOLD_PCT, SOURCE_NAME
+from .config import BRAND_NAME, CHROMIUM_PATH, GMP_HIGHLIGHT_THRESHOLD_PCT, SOURCE_NAME
 from .fonts import DISPLAY_STACK, FONT_STACK, font_face_css
 from .listing import strip_listings
 from .merge import Dataset, rank_by_gmp
@@ -30,6 +30,10 @@ CARD_W = 1080
 # 4:5 or squarer by stepping through denser layout tiers until it fits.
 MAX_H = 1350
 TIERS = (0, 1, 2, 3)
+
+_RING_SVG = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='5'>"
+             "<circle cx='50' cy='50' r='44'/><circle cx='50' cy='50' r='27'/><circle cx='50' cy='50' r='10' fill='white' stroke='none'/></svg>")
+RING_BG = "url(\"data:image/svg+xml;utf8," + _RING_SVG.replace("<", "%3C").replace(">", "%3E").replace("#", "%23") + "\")"
 
 CSS = f"""
 :root{{
@@ -72,6 +76,8 @@ body{{width:{CARD_W}px;background:var(--bg);color:var(--ink);font-family:{FONT_S
       display:flex;justify-content:space-between;align-items:flex-end;gap:24px}}
 .band:after{{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;
       background:repeating-linear-gradient(45deg,#fff 0 5px,transparent 5px 26px)}}
+.band:before{{content:"";position:absolute;right:-70px;top:50%;width:300px;height:300px;margin-top:-150px;
+      opacity:.11;pointer-events:none;background:{RING_BG} center/contain no-repeat}}
 .band>*{{position:relative;z-index:1}}
 .eyebrow{{font-size:14px;font-weight:700;letter-spacing:5px;text-transform:uppercase;
          opacity:.82;margin-bottom:10px}}
@@ -183,6 +189,9 @@ svg.spark{{display:block;flex:none}}
 .src{{display:flex;justify-content:space-between;align-items:center;gap:16px;
      font-size:15px;color:var(--ink-3)}}
 .src b{{color:var(--ink-2);font-weight:700}}
+.brand{{display:inline-flex;align-items:center;gap:8px;color:var(--ink-3);letter-spacing:3px;
+       text-transform:uppercase;font-size:13px;font-weight:500;opacity:.85}}
+.brand svg{{display:block;flex:none}}
 .src .stale{{color:var(--warn)}}
 """
 
@@ -269,8 +278,13 @@ def _row(ipo: IPO, idx: int, show_sub: bool, today=None) -> str:
     if show_sub:
         fields.append(_sub_field(ipo, kid, "retail"))
         fields.append(_sub_field(ipo, kid, "total"))
-    elif ipo.min_invest_text:
-        fields.append(_field("", ipo.min_invest_text, f"{kid}.min", False))
+    else:
+        if ipo.min_invest_text:
+            fields.append(_field("", ipo.min_invest_text, f"{kid}.min", False))
+        if ipo.allotment_text:
+            fields.append(_field("Allot", ipo.allotment_text, f"{kid}.allot", False))
+        if ipo.listing_text:
+            fields.append(_field("List", ipo.listing_text, f"{kid}.list", False))
 
     fine = ""
     if show_sub:
@@ -369,6 +383,16 @@ def _leaders(ds: Dataset) -> str:
     </div>"""
 
 
+def _brand_html() -> str:
+    """Quiet signature in the footer. Not a data figure, so it carries no data-verify key."""
+    if not BRAND_NAME:
+        return ""
+    ring = ("<svg width='15' height='15' viewBox='0 0 100 100' fill='none' stroke='currentColor' stroke-width='9'>"
+            "<circle cx='50' cy='50' r='42'/><circle cx='50' cy='50' r='22'/>"
+            "<circle cx='50' cy='50' r='7' fill='currentColor' stroke='none'/></svg>")
+    return f'<div class="brand">{ring}<span>{_e(BRAND_NAME)}</span></div>'
+
+
 def build_html(ds: Dataset, tier: int = 0, strip_rows: Optional[int] = None) -> str:
     """strip_rows: how many Recently-listed rows to draw (None = all that qualify, 0 = none)."""
     date_txt = ds.run_date.strftime("%d %b %Y") if ds.run_date else ""
@@ -425,7 +449,7 @@ def build_html(ds: Dataset, tier: int = 0, strip_rows: Optional[int] = None) -> 
     <div class="ftr">
       {warn_html}
       <div class="legend"><span>GMP = Grey Market Premium</span><span>High GMP = above {GMP_HIGHLIGHT_THRESHOLD_PCT:g}%</span><span>▲/▼ = change since our previous update</span>{"<span>Awaiting listing = closed, GMP above " + f"{GMP_HIGHLIGHT_THRESHOLD_PCT:g}" + "%</span>" if ds.awaiting else ""}<span>GMP % on upper price band</span><span>GMP is unofficial and can change before listing</span>{"<span>Listed = issue to first-day open · Day 1 = open to close · GMP said = last reported</span>" if strip else ""}</div>
-      <div class="src"><div>Source: <b>{_e(SOURCE_NAME)}</b></div>{stamp_html}</div>
+      <div class="src"><div>Source: <b>{_e(SOURCE_NAME)}</b></div>{_brand_html()}{stamp_html}</div>
     </div>
   </main>
 </div></body></html>"""

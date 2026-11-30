@@ -399,3 +399,9 @@ def build_caption(ds: Dataset, whatsapp: bool = False) -> str:
     if shown < len(lines):
         out.append(f"+{len(lines) - shown} more in the image")
     return "\n".join(out + ["", tail])
+
+
+def build_photo_caption(ds: Dataset) -> str:
+    """Two short lines for under the image in Telegram: the date and the glance counts."""
+    date_txt = ds.run_date.strftime("%d %b") if ds.run_date else ""
+    return f"\U0001F4CA IPO Watch \u00b7 {date_txt}\n{glance_text(ds)}"

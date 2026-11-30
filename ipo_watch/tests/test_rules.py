@@ -1566,3 +1566,46 @@ def test_the_ipo_link_may_be_the_details_page_itself():
     assert problems == {"trend": False, "detail": False}
     assert ipo.trend.change == Decimal("45") and ipo.lot_shares == 55
     assert ipo.listing_date == date(2026, 11, 26) and ipo.allotment_date == date(2026, 11, 23)
+
+
+def test_daily_report_arrives_as_a_text_file_between_image_and_short_caption(monkeypatch, tmp_path):
+    # 30 Nov 2026: the long report is no longer a wall of chat messages; it is one .txt
+    # document, and the short WhatsApp block still comes LAST so it sits at the bottom.
+    from ipo_watch import telegram
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t"); monkeypatch.setenv("TELEGRAM_CHAT_ID", "1")
+    calls = []
+    monkeypatch.setattr(telegram, "_post", lambda m, f, files=None: calls.append((m, f, files)) or {})
+    png = tmp_path / "ipo-watch-2026-11-30.png"
+    png.write_bytes(b"png")
+    telegram.send_report(str(png), "FULL REPORT *bold*", caption="cap", copy_caption="SHORT", report_as_file=True)
+    assert [c[0] for c in calls] == ["sendPhoto", "sendDocument", "sendMessage"]
+    name, content, ctype = calls[1][2]["document"]
+    assert name == "ipo-watch-2026-11-30.txt" and content == b"FULL REPORT *bold*" and ctype.startswith("text/plain")
+    assert "SHORT" in calls[2][1]["text"] and "FULL REPORT" not in calls[2][1]["text"]
+
+
+def test_photo_caption_is_two_short_lines():
+    from ipo_watch.report import build_photo_caption, glance_text
+    ds = build_dataset([mk("Alpha Co", Decimal("20"), Decimal("100"), o=D, c=D)], [], D)
+    cap = build_photo_caption(ds)
+    assert cap.count("\n") == 1 and glance_text(ds) in cap and len(cap) < 120
+
+
+def test_brand_mark_is_quiet_unverified_and_can_be_switched_off(monkeypatch):
+    import re
+    from ipo_watch import creative
+    ds = build_dataset([mk("Alpha Co", Decimal("20"), Decimal("100"), o=D, c=D)], [], D)
+    html = creative.build_html(ds)
+    assert 'class="brand"' in html and "Inner Circle" in html
+    assert not re.search(r'data-verify="[^"]*brand', html)       # a signature, never a data figure
+    monkeypatch.setattr(creative, "BRAND_NAME", "")
+    assert 'class="brand"' not in creative.build_html(ds)
+
+
+def test_upcoming_rows_show_allotment_and_listing_dates_in_the_image():
+    from ipo_watch.creative import build_html
+    up = mk("Beta Co", Decimal("20"), Decimal("100"), o=D + timedelta(days=2), c=D + timedelta(days=4))
+    up.allotment_date, up.listing_date = D + timedelta(days=7), D + timedelta(days=9)
+    ds = build_dataset([up], [], D)
+    html = build_html(ds)
+    assert 'data-verify="ipo0.allot"' in html and 'data-verify="ipo0.list"' in html

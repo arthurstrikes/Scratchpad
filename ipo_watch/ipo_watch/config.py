@@ -50,4 +50,8 @@ NOT_VERIFIED = "Not verified"    # rule 5.10 - present but unconfirmable
 # Strictly above this is flagged: the fire emoji in the text, the HIGH GMP tag and orange edge in the image.
 GMP_HIGHLIGHT_THRESHOLD_PCT = 25.0
 
+# Quiet signature on the image (footer line and a faint ring watermark in the orange band).
+# Set IPOWATCH_BRAND to change the wording; set it to an empty string to switch the mark off.
+BRAND_NAME = os.environ.get("IPOWATCH_BRAND", "Inner Circle")
+
 OUTPUT_DIR = os.environ.get("IPOWATCH_OUTPUT", "output")
