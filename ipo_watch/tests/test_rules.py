@@ -1349,6 +1349,24 @@ def test_listed_ipos_table_with_list_date_header_is_not_read_as_live_ipos(tmp_pa
     assert not ds.open_ipos and "Antala Industries" not in build_report(ds)
 
 
+def test_the_percent_change_column_is_never_read(tmp_path):
+    # 30 Nov 2026: IPOWatch added "% CHANGE" (its own estimated gain) to the GMP table.
+    # It must stay unread (we compute GMP % ourselves) and must not disturb row counts.
+    from ipo_watch import run
+    from ipo_watch.parse import parse_page
+    from ipo_watch.config import GMP_URL
+    h = open(os.path.join(os.path.dirname(__file__), "..", "fixtures", "redesign_pct_change",
+                          "gmp_sample.html"), encoding="utf-8").read()
+    rows = parse_page(h, GMP_URL, _date(2026, 11, 30))
+    assert len(rows) == 12
+    enc = [r for r in rows if r.name == "Encube Ethicals"][0]
+    assert enc.gmp == 167 and enc.price_max == 657
+    ds = run.collect(_redesign(tmp_path, gmp_from="redesign_pct_change", sub_from="redesign_pct_change"),
+                     _date(2026, 11, 30), None)
+    assert {i.name for i in ds.open_ipos} == {"Foodlink F&B Holdings"}
+    assert len(ds.upcoming_ipos) == 6
+
+
 def test_a_paged_gmp_table_is_read_across_all_its_pages():
     # 25 Nov 2026: IPOWatch showed 11 IPOs at 10 a page ("Prev 1 2 Next") and the count
     # check stopped the run. The browser reader now clicks through every page.

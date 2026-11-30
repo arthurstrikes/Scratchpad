@@ -1,9 +1,9 @@
 {
-  "subscription": [
-    "category | subscription (x) | shares offered | shares bid for | total amount (₹ cr)"
-  ],
-  "gmp": [
-    "company | list date | issue price | list price | list gain | returns",
-    "ipo name | ipo gmp | trend | price band | date | type | status | last updated"
-  ]
+ "subscription": [
+  "category | subscription (x) | shares offered | shares bid for | total amount (\u20b9 cr)"
+ ],
+ "gmp": [
+  "company | list date | issue price | list price | list gain | returns",
+  "ipo name | ipo gmp | trend | price band | % change | date | type | status | last updated"
+ ]
 }
