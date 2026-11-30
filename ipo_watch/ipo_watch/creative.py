@@ -58,8 +58,10 @@ CSS = f"""
 .t3 .kpi .kn{{margin-top:2px;font-size:16px}}
 .t3 .kpis{{margin-top:12px}}
 .t3 .ftr{{margin-top:10px;padding-top:8px}}
-.t3 .legend{{font-size:13px;line-height:1.45;margin-bottom:6px}}
-.t3 .src{{font-size:13px}}
+.t3 .legend{{font-size:14px;line-height:1.45;margin-bottom:2px}}
+.t3 .legend+.legend{{margin-bottom:6px}}
+.t3 .warn .wl{{margin-bottom:3px;font-size:11.5px}}
+.t3 .src{{font-size:14px}}
 .t3 .sheet,.sheet.t3{{padding-bottom:12px}}
 .t3 .sec-h{{margin-bottom:6px}}
 .t3 .flag,.t3 .urg{{padding-top:3px;padding-bottom:2px}}
@@ -136,7 +138,7 @@ main{{padding:4px 40px 0}}
 .tile .tv{{font-size:calc(var(--kv) - 2px);margin-top:6px;color:var(--ink)}}
 .tile .tv.up{{color:var(--good)}} .tile .tv.down{{color:var(--bad)}}
 .tile .tn{{font-size:14.5px;color:var(--ink-3);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-.sec-h.slim2{{margin-top:calc(var(--gap) - 4px);margin-bottom:8px}}
+.sec-h.slim2{{margin-top:max(calc(var(--gap) + 2px),16px);margin-bottom:8px}}
 .arow{{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;
       padding:calc(var(--pad) - 2px) 24px calc(var(--pad) - 2px) 27px;border-top:1px solid var(--line)}}
 .arow:first-child{{border-top:0}}
@@ -184,7 +186,10 @@ svg.spark{{display:block;flex:none}}
 .ftr{{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}}
 .warn{{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:4px;
       padding:12px 16px;font-size:15px;color:var(--ink);margin-bottom:14px;line-height:1.55}}
-.legend{{font-size:15px;color:var(--ink-3);line-height:1.6;margin-bottom:10px}}
+.legend{{font-size:15px;color:var(--ink-3);line-height:1.6;margin-bottom:4px;text-wrap:pretty}}
+.legend+.legend{{margin-bottom:10px}}
+.warn{{text-wrap:pretty}}
+.warn .wl{{font-size:12.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--brand);margin-bottom:6px}}
 .legend span+span:before{{content:"·";margin:0 12px}}
 .src{{display:flex;justify-content:space-between;align-items:center;gap:16px;
      font-size:15px;color:var(--ink-3)}}
@@ -426,7 +431,7 @@ def build_html(ds: Dataset, tier: int = 0, strip_rows: Optional[int] = None) -> 
     warn_html = ""
     if ds.warnings:
         items = "<br>".join(_e(w) for w in ds.warnings[:4])
-        warn_html = f'<div class="warn">{items}</div>'
+        warn_html = f'<div class="warn"><div class="wl">Data notes</div>{items}</div>'
 
     return f"""<!doctype html><html><head><meta charset="utf-8">
 <style>{font_face_css()}{CSS}</style></head>
@@ -445,7 +450,8 @@ def build_html(ds: Dataset, tier: int = 0, strip_rows: Optional[int] = None) -> 
     {track_html}
     <div class="ftr">
       {warn_html}
-      <div class="legend"><span>GMP = Grey Market Premium</span><span>High GMP = above {GMP_HIGHLIGHT_THRESHOLD_PCT:g}%</span><span>▲/▼ = change since our previous update</span>{"<span>Awaiting listing = closed, GMP above " + f"{GMP_HIGHLIGHT_THRESHOLD_PCT:g}" + "%</span>" if ds.awaiting else ""}<span>GMP % on upper price band</span><span>GMP is unofficial and can change before listing</span>{"<span>Listed = issue to first-day open · Day 1 = open to close · GMP said = last reported</span>" if strip else ""}</div>
+      <div class="legend"><span>GMP = Grey Market Premium</span><span>High GMP = above {GMP_HIGHLIGHT_THRESHOLD_PCT:g}%</span><span>▲/▼ = change since our previous update</span>{"<span>Awaiting listing = closed, GMP above " + f"{GMP_HIGHLIGHT_THRESHOLD_PCT:g}" + "%</span>" if ds.awaiting else ""}{"<span>Listed = issue to first-day open · Day 1 = open to close · GMP said = last reported</span>" if strip else ""}</div>
+      <div class="legend"><span>GMP % on upper price band</span><span>GMP is unofficial and can change before listing</span></div>
       <div class="src"><div>Source: <b>{_e(SOURCE_NAME)}</b></div>{_brand_html()}{stamp_html}</div>
     </div>
   </main>
