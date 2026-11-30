@@ -16,7 +16,7 @@ cd ipo_watch
 pip install -r requirements.txt          # playwright, bs4, lxml, pytest
 python3 -m ipo_watch.run                 # live -> ipo_watch/output/
 python3 -m ipo_watch.run --fixture-dir fixtures/busy --outdir /tmp/x   # offline
-python3 -m pytest tests/ -q              # rule + behaviour tests (118 at 25 Nov 2026)
+python3 -m pytest tests/ -q              # rule + behaviour tests (119 at 30 Nov 2026)
 ```
 
 `python3 -m ipo_watch.run --mode midday` sends the short **closing-day update**
@@ -116,6 +116,9 @@ GMP: "Loading GMP data..."), so `fetch.fetch_pages` now renders the page in the 
   count exceeds the rows served (`_rows_short_of_announced`), and `fetch._expand_paged_table` clicks Next through every page and puts all rows into the
   table before the HTML is read. If the render fails the plain page stands and the count check stops the day, as before. Tests use a fake paged page
   in Chromium. **Expect this again whenever more than 10 IPOs are listed.**
+- **30 Nov 2026: the GMP table gained a `% CHANGE` column** (`+ 0.52 %`; IPOWatch's own estimated gain, same idea as the banned "Est. Gain"). Nothing broke (unmapped columns are
+  ignored, 12 rows read against the announced count) but the canary flagged it and `parse.BANNED` now lists "change" so it can never be read. Fixture `fixtures/redesign_pct_change/`,
+  fingerprint re-pinned, test added. IPOWatch's figures agreed with ours to the decimal (e.g. Encube 25.42%).
 - ~~Open-card reading still untested with a real Mainboard card~~ (done 18 Nov, see above; original note follows)
   Original note: open-card reading was untested with a real Mainboard card (none was open on the site 8-12 Nov). On the first Mainboard IPO, read that day's run log and
   snapshot. The per-IPO links on the GMP page now point at `/<slug>-ipo-details/`, which the trend/lot-size enrichment was not
