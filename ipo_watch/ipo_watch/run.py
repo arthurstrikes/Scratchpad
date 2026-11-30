@@ -27,7 +27,7 @@ from .parse import LayoutError, announced_counts, explicit_empty, layout_changes
 from .listing import (BHAV_URL, ListingResult, backfill_older, backfill_results, find_results, fetch_equities, get_text,
                       load_all_results, load_candidates, load_recent_results, make_bhav_getter,
                       match_symbol, parse_bhav, result_path, save_result, track_record, TrackRecord)
-from .report import (build_caption, build_listing_report, build_midday_report, build_report,
+from .report import (build_caption, build_photo_caption, build_listing_report, build_midday_report, build_report,
                      build_weekly_report, closing_today)
 from .share import build_share_page
 from . import history, telegram
@@ -345,8 +345,8 @@ def publish(ds: Dataset, outdir: str) -> dict[str, str]:
     # so failures here are logged plainly and never change the run's exit code.
     if telegram.configured():
         try:
-            telegram.send_report(paths["image"], build_report(ds), caption=build_caption(ds),
-                                 copy_caption=build_caption(ds, whatsapp=True))
+            telegram.send_report(paths["image"], build_report(ds), caption=build_photo_caption(ds),
+                                 copy_caption=build_caption(ds, whatsapp=True), report_as_file=True)
             TELEGRAM_RESULT["status"] = "delivered"
             _log("telegram  -> delivered")
         except telegram.TelegramError as exc:

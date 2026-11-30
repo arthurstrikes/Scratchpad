@@ -43,7 +43,7 @@ def configured() -> bool:
 
 
 def send_report(image_path: str, report_text: str, caption: Optional[str] = None,
-                copy_caption: Optional[str] = None) -> None:
+                copy_caption: Optional[str] = None, report_as_file: bool = False) -> None:
     """Send the creative as a photo, then the full report as its own message.
 
     The report is sent as a separate message rather than a photo caption
@@ -73,7 +73,14 @@ def send_report(image_path: str, report_text: str, caption: Optional[str] = None
     # the whole text, *bold*/_italic_ markers included, so it pastes into
     # WhatsApp already formatted. Plain text would need a fiddly long-press
     # select, and Telegram's own bold would be lost on copy.
-    _send_blocks(chat_id, report_text)
+    # report_as_file (daily report, from 30 Nov 2026): the image carries the numbers, so the
+    # long text arrives as one small .txt document instead of a wall of chat messages.
+    if report_as_file:
+        _post("sendDocument", {"chat_id": chat_id, "caption": "Full report (text) - open and copy if you need it"},
+              files={"document": (f"ipo-watch-{date_label}.txt", report_text.encode("utf-8"),
+                                  "text/plain; charset=utf-8")})
+    else:
+        _send_blocks(chat_id, report_text)
 
     # Short caption for the WhatsApp image (WhatsApp trims captions over 1,024
     # characters). Last, so it sits at the bottom of the chat, one tap to copy.

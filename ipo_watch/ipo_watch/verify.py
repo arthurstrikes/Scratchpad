@@ -61,9 +61,9 @@ def expected_map(ds: Dataset, strip_rows: Optional[int] = None) -> dict[str, str
             closes = ipo.closes_label(ds.run_date)
             if closes:
                 out[f"{k}.closes"] = closes
-        if is_open and ipo.allotment_text:
+        if ipo.allotment_text:
             out[f"{k}.allot"] = ipo.allotment_text
-        if is_open and ipo.listing_text:
+        if ipo.listing_text:
             out[f"{k}.list"] = ipo.listing_text
 
     for idx, ipo in enumerate(ds.open_ipos):

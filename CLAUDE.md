@@ -16,7 +16,7 @@ cd ipo_watch
 pip install -r requirements.txt          # playwright, bs4, lxml, pytest
 python3 -m ipo_watch.run                 # live -> ipo_watch/output/
 python3 -m ipo_watch.run --fixture-dir fixtures/busy --outdir /tmp/x   # offline
-python3 -m pytest tests/ -q              # rule + behaviour tests (119 at 30 Nov 2026)
+python3 -m pytest tests/ -q              # rule + behaviour tests (123 at 30 Nov 2026)
 ```
 
 `python3 -m ipo_watch.run --mode midday` sends the short **closing-day update**
@@ -692,8 +692,13 @@ kept to 1,000 characters (lowest-ranked IPOs drop with a "+N more in the image" 
 report is unchanged; the two-message route (image, then the text as a normal message) also still works.
 **Closing-day updates are ON (user, 29 Nov 2026):** `--mode midday` is run at 2:00 PM IST on each closing day by `send_later` reminders in the bound session (ids in ROADMAP.md).
 
-**How the user uses it (closed 29 Nov 2026):** share the image to WhatsApp, paste the LAST (short) Telegram message as its caption, then paste the long message into the chat as a normal
-message. Pasting the long report as a caption fails (WhatsApp shows a negative character counter), which is the mistake the user made on 29 Nov. **Session note:** the 5:05 PM backup trigger and
+**Leaner delivery + brand mark (30 Nov 2026, user: retire the lengthy content, add a subtle watermark, "decide" the rest).** The daily Telegram delivery is now three messages: the image with a two-line caption
+(`report.build_photo_caption`: date + glance counts), the full report as ONE document `ipo-watch-<date>.txt` (`send_report(..., report_as_file=True)`; open it to copy everything), then the short WhatsApp block LAST
+(unchanged). Midday, weekly and listing messages are unchanged. The image's upcoming rows now also show **Allot** and **List** dates (`ipoN.allot`/`ipoN.list` are data-verify keys for upcoming rows too), and a quiet signature
+sits centred in the footer plus a faint ring watermark in the orange band: `config.BRAND_NAME` (default "Inner Circle", from the house style; env `IPOWATCH_BRAND` changes it, empty switches it off; not a data figure, never verified).
+**The brand wording is a placeholder the user has not confirmed; swap it when they give the exact text or a logo.**
+
+**How the user uses it (closed 29 Nov 2026):** share the image to WhatsApp, paste the LAST (short) Telegram message as its caption; the long report is now the attached .txt file (open it and copy if wanted; before 30 Nov it was a chat message, to be pasted as a normal message). Pasting the long report as a caption fails (WhatsApp shows a negative character counter), which is the mistake the user made on 29 Nov. **Session note:** the 5:05 PM backup trigger and
 the `send_later` reminders are bound to the long-running interactive session, so keep working in THAT session (compact it, do not start a fresh one) or they will fire into nothing.
 
 ## WhatsApp text format
