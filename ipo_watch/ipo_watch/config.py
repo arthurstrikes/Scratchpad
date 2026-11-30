@@ -54,4 +54,7 @@ GMP_HIGHLIGHT_THRESHOLD_PCT = 25.0
 # Set IPOWATCH_BRAND to change the wording; set it to an empty string to switch the mark off.
 BRAND_NAME = os.environ.get("IPOWATCH_BRAND", "Inner Circle")
 
+# The author's initial, set quietly after the brand name (IPOWATCH_INITIAL changes it, empty hides it).
+BRAND_INITIAL = os.environ.get("IPOWATCH_INITIAL", "_mj")
+
 OUTPUT_DIR = os.environ.get("IPOWATCH_OUTPUT", "output")
