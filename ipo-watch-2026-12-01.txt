@@ -1,0 +1,91 @@
+*📊 DAILY MAINBOARD IPO WATCH*
+📅 01 Dec 2026 | 5:00 PM IST
+🔎 1 open · 6 upcoming · 1 above 25% GMP
+
+*🟢 OPEN MAINBOARD IPOs*
+
+*MATANGI RUBBER*
+📅 01 Dec – 03 Dec
+💰 Price: ₹163–172 | Min ₹14,964 (87 shares)
+👥 Retail: 8.19x
+📊 Total: 9.48x
+🟢 GMP: ₹34 | *20%*
+📈 GMP trend: ▲ ₹5 vs yesterday (₹29 → ₹34)
+🗓️ Allotment: 04 Dec | Listing: 08 Dec
+
+*🔵 UPCOMING MAINBOARD IPOs*
+
+*🔥 MONOMARK ENGINEERING*
+📅 02 Dec – 04 Dec
+💰 Price: ₹60–65 | Min ₹14,625 (225 shares)
+🟢 GMP: ₹17 | *26%*
+📈 GMP trend: ▬ No change vs yesterday (₹17)
+🗓️ Allotment: 07 Dec | Listing: 09 Dec
+
+*ENCUBE ETHICALS*
+📅 03 Dec – 07 Dec
+💰 Price: ₹625–657 | Min ₹14,454 (22 shares)
+🟢 GMP: ₹162 | *25%*
+📈 GMP trend: ▼ ₹5 vs yesterday (₹167 → ₹162)
+🗓️ Allotment: 08 Dec | Listing: 10 Dec
+
+*TMC TRANSFORMERS*
+📅 04 Dec – 08 Dec
+💰 Price: ₹611–642
+🟢 GMP: ₹55 | *8.57%*
+📈 GMP trend: ▲ ₹55 vs yesterday (₹0 → ₹55)
+🗓️ Allotment: 09 Dec | Listing: 11 Dec
+
+*INTEGRIS MEDTECH*
+📅 04 Dec – 08 Dec
+💰 Price: ₹450–473 | Min ₹14,663 (31 shares)
+🟢 GMP: ₹21 | *4.44%*
+📈 GMP trend: ▼ ₹49 vs yesterday (₹70 → ₹21)
+🗓️ Allotment: 09 Dec | Listing: 11 Dec
+
+*SWARA BABY PRODUCTS*
+📅 02 Dec – 04 Dec
+💰 Price: ₹105–111
+🟢 GMP: ₹2 | *1.80%*
+📈 GMP trend: ▲ ₹1 vs yesterday (₹1 → ₹2)
+🗓️ Allotment: 07 Dec | Listing: 09 Dec
+
+*TRAVELSTACK TECH*
+📅 04 Dec – 08 Dec
+💰 Price: ₹166–175
+🟢 GMP: ₹0 | *0.00%*
+📈 GMP trend: ▬ No change vs yesterday (₹0)
+🗓️ Allotment: 09 Dec | Listing: 11 Dec
+
+*🏆 CURRENT GMP RANKING*
+
+1. Monomark Engineering — *26%* (₹17) 🔵 ▬ ₹0
+2. Encube Ethicals — *25%* (₹162) 🔵 ▼ ₹5
+3. Matangi Rubber — *20%* (₹34) 🟢 ▲ ₹5
+4. Tmc Transformers — *8.57%* (₹55) 🔵 ▲ ₹55
+5. Integris Medtech — *4.44%* (₹21) 🔵 ▼ ₹49
+6. Swara Baby Products — *1.80%* (₹2) 🔵 ▲ ₹1
+7. Travelstack Tech — *0.00%* (₹0) 🔵 ▬ ₹0
+
+🔥 Highest GMP: Monomark Engineering — 26%
+👥 Highest Retail Subscription: Matangi Rubber — 8.19x
+📊 Highest Total Subscription: Matangi Rubber — 9.48x
+
+*📊 GMP TRACK RECORD · LAST 25 LISTINGS*
+
+📈 Average listing gain: *+14.6%*
+✅ Opened above issue price: *18 of 25*
+🕘 Average first day (open to close): *-2.1%*
+🎯 GMP accuracy: listed within 10 points of GMP in *13 of 20* (average miss 10.2 pts; GMP was too high in 12)
+_Listing gain = issue price to first-day open, from NSE._
+
+📌 _GMP = Grey Market Premium_
+📈 _GMP % calculated on upper price band_
+🔥 _Flag = GMP above 25%_
+👥 _▲/▼ on subscription = change since our previous update._
+⚠️ _GMP is unofficial and can change before listing._
+Source: IPOWatch
+🕒 Subscription data: 01 Dec 2026 | GMP data: 1 Dec 2026
+
+ℹ️ Data notes:
+• Minimum investment not available for: Tmc Transformers, Swara Baby Products, Travelstack Tech (not found on IPOWatch, or did not equal shares x cap price)
