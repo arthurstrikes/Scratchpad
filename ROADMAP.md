@@ -59,6 +59,8 @@ from the latest daily report (closing dates), next to the listing scorecards.** 
 
 **30 Nov incident log:** IPOWatch added a `% CHANGE` column to the GMP table (its own estimated gain). Report unaffected; column banned in `parse.BANNED`, fingerprint re-pinned, fixture and test added (119 tests). Foodlink closing-day update delivered 2:01 PM IST. Routine's own 5:13 PM copy: day 2 to be confirmed by user.
 
+**2 Dec incident:** the 5:06 PM backup image was 1441px tall (9 IPOs, 3 open), past the 4:5 limit; the layout only had four density tiers. Fixed same day with tier 4 (1240px) and a test; the 5:06 PM Telegram copy had already gone out at 1441px, later copies use the fix. Lesson: the 4:5 check is a preference order, not a hard stop, so busy days must be checked in the run log (`1080xNNNN`).
+
 **2 Dec (user, after seeing both 1 Dec copies in the new format: the routine's 5:14 PM copy arrived in the new format too, routine days seen: 29 Nov, 1 Dec): 'ditch the text file'.** Daily Telegram is now image + two-line caption + short WhatsApp block only (124 tests). Backup stays ON until the user decides (asked 2 Dec).
 
 **30 Nov polish pass (user: go ahead):** by hand using Impeccable's typeset/layout/distill vocabulary (README read, licence Apache-2.0, NOT installed: it writes `.impeccable/` files into the repo and runs via npx, not worth it for a fixed PNG). Changes: Data notes box got a small 'DATA NOTES' label and balanced wrapping; legend split into two deliberate lines (definitions / disclaimers) and enlarged one step; more room above the track-record header; footer text one step larger on the densest tier. No numbers or structure changed; image 1080x1262, 71 figures verified, 123 tests pass.

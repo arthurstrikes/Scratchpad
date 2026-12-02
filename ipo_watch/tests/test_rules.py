@@ -1621,3 +1621,21 @@ def test_daily_delivery_is_just_the_image_and_the_short_caption_block(monkeypatc
     telegram.send_report(str(png), "FULL REPORT", caption="cap", copy_caption="SHORT", send_full_report=False)
     assert [c[0] for c in calls] == ["sendPhoto", "sendMessage"]
     assert "SHORT" in calls[1][1]["text"] and "FULL REPORT" not in str(calls)
+
+
+def test_a_nine_ipo_day_with_three_open_still_fits_four_by_five():
+    # 2 Dec 2026: 3 open + 6 upcoming rendered 1441px tall (tier 3 was not dense enough),
+    # past the 4:5 limit WhatsApp crops at. Tier 4 exists for exactly this.
+    from ipo_watch.creative import MAX_H, last_render_info, render_png
+    from ipo_watch.merge import Dataset
+    from ipo_watch.models import Status
+    open_ = [_open(f"Open {i}", date(2026, 12, 2), Decimal("3"), Decimal("2"), gmp=Decimal("40"))
+             for i in range(3)]
+    up = [mk(f"Up {i}", Decimal("20"), Decimal("100")) for i in range(6)]
+    for u in up:
+        u.status = Status.UPCOMING
+    ds = Dataset(open_ipos=open_, upcoming_ipos=up, run_date=date(2026, 12, 2),
+                 warnings=["Some Co: GMP present but no upper price band - GMP % not verifiable",
+                           "Minimum investment not available for: A, B, C, D (not found on IPOWatch, or did not equal shares x cap price)"])
+    render_png(ds, tmp_path_factory_dir() + "/t9.png")
+    assert last_render_info()["height"] <= MAX_H
