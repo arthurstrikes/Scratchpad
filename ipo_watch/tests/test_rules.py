@@ -1568,7 +1568,7 @@ def test_the_ipo_link_may_be_the_details_page_itself():
     assert ipo.listing_date == date(2026, 11, 26) and ipo.allotment_date == date(2026, 11, 23)
 
 
-def test_daily_report_arrives_as_a_text_file_between_image_and_short_caption(monkeypatch, tmp_path):
+def test_report_can_arrive_as_a_text_file_between_image_and_short_caption(monkeypatch, tmp_path):
     # 30 Nov 2026: the long report is no longer a wall of chat messages; it is one .txt
     # document, and the short WhatsApp block still comes LAST so it sits at the bottom.
     from ipo_watch import telegram
@@ -1609,3 +1609,15 @@ def test_image_shows_listing_date_only_never_allotment():
     ds = build_dataset([up], [], D)
     html = build_html(ds)
     assert 'data-verify="ipo0.list"' in html and ".allot" not in html
+
+
+def test_daily_delivery_is_just_the_image_and_the_short_caption_block(monkeypatch, tmp_path):
+    # 2 Dec 2026 (user: "ditch the text file"): no long report and no document in Telegram.
+    from ipo_watch import telegram
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t"); monkeypatch.setenv("TELEGRAM_CHAT_ID", "1")
+    calls = []
+    monkeypatch.setattr(telegram, "_post", lambda m, f, files=None: calls.append((m, f)) or {})
+    png = tmp_path / "ipo-watch-2026-12-02.png"; png.write_bytes(b"png")
+    telegram.send_report(str(png), "FULL REPORT", caption="cap", copy_caption="SHORT", send_full_report=False)
+    assert [c[0] for c in calls] == ["sendPhoto", "sendMessage"]
+    assert "SHORT" in calls[1][1]["text"] and "FULL REPORT" not in str(calls)
