@@ -1,0 +1,112 @@
+*📊 DAILY MAINBOARD IPO WATCH*
+📅 02 Dec 2026 | 5:00 PM IST
+🔎 3 open (1 closes tomorrow) · 6 upcoming · 2 above 25% GMP
+
+*🟢 OPEN MAINBOARD IPOs*
+
+*🔥 MONOMARK ENGINEERING*
+📅 02 Dec – 04 Dec
+💰 Price: ₹60–65 | Min ₹14,625 (225 shares)
+👥 Retail: 10.08x
+📊 Total: 8.06x
+🟢 GMP: ₹18 | *28%*
+📈 GMP trend: ▲ ₹1 vs yesterday (₹17 → ₹18)
+🗓️ Allotment: 07 Dec | Listing: 09 Dec
+
+*MATANGI RUBBER*
+📅 01 Dec – 03 Dec | ⏰ Closes tomorrow
+💰 Price: ₹163–172 | Min ₹14,964 (87 shares)
+👥 Retail: 29.18x (▲ from 8.19x)
+📊 Total: 29.43x (▲ from 9.48x)
+🟢 GMP: ₹34 | *20%*
+📈 GMP trend: ▬ No change vs yesterday (₹34)
+🗓️ Allotment: 04 Dec | Listing: 08 Dec
+
+*SWARA BABY PRODUCTS*
+📅 02 Dec – 04 Dec
+💰 Price: ₹105–111 | Min ₹14,985 (135 shares)
+👥 Retail: 0.1x
+📊 Total: 0.18x
+🟢 GMP: ₹1 | *0.90%*
+📈 GMP trend: ▼ ₹1 vs yesterday (₹2 → ₹1)
+🗓️ Allotment: 07 Dec | Listing: 09 Dec
+
+*🔵 UPCOMING MAINBOARD IPOs*
+
+*🔥 ENCUBE ETHICALS*
+📅 03 Dec – 07 Dec
+💰 Price: ₹625–657 | Min ₹14,454 (22 shares)
+🟢 GMP: ₹186 | *28%*
+📈 GMP trend: ▲ ₹24 vs yesterday (₹162 → ₹186)
+🗓️ Allotment: 08 Dec | Listing: 10 Dec
+
+*TMC TRANSFORMERS*
+📅 04 Dec – 08 Dec
+💰 Price: ₹611–642
+🟢 GMP: ₹33 | *5.14%*
+📈 GMP trend: ▼ ₹22 vs yesterday (₹55 → ₹33)
+🗓️ Allotment: 09 Dec | Listing: 11 Dec
+
+*INTEGRIS MEDTECH*
+📅 04 Dec – 08 Dec
+💰 Price: ₹450–473 | Min ₹14,663 (31 shares)
+🟢 GMP: ₹19 | *4.02%*
+📈 GMP trend: ▼ ₹2 vs yesterday (₹21 → ₹19)
+🗓️ Allotment: 09 Dec | Listing: 11 Dec
+
+*TRAVELSTACK TECH*
+📅 04 Dec – 08 Dec
+💰 Price: ₹166–175
+🟢 GMP: ₹0 | *0.00%*
+📈 GMP trend: ▬ No change vs yesterday (₹0)
+🗓️ Allotment: 09 Dec | Listing: 11 Dec
+
+*GUJARAT VICTORY FORGINGS*
+📅 07 Dec – 09 Dec
+💰 Price: ₹142–152
+🟢 GMP: ₹0 | *0.00%*
+📈 GMP trend: ▬ No change vs yesterday (₹0)
+🗓️ Allotment: 10 Dec | Listing: 14 Dec
+
+*MILESTONE GEARS*
+📅 08 Dec – 10 Dec
+💰 Price: Not updated
+🟢 GMP: ₹0 | *Not verified*
+📈 GMP trend: New (first GMP today)
+🗓️ Allotment: 11 Dec | Listing: 15 Dec
+
+*🏆 CURRENT GMP RANKING*
+
+1. Encube Ethicals — *28%* (₹186) 🔵 ▲ ₹24
+2. Monomark Engineering — *28%* (₹18) 🟢 ▲ ₹1
+3. Matangi Rubber — *20%* (₹34) 🟢 ▬ ₹0
+4. Tmc Transformers — *5.14%* (₹33) 🔵 ▼ ₹22
+5. Integris Medtech — *4.02%* (₹19) 🔵 ▼ ₹2
+6. Swara Baby Products — *0.90%* (₹1) 🟢 ▼ ₹1
+7. Travelstack Tech — *0.00%* (₹0) 🔵 ▬ ₹0
+8. Gujarat Victory Forgings — *0.00%* (₹0) 🔵 ▬ ₹0
+9. Milestone Gears — *Not verified* (₹0) 🔵
+
+🔥 Highest GMP: Encube Ethicals — 28%
+👥 Highest Retail Subscription: Matangi Rubber — 29.18x
+📊 Highest Total Subscription: Matangi Rubber — 29.43x
+
+*📊 GMP TRACK RECORD · LAST 25 LISTINGS*
+
+📈 Average listing gain: *+14.6%*
+✅ Opened above issue price: *18 of 25*
+🕘 Average first day (open to close): *-2.1%*
+🎯 GMP accuracy: listed within 10 points of GMP in *13 of 20* (average miss 10.2 pts; GMP was too high in 12)
+_Listing gain = issue price to first-day open, from NSE._
+
+📌 _GMP = Grey Market Premium_
+📈 _GMP % calculated on upper price band_
+🔥 _Flag = GMP above 25%_
+👥 _▲/▼ on subscription = change since our previous update._
+⚠️ _GMP is unofficial and can change before listing._
+Source: IPOWatch
+🕒 Subscription data: 02 Dec 2026 | GMP data: 2 Dec 2026
+
+ℹ️ Data notes:
+• Milestone Gears: GMP present but no upper price band - GMP % not verifiable
+• Minimum investment not available for: Tmc Transformers, Travelstack Tech, Gujarat Victory Forgings, Milestone Gears (not found on IPOWatch, or did not equal shares x cap price)
