@@ -346,7 +346,7 @@ def publish(ds: Dataset, outdir: str) -> dict[str, str]:
     if telegram.configured():
         try:
             telegram.send_report(paths["image"], build_report(ds), caption=build_photo_caption(ds),
-                                 copy_caption=build_caption(ds, whatsapp=True), report_as_file=True)
+                                 copy_caption=build_caption(ds, whatsapp=True), send_full_report=False)
             TELEGRAM_RESULT["status"] = "delivered"
             _log("telegram  -> delivered")
         except telegram.TelegramError as exc:
