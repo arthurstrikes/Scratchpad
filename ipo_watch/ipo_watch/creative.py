@@ -29,7 +29,7 @@ CARD_W = 1080
 # WhatsApp crops very tall images in the chat thread, so the card is held to
 # 4:5 or squarer by stepping through denser layout tiers until it fits.
 MAX_H = 1350
-TIERS = (0, 1, 2, 3, 4)
+TIERS = (0, 1, 2, 3, 4, 5)
 
 _RING_SVG = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='5'>"
              "<circle cx='50' cy='50' r='44'/><circle cx='50' cy='50' r='27'/><circle cx='50' cy='50' r='10' fill='white' stroke='none'/></svg>")
@@ -71,6 +71,11 @@ CSS = f"""
 .t4 .kpi{{padding:5px 14px 4px}} .t4 .kpi .kv{{margin-top:3px}} .t4 .kpis{{margin-top:8px}}
 .t4 .legend{{font-size:13px;line-height:1.35}} .t4 .src{{font-size:13px}}
 .t4 .warn{{padding:7px 14px;font-size:14px;line-height:1.4;margin-bottom:8px}} .t4 .warn .wl{{margin-bottom:2px}}
+.t5{{--band-v:6px; --band-b:5px; --h1:25px; --when:28px; --gap:4px;
+    --pad:2.5px; --nm:19.5px; --sub:14px; --pct:29px; --kv:24px; --fine:12.5px}}
+.t5 .glance{{padding-top:3px;font-size:15px}} .t5 .legend{{font-size:12.5px}} .t5 .src{{font-size:12.5px}}
+.t5 .warn{{padding:5px 12px;font-size:13px}} .t5 .sec-h h2{{font-size:14px}} .t5 .nm{{line-height:1.05}}
+.t5 .kpi .kv{{margin-top:1px}} .t5 .tile .tv{{margin-top:0}} .t5 .sec-h.slim2{{margin-top:6px}}
 .t4 .sec-h.slim2{{margin-top:10px}} .t4 .gmp2{{margin-top:1px}}
 .t4 .sheet,.sheet.t4{{padding-bottom:8px}}
 .t3 .flag,.t3 .urg{{padding-top:3px;padding-bottom:2px}}
@@ -444,7 +449,7 @@ def build_html(ds: Dataset, tier: int = 0, strip_rows: Optional[int] = None) -> 
 
     return f"""<!doctype html><html><head><meta charset="utf-8">
 <style>{font_face_css()}{CSS}</style></head>
-<body><div class="sheet {"t3 t4" if tier == 4 else f"t{tier}"}">
+<body><div class="sheet {" ".join(f"t{k}" for k in range(3, tier + 1)) if tier >= 4 else f"t{tier}"}">
   <div class="band">
     <div><div class="eyebrow">Daily update · Mainboard</div><h1>IPO Watch</h1></div>
     <div class="when"><span class="num">{_e(date_txt)}</span><small>5:00 PM IST</small></div>
@@ -520,7 +525,7 @@ def build_listing_html(results: list, run_date, tier: int = 0) -> str:
     rows = "".join(_listing_row(r, i) for i, r in enumerate(results))
     return f"""<!doctype html><html><head><meta charset="utf-8">
 <style>{font_face_css()}{CSS}</style></head>
-<body><div class="sheet {"t3 t4" if tier == 4 else f"t{tier}"}">
+<body><div class="sheet {" ".join(f"t{k}" for k in range(3, tier + 1)) if tier >= 4 else f"t{tier}"}">
   <div class="band">
     <div><div class="eyebrow">Listing day · NSE</div><h1>Listing Scorecard</h1></div>
     <div class="when"><span class="num">{_e(date_txt)}</span><small>Actual vs GMP</small></div>
