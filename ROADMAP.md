@@ -59,6 +59,8 @@ from the latest daily report (closing dates), next to the listing scorecards.** 
 
 **30 Nov incident log:** IPOWatch added a `% CHANGE` column to the GMP table (its own estimated gain). Report unaffected; column banned in `parse.BANNED`, fingerprint re-pinned, fixture and test added (119 tests). Foodlink closing-day update delivered 2:01 PM IST. Routine's own 5:13 PM copy: day 2 to be confirmed by user.
 
+**3 Dec incident (same class):** 4 open + 7 upcoming = 1370px at tier 4 (limit 1350); added tier 5 (1255px) and a test. The 5:06 PM Telegram copy had gone out at 1370px. A structural fix (the image should never overrun, e.g. fold the lowest-GMP upcoming rows into a '+N more in the text' line) is on the list; ask the user before changing what the image shows.
+
 **2 Dec incident:** the 5:06 PM backup image was 1441px tall (9 IPOs, 3 open), past the 4:5 limit; the layout only had four density tiers. Fixed same day with tier 4 (1240px) and a test; the 5:06 PM Telegram copy had already gone out at 1441px, later copies use the fix. Lesson: the 4:5 check is a preference order, not a hard stop, so busy days must be checked in the run log (`1080xNNNN`).
 
 **2 Dec (user, after seeing both 1 Dec copies in the new format: the routine's 5:14 PM copy arrived in the new format too, routine days seen: 29 Nov, 1 Dec): 'ditch the text file'.** Daily Telegram is now image + two-line caption + short WhatsApp block only (124 tests). Backup stays ON until the user decides (asked 2 Dec).

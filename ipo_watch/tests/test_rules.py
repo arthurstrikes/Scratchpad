@@ -1639,3 +1639,20 @@ def test_a_nine_ipo_day_with_three_open_still_fits_four_by_five():
                            "Minimum investment not available for: A, B, C, D (not found on IPOWatch, or did not equal shares x cap price)"])
     render_png(ds, tmp_path_factory_dir() + "/t9.png")
     assert last_render_info()["height"] <= MAX_H
+
+
+def test_an_eleven_ipo_day_with_four_open_still_fits_four_by_five():
+    # 3 Dec 2026: 4 open + 7 upcoming rendered 1370px at tier 4 (limit 1350); tier 5 exists for it.
+    from ipo_watch.creative import MAX_H, last_render_info, render_png
+    from ipo_watch.merge import Dataset
+    from ipo_watch.models import Status
+    open_ = [_open(f"Open {i}", date(2026, 12, 3), Decimal("3"), Decimal("2"), gmp=Decimal("40"))
+             for i in range(4)]
+    up = [mk(f"Up {i}", Decimal("20"), Decimal("100")) for i in range(7)]
+    for u in up:
+        u.status = Status.UPCOMING
+    ds = Dataset(open_ipos=open_, upcoming_ipos=up, run_date=date(2026, 12, 3),
+                 warnings=["Some Co: GMP present but no upper price band - GMP % not verifiable",
+                           "Minimum investment not available for: A (not found on IPOWatch, or did not equal shares x cap price)"])
+    render_png(ds, tmp_path_factory_dir() + "/t11.png")
+    assert last_render_info()["height"] <= MAX_H
