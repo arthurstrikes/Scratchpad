@@ -12,7 +12,7 @@ from typing import Optional
 
 from .listing import strip_listings
 from .merge import Dataset, leader, rank_by_gmp
-from .report import glance_text
+from .report import glance_text, image_more_text, image_rows
 
 
 @dataclass
@@ -62,7 +62,10 @@ def expected_map(ds: Dataset, strip_rows: Optional[int] = None) -> dict[str, str
         if ipo.listing_text:
             out[f"{k}.list"] = ipo.listing_text
 
-    for idx, ipo in enumerate(ds.open_ipos):
+    shown_open, shown_up, hidden = image_rows(ds)
+    if hidden:
+        out["more"] = image_more_text(hidden)
+    for idx, ipo in enumerate(shown_open):
         k = f"ipo{idx}"
         extras(k, ipo, True)
         out[f"{k}.name"] = ipo.name
@@ -72,8 +75,8 @@ def expected_map(ds: Dataset, strip_rows: Optional[int] = None) -> dict[str, str
         out[f"{k}.price"] = ipo.price_display
         out[f"{k}.retail"] = ipo.retail_text
         out[f"{k}.total"] = ipo.total_text
-    for n, ipo in enumerate(ds.upcoming_ipos):
-        k = f"ipo{len(ds.open_ipos) + n}"
+    for n, ipo in enumerate(shown_up):
+        k = f"ipo{len(shown_open) + n}"
         extras(k, ipo, False)
         out[f"{k}.name"] = ipo.name
         out[f"{k}.gmp"] = ipo.gmp_text
