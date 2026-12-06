@@ -235,6 +235,15 @@ svg.spark{{display:block;flex:none}}
 .t5 .ctx,.t6 .ctx{{margin-top:6px;padding:4px 12px 5px}} .t5 .cv,.t6 .cv{{font-size:24px}} .t5 .cl,.t6 .cl{{font-size:12.5px}}
 .t5 .cn,.t6 .cn{{font-size:13px}} .t5 .chead,.t6 .chead{{margin:4px 0 2px;padding-top:4px;font-size:12.5px}}
 
+/* ---------- breathing room (owner, 7 Dec: the third block looked rushed): the tight tiers keep a floor of space
+   between sections and inside the closed / recently-listed rows ---------- */
+.t5 .sec-h,.t6 .sec-h{{margin-top:9px;margin-bottom:5px}}
+.t5 .sec-h.slim,.t6 .sec-h.slim{{margin-top:10px;margin-bottom:5px}}
+.t5 .arow,.t6 .arow{{padding-top:5px;padding-bottom:5px}}
+.t5 .lrow,.t6 .lrow{{padding-top:4px;padding-bottom:4px}}
+.t5 .ctx,.t6 .ctx{{margin-top:9px}}
+.t5 .ftr,.t6 .ftr{{margin-top:8px;padding-top:7px}}
+
 /* ---------- footer ---------- */
 .ftr{{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}}
 .warn{{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:4px;
