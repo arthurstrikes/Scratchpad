@@ -23,16 +23,16 @@ Not healthy or unsure -> run normally and send. Sundays also: `--mode week` (Wee
 real run time in the header, image capped at 10 rows plus tiers 4 and 5, listing date only (no Allot), brand mark (Inner Circle, `_mj`), text file dropped from Telegram,
 cut-down-page guard in `check_pages`, `% CHANGE` column handled. 131 tests. `ACHIEVEMENTS.md` is the build story.
 
-**Design pass v2 on the DAILY image (user: "go with option 2") - BUILT, PREVIEWED, NOT MERGED, awaiting the owner's yes.** Branch `claude/design-pass-v2` (commits 7ef102e type system,
+**Design pass v2 on the DAILY image (user: "go with option 2", then "merge it" after the spacing fix) - MERGED 7 Dec (PR 99), live from the next daily run.** Spacing fix after owner feedback ("third section looks rushed"): tight tiers keep a floor of space between sections and in the closed / recently-listed rows; 4 Dec and 5 Dec now 1080x1341 (tier 5, strip kept), 1 Dec 1203. Busy days sit close to the 1350 limit: a day with a few more rows will drop the Recently-listed strip from the picture (it stays in the text); watch the run log's `1080xNNNN`. Original note follows. Branch `claude/design-pass-v2` (commits 7ef102e type system,
 d3acb07 option 2). Option 2 folds "Highest GMP / Top Retail / Top Total" and the GMP track-record tiles into ONE compact card (all data-verify keys unchanged, 131 tests pass).
 Real days: 1 Dec 1080x1203 (tier 3, was 1245), 4 Dec 1080x1314 (tier 5, was 1332), 5 Dec 1080x1302 (tier 5, was 1319). Honest finding: the saving is modest (17-42 px);
-busy days still need tier 5 (tier 4 does not fit 4 Dec / 5 Dec), so the gain is consistency and calm, not much bigger type on busy days. Previews sent. **Ask before merging.**
+busy days still need tier 5 (tier 4 does not fit 4 Dec / 5 Dec), so the gain is consistency and calm, not much bigger type on busy days. Previews sent. 
 The listing scorecard design has not been touched; it follows whichever direction is chosen.
 
 **Decisions (6 Dec):** GitHub go-live deferred (a real test showed GitHub can be served a cut-down page; guard added; needs a clean second real test and the owner's yes). Backup stays
 (it is also the memory-keeper). Audience: a small trading community plus the people the owner applies through. Public version and logo: not yet (swap the logo in for the ring mark when shared).
 
-**Open / next:** (1) owner's yes on design pass v2 option 2. (2) Sunday 6 Dec 11:40 UTC weekly wrap (`trig_01GCvZDPEjCKMoctZ2X2FCNy`): run `--mode weekly`, paste, re-arm 13 Dec 11:40 UTC, and
+**Open / next:** (1) design pass v2 merged; look at tomorrow's real image. (2) Sunday 6 Dec 11:40 UTC weekly wrap (`trig_01GCvZDPEjCKMoctZ2X2FCNy`): run `--mode weekly`, paste, re-arm 13 Dec 11:40 UTC, and
 schedule the coming week's closing-day reminders (08:30 UTC) and listing scorecards (14:00 UTC): closing 8 Dec Integris, Tmc, Travelstack; 9 Dec Gujarat Victory; 10 Dec Mehta Hitech, Milestone Gears;
 11 Dec InCred, Veritas (Encube 7 Dec already set, `trig_01LNsoVNPtXYDjwPG5w2HoNV`). Listings existing: 8 Dec Matangi `trig_01TbnQqh3niTETV1wQwgybHx`, 9 Dec Swara + Monomark `trig_01L1sjQKZN5YYZPGRG2KJNRm`,
 10 Dec Encube `trig_01FNjb8ndLW9ReNvK9mC5VyM`; missing 11 Dec (Integris, Tmc, Travelstack), 14 Dec Gujarat, 15 Dec Mehta + Milestone, 16 Dec InCred + Veritas (NSE's date wins).
