@@ -31,7 +31,7 @@ from .report import (build_caption, build_photo_caption, build_listing_report, b
                      build_weekly_report, closing_today)
 from .share import build_share_page
 from . import history, telegram
-from .verify import check, check_listing
+from .verify import check, check_listing, check_week
 
 
 # "delivered" | "failed" | "not configured" - set by publish()/_midday(), read by main().
@@ -525,6 +525,59 @@ def _backfill_mode(args, today: date) -> int:
     return 0
 
 
+def _week_mode(args, today: date) -> int:
+    """Week-Ahead card: a calendar of opens, last days to apply, allotments and listings for the next 7 days.
+
+    Built from the latest saved dataset (so every date already went through the daily checks), drawn, read
+    back and verified like every image. Sends the picture plus a tap-to-copy block."""
+    from .creative import render_week_png
+    from .weekahead import week_ahead, week_text
+    files = sorted(f for f in os.listdir(args.outdir) if f.endswith("-dataset.json")
+                   and f[len("ipo-watch-"):len("ipo-watch-") + 10] <= today.isoformat()) \
+        if os.path.isdir(args.outdir) else []
+    if not files:
+        _log("week: no saved daily report to build from - nothing to send")
+        return 0
+    ds = dataset_from_json(os.path.join(args.outdir, files[-1]))
+    wa = week_ahead(ds, today)
+    if not wa.days:
+        _log("week: no Mainboard IPO dates fall in the next 7 days - nothing to send")
+        return 0
+    png = os.path.join(args.outdir, f"ipo-watch-week-{today:%Y-%m-%d}.png")
+    txt = os.path.join(args.outdir, f"ipo-watch-week-{today:%Y-%m-%d}.txt")
+    for attempt in (1, 2):
+        _, rendered = render_week_png(wa, today, png)
+        bad = check_week(wa, rendered)
+        if not bad:
+            _log(f"week image check passed ({len(rendered)} figures verified); built from {files[-1]}")
+            break
+        _log(f"week image check FAILED on attempt {attempt}: " + "; ".join(str(m) for m in bad))
+        if attempt == 2:
+            _alert(_failure_text(today, "the Week-Ahead card did not match the data; not published"))
+            raise SystemExit("Week-Ahead image does not match the data; not publishing.")
+    block = week_text(wa)
+    with open(txt, "w", encoding="utf-8") as fh:
+        fh.write(block)
+    status = "not configured"
+    if SILENT["on"]:
+        status = "skipped"
+        _log("telegram  -> skipped (silent run)")
+    elif telegram.configured():
+        try:
+            telegram.send_report(png, block, caption=f"📅 Week Ahead · {wa.title}", copy_caption=block,
+                                 send_full_report=False)
+            status = "delivered"
+            _log("telegram  -> delivered (week ahead)")
+        except telegram.TelegramError as exc:
+            status = "failed"
+            _log(f"telegram  -> FAILED: {exc}")
+    else:
+        _log("telegram  -> not configured (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID unset)")
+    print("\n" + "=" * 62 + "\n" + block + "\n" + "=" * 62)
+    _log(f"week     -> {png}")
+    return 3 if (args.fail_on_telegram_error and status == "failed") else 0
+
+
 def _weekly_mode(args, today: date) -> int:
     """Sunday wrap: this week's listings plus what is coming up."""
     listed = [r for r in load_all_results(args.outdir, today) if 0 <= (today - r.listing_date).days <= 6]
@@ -580,11 +633,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--fail-on-telegram-error", action="store_true",
                     help="exit 3 if Telegram is configured but delivery failed (for CI, so the "
                          "failure is visible instead of only logged)")
-    ap.add_argument("--mode", choices=("daily", "midday", "listing", "weekly", "backfill"),
+    ap.add_argument("--mode", choices=("daily", "midday", "listing", "weekly", "week", "backfill"),
                     default="daily",
                     help="midday = short text update for IPOs closing today (no image); "
                          "listing = evening scorecard for IPOs that listed on NSE today; "
                          "weekly = Sunday wrap (text); "
+                         "week = Week-Ahead calendar card (image) for the next 7 days; "
                          "backfill = save past listing results for the GMP track record (sends nothing)")
     ap.add_argument("--force", action="store_true",
                     help="listing mode: send again even if already sent")
@@ -607,9 +661,9 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _dispatch(args, today: date) -> int:
-    if args.mode in ("weekly", "backfill"):
+    if args.mode in ("weekly", "backfill", "week"):
         try:
-            return (_weekly_mode if args.mode == "weekly" else _backfill_mode)(args, today)
+            return {"weekly": _weekly_mode, "backfill": _backfill_mode, "week": _week_mode}[args.mode](args, today)
         except Exception as exc:  # noqa: BLE001
             if args.mode == "weekly":
                 _alert(_failure_text(today, f"weekly wrap: unexpected error ({type(exc).__name__}: {exc})"))

@@ -180,6 +180,18 @@ main{{padding:4px 40px 0}}
 svg.spark{{display:block;flex:none}}
 .lab{{display:block;font-size:13px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}}
 .more{{padding:var(--pad) 24px var(--pad) 27px;border-top:1px solid var(--line);font-size:var(--sub);color:var(--ink-3);font-style:italic}}
+.wkday{{display:flex;align-items:center;gap:12px;margin:var(--gap) 2px 8px}}
+.wkday .dn{{font-size:calc(var(--nm) - 2px);font-weight:700;letter-spacing:.3px}}
+.wkday .rule{{flex:1;height:1px;background:var(--line)}}
+.wkev{{display:grid;grid-template-columns:210px minmax(0,1fr) auto;align-items:center;gap:18px;
+      padding:calc(var(--pad) - 2px) 24px calc(var(--pad) - 2px) 22px;border-top:1px solid var(--line)}}
+.wkev:first-child{{border-top:0}}
+.chip{{font-size:13px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;border-radius:12px;
+      padding:5px 11px 4px;white-space:nowrap;text-align:center;border:1.5px solid currentColor}}
+.chip.k-open{{color:var(--good)}} .chip.k-close{{background:var(--warn);border-color:var(--warn);color:#111}}
+.chip.k-allot{{color:var(--ink-2)}} .chip.k-list{{color:var(--brand)}}
+.wkev .nm{{font-size:calc(var(--nm) - 2px)}}
+.wkev .dt{{font-size:var(--sub);color:var(--ink-2);white-space:nowrap}}
 .fine{{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:4px;font-size:var(--fine);color:var(--ink-3)}}
 .fine .f+.f:before{{margin:0 12px}}
 .fine .fl{{font-size:12.5px}}
@@ -546,6 +558,38 @@ def build_listing_html(results: list, run_date, tier: int = 0) -> str:
 </div></body></html>"""
 
 
+def build_week_html(wa, run_date, tier: int = 0) -> str:
+    """The Week-Ahead card: a day-by-day calendar of what to do and by when, in the daily image's style."""
+    from .weekahead import day_label
+    days_html = ""
+    for i, (d, evs) in enumerate(wa.days):
+        rows = "".join(
+            f'<div class="wkev"><span class="chip k-{e.kind}" data-verify="d{i}e{j}.kind">{_e(e.label)}</span>'
+            f'<span class="nm" data-verify="d{i}e{j}.name">{_e(e.name)}</span>'
+            + (f'<span class="dt" data-verify="d{i}e{j}.detail">{_e(e.detail)}</span>' if e.detail else "<span></span>")
+            + "</div>" for j, e in enumerate(evs))
+        days_html += (f'<div class="wkday"><span class="dn" data-verify="d{i}.day">{_e(day_label(d))}</span>'
+                      f'<span class="rule"></span></div><div class="rows">{rows}</div>')
+    date_txt = run_date.strftime("%d %b %Y") if run_date else ""
+    body = days_html or '<div class="empty">No Mainboard IPO dates fall in the next 7 days.</div>'
+    return f"""<!doctype html><html><head><meta charset="utf-8">
+<style>{font_face_css()}{CSS}</style></head>
+<body><div class="sheet {" ".join(f"t{k}" for k in range(3, tier + 1)) if tier >= 4 else f"t{tier}"}">
+  <div class="band">
+    <div><div class="eyebrow">Plan your week · Mainboard</div><h1>Week Ahead</h1></div>
+    <div class="when"><span class="num" data-verify="wk.title">{_e(wa.title)}</span><small>Issued {_e(date_txt)}</small></div>
+  </div>
+  <main>
+    {body}
+    <div class="ftr">
+      <div class="legend"><span>Last day to apply = final day bids are accepted</span><span>Dates can change; NSE's date wins for listings</span></div>
+      <div class="legend"><span>Open and upcoming Mainboard IPOs, plus closed ones awaiting listing with GMP above {GMP_HIGHLIGHT_THRESHOLD_PCT:g}%</span><span>Not investment advice</span></div>
+      <div class="src"><div>Source: <b>{_e(SOURCE_NAME)}</b></div>{_brand_html()}<div></div></div>
+    </div>
+  </main>
+</div></body></html>"""
+
+
 _LAST: dict = {"tier": 0, "width": CARD_W, "height": 0, "listings": 0}
 
 
@@ -607,6 +651,14 @@ def render_png(ds: Dataset, out_path: str, scale: int = 2) -> tuple[str, dict[st
     candidates = [((n, t), (lambda n=n, t=t: build_html(ds, t, n))) for n, t in variants]
     rendered, (n, tier), height = _render(candidates, out_path, scale)
     _LAST.update(tier=tier, width=CARD_W, height=height, listings=n)
+    return out_path, rendered
+
+
+def render_week_png(wa, run_date, out_path: str, scale: int = 2) -> tuple[str, dict[str, str]]:
+    """Render the Week-Ahead card (checked by verify.check_week)."""
+    candidates = [(t, (lambda t=t: build_week_html(wa, run_date, t))) for t in TIERS]
+    rendered, tier, height = _render(candidates, out_path, scale)
+    _LAST.update(tier=tier, width=CARD_W, height=height, listings=0)
     return out_path, rendered
 
 

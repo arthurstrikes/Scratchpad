@@ -1723,3 +1723,35 @@ def test_a_cut_down_subscription_page_with_open_ipos_on_the_gmp_page_stops_the_r
         check_pages("<html><body>Loading</body></html>", "<html></html>", [], [open_gmp])
     # an explicit zero count is a real (if odd) page: no abort
     check_pages("<html><body>Tracking 0 open IPOs</body></html>", "<html></html>", [], [open_gmp])
+
+
+def test_week_ahead_lists_the_dates_that_matter_and_the_picture_is_verified(tmp_path):
+    # 6 Dec 2026: the Week-Ahead card. Opens, last day to apply, allotment, listing for the next 7 days,
+    # from the same IPOs the daily report may publish; every figure drawn is read back and checked.
+    from ipo_watch.creative import MAX_H, last_render_info, render_week_png
+    from ipo_watch.verify import check_week
+    from ipo_watch.weekahead import week_ahead, week_text, expected_week_map
+    from ipo_watch.merge import Dataset
+    from ipo_watch.models import Status
+    today = date(2026, 12, 6)
+    a = _open("Alpha Co", date(2026, 12, 3), Decimal("3"), Decimal("2"), gmp=Decimal("10"))
+    a.close_date, a.allotment_date, a.listing_date = date(2026, 12, 7), date(2026, 12, 8), date(2026, 12, 10)
+    b = mk("Beta Co", Decimal("20"), Decimal("100"))
+    b.status = Status.UPCOMING
+    b.open_date, b.close_date = date(2026, 12, 8), date(2026, 12, 10)
+    b.allotment_date, b.listing_date = date(2026, 12, 11), date(2026, 12, 15)          # listing is outside the week
+    old = mk("Gamma Co", Decimal("20"), Decimal("100"))
+    old.open_date, old.close_date = date(2026, 11, 20), date(2026, 11, 24)               # long gone: never listed
+    ds = Dataset(open_ipos=[a], upcoming_ipos=[b, old], run_date=today)
+    wa = week_ahead(ds, today)
+    flat = [(d.isoformat(), e.kind, e.name) for d, evs in wa.days for e in evs]
+    assert ("2026-12-07", "close", "Alpha Co") in flat and ("2026-12-08", "allot", "Alpha Co") in flat
+    assert ("2026-12-08", "open", "Beta Co") in flat and ("2026-12-10", "list", "Alpha Co") in flat
+    assert not any(n == "Gamma Co" for _, _, n in flat) and ("2026-12-15", "list", "Beta Co") not in flat
+    _, rendered = render_week_png(wa, today, str(tmp_path / "w.png"))
+    assert check_week(wa, rendered) == [] and last_render_info()["height"] <= MAX_H
+    assert set(rendered) == set(expected_week_map(wa))
+    assert "Last day to apply: Alpha Co" in week_text(wa) and len(week_text(wa)) <= 1000
+    # a tampered picture must fail the check
+    rendered["d0e0.name"] = "Wrong Co"
+    assert check_week(wa, rendered)

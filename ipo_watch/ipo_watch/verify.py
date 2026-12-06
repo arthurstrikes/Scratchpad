@@ -147,6 +147,15 @@ def expected_strip_map(results: list) -> dict[str, str]:
     return out
 
 
+def check_week(wa, rendered: dict[str, str]) -> list[Mismatch]:
+    from .weekahead import expected_week_map
+    exp = expected_week_map(wa)
+    bad = [Mismatch(k, w, rendered.get(k, "<missing from image>"))
+           for k, w in exp.items() if _norm(rendered.get(k, "\0")) != _norm(w)]
+    bad += [Mismatch(k, "<not in dataset>", v) for k, v in rendered.items() if k not in exp]
+    return bad
+
+
 def check_listing(results: list, rendered: dict[str, str]) -> list[Mismatch]:
     exp = expected_listing_map(results)
     bad = [Mismatch(k, w, rendered.get(k, "<missing from image>"))
