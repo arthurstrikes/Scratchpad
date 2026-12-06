@@ -1693,3 +1693,18 @@ def test_report_and_image_show_the_real_run_time_not_a_fixed_five_pm():
     assert "| 5:06 PM IST" in build_report(ds) and "5:06 PM IST" in build_html(ds)
     ds.generated_at = datetime(2026, 12, 6, 14, 1, tzinfo=IST)
     assert "| 2:01 PM IST" in build_report(ds) and "5:00 PM IST" not in build_html(ds)
+
+
+def test_silent_daily_run_saves_everything_but_sends_nothing(monkeypatch, tmp_path):
+    # 6 Dec 2026 (user: "send me only 1 copy every day"): the session backup runs --silent on days
+    # the routine delivered, so Telegram gets one copy while the saved history stays current.
+    from ipo_watch import run, telegram
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "t"); monkeypatch.setenv("TELEGRAM_CHAT_ID", "1")
+    sent = []
+    monkeypatch.setattr(telegram, "_post", lambda m, f, files=None: sent.append(m) or {})
+    out = tmp_path / "out"
+    rc = run.main(["--fixture-dir", os.path.join(os.path.dirname(__file__), "..", "fixtures", "busy"),
+                   "--outdir", str(out), "--date", "2026-10-14", "--silent"])
+    assert rc == 0 and sent == [] and run.TELEGRAM_RESULT["status"] == "skipped"
+    assert any(f.endswith(".png") for f in os.listdir(out)) and any(f.endswith("-dataset.json") for f in os.listdir(out))
+    run.SILENT["on"] = False
