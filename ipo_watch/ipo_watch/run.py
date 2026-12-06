@@ -143,6 +143,15 @@ def check_pages(sub_html: str, gmp_html: str, sub_rows: list, gmp_rows: list) ->
     if sub_rows and not gmp_rows:
         raise FetchError("IPOWatch's subscription page shows open IPOs but its GMP page lists "
                          "none - the pages disagree, nothing published")
+    # 6 Dec 2026: GitHub's runner was served a cut-down subscription page (0 rows and none of the
+    # usual "Tracking N open IPOs" line) while the GMP page listed open IPOs, and the run delivered a
+    # report full of "Not updated". A real page always announces its count, so a page with no rows and
+    # no announcement is treated as cut down: nothing is published. (An explicit "0 open IPOs" with
+    # open IPOs on the GMP page still gives an honest "Not updated" report.)
+    open_on_gmp = [r for r in gmp_rows if r.status == Status.OPEN and r.board != Board.SME]
+    if open_on_gmp and not sub_rows and n_sub["open"] is None:
+        raise FetchError(f"IPOWatch's subscription page showed no rows and no count while its GMP page lists "
+                         f"{len(open_on_gmp)} open Mainboard IPO(s) - looks like a cut-down page, nothing published")
     return (not sub_rows and not gmp_rows and explicit_empty(sub_html, "subscription")
             and explicit_empty(gmp_html, "gmp"))
 

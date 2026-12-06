@@ -1708,3 +1708,18 @@ def test_silent_daily_run_saves_everything_but_sends_nothing(monkeypatch, tmp_pa
     assert rc == 0 and sent == [] and run.TELEGRAM_RESULT["status"] == "skipped"
     assert any(f.endswith(".png") for f in os.listdir(out)) and any(f.endswith("-dataset.json") for f in os.listdir(out))
     run.SILENT["on"] = False
+
+
+def test_a_cut_down_subscription_page_with_open_ipos_on_the_gmp_page_stops_the_run():
+    # 6 Dec 2026: GitHub's first real send got a subscription page with 0 rows and no count line and
+    # delivered a report of "Not updated". That must stop the run; an honest "0 open IPOs" must not.
+    import pytest
+    from ipo_watch.fetch import FetchError
+    from ipo_watch.run import check_pages
+    from ipo_watch.models import Status
+    open_gmp = _open("Open Co", date(2026, 12, 6), Decimal("3"), Decimal("2"), gmp=Decimal("40"))
+    open_gmp.status = Status.OPEN
+    with pytest.raises(FetchError, match="cut-down page"):
+        check_pages("<html><body>Loading</body></html>", "<html></html>", [], [open_gmp])
+    # an explicit zero count is a real (if odd) page: no abort
+    check_pages("<html><body>Tracking 0 open IPOs</body></html>", "<html></html>", [], [open_gmp])

@@ -68,7 +68,9 @@ Think of it as a newsroom of one, working a fixed shift:
 
 ## 2. Why we built it
 
-- The owner shares a clear daily IPO update on WhatsApp. Doing that by hand means visiting a cluttered website
+- The owner shares a clear daily IPO update on WhatsApp with a small trading community, including the people
+  through whom the owner applies for IPOs, so it has to be dependable and instantly understandable.
+- (Original reason:) the owner shares a clear daily IPO update on WhatsApp. Doing that by hand means visiting a cluttered website
   on a phone, copying numbers, retyping, and hoping nothing is wrong or stale.
 - Grey-market numbers are noisy and unofficial. A report that quietly mixes sources, rounds oddly, or
   repeats Friday's figures on a Sunday does harm. The goal was a report people can trust **because it is
@@ -137,6 +139,7 @@ Think of it as a newsroom of one, working a fixed shift:
 | I once sent 100+ requests to the site while testing | Test on saved pages; keep the live load small and polite |
 | Early on I suggested a channel that would not reach WhatsApp contacts | Check the idea against how the audience actually uses their phones |
 | A routine and a backup both sending meant two copies a day | Give each a clear role: one sender, one quiet safety net |
+| The first GitHub send-out (6 Dec) delivered a report full of "Not updated", because GitHub was served a cut-down page and the checks let it through | A dry run passing three times is not proof. Do one real test before going live, and treat "page has no rows and no count line" as a stop sign. Fixed the same day, with a test |
 | The first GitHub attempt was refused by the site's bot protection | We do not try to evade protection. We waited, then proved it works from a normal browser path |
 
 ---
