@@ -36,6 +36,9 @@ from .verify import check, check_listing
 
 # "delivered" | "failed" | "not configured" - set by publish()/_midday(), read by main().
 TELEGRAM_RESULT = {"status": "not configured"}
+# --silent (6 Dec 2026, user: "send me only 1 copy every day"): run the whole daily pipeline and save the
+# history, but send nothing to Telegram. Used by the session backup on days the 5:00 PM routine delivered.
+SILENT = {"on": False}
 
 
 def _log(msg: str) -> None:
@@ -343,7 +346,10 @@ def publish(ds: Dataset, outdir: str) -> dict[str, str]:
     # Telegram is an additional delivery channel, not a data-accuracy control.
     # A Telegram outage must never be reported the same way as a bad number,
     # so failures here are logged plainly and never change the run's exit code.
-    if telegram.configured():
+    if SILENT["on"]:
+        TELEGRAM_RESULT["status"] = "skipped"
+        _log("telegram  -> skipped (silent run: report saved, nothing sent)")
+    elif telegram.configured():
         try:
             telegram.send_report(paths["image"], build_report(ds), caption=build_photo_caption(ds),
                                  copy_caption=build_caption(ds, whatsapp=True), send_full_report=False)
@@ -541,7 +547,7 @@ def _weekly_mode(args, today: date) -> int:
 
 def _alert(msg: str) -> None:
     """Tell the user on Telegram that today's run failed. Never raises."""
-    if not telegram.configured():
+    if SILENT["on"] or not telegram.configured():
         return
     try:
         telegram.send_alert(msg)
@@ -573,7 +579,10 @@ def main(argv: list[str] | None = None) -> int:
                          "backfill = save past listing results for the GMP track record (sends nothing)")
     ap.add_argument("--force", action="store_true",
                     help="listing mode: send again even if already sent")
+    ap.add_argument("--silent", action="store_true",
+                    help="daily mode: do everything and save the history, but send nothing to Telegram")
     args = ap.parse_args(argv)
+    SILENT["on"] = bool(args.silent and args.mode == "daily")
 
     today = date.fromisoformat(args.date) if args.date else datetime.now(IST).date()
 
@@ -583,7 +592,7 @@ def main(argv: list[str] | None = None) -> int:
     if live:
         history.restore(args.outdir, _log)            # a fresh machine gets the saved reports back
     rc = _dispatch(args, today)
-    if live and rc == 0 and args.mode != "midday" and telegram.configured():
+    if live and rc == 0 and args.mode != "midday" and (telegram.configured() or SILENT["on"]):
         history.save(args.outdir, _log)               # only after a real run, never a dry one
     return rc
 
