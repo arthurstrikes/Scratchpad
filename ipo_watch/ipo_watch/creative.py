@@ -180,18 +180,30 @@ main{{padding:4px 40px 0}}
 svg.spark{{display:block;flex:none}}
 .lab{{display:block;font-size:13px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}}
 .more{{padding:var(--pad) 24px var(--pad) 27px;border-top:1px solid var(--line);font-size:var(--sub);color:var(--ink-3);font-style:italic}}
-.wkday{{display:flex;align-items:center;gap:12px;margin:var(--gap) 2px 8px}}
-.wkday .dn{{font-size:calc(var(--nm) - 2px);font-weight:700;letter-spacing:.3px}}
-.wkday .rule{{flex:1;height:1px;background:var(--line)}}
-.wkev{{display:grid;grid-template-columns:210px minmax(0,1fr) auto;align-items:center;gap:18px;
-      padding:calc(var(--pad) - 2px) 24px calc(var(--pad) - 2px) 22px;border-top:1px solid var(--line)}}
-.wkev:first-child{{border-top:0}}
-.chip{{font-size:13px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;border-radius:12px;
-      padding:5px 11px 4px;white-space:nowrap;text-align:center;border:1.5px solid currentColor}}
-.chip.k-open{{color:var(--good)}} .chip.k-close{{background:var(--warn);border-color:var(--warn);color:#111}}
-.chip.k-allot{{color:var(--ink-2)}} .chip.k-list{{color:var(--brand)}}
-.wkev .nm{{font-size:calc(var(--nm) - 2px)}}
-.wkev .dt{{font-size:var(--sub);color:var(--ink-2);white-space:nowrap}}
+.wkglance{{font-size:20px;font-weight:500;color:var(--ink-2);padding:14px 2px 2px;letter-spacing:.2px}}
+.wkcard{{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start;margin-top:var(--gap);
+        background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;
+        padding:var(--pad) 24px var(--pad) 20px}}
+.wkcard.deadline{{border-left-color:var(--warn)}}
+.wkrail{{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding-top:2px}}
+.wkrail .dow{{font-size:17px;font-weight:700;color:var(--ink-2);letter-spacing:.4px}}
+.wkrail .dd{{font-size:calc(var(--pct) * 1.45);color:var(--ink);line-height:.95}}
+.wkrail .dmon{{font-size:17px;font-weight:500;color:var(--ink-3)}}
+.wkrail .tag{{margin-top:6px;font-size:12.5px;font-weight:700;color:var(--warn);background:var(--warn-soft);
+             border-radius:12px;padding:4px 10px 3px}}
+.wkbody{{display:flex;flex-direction:column;gap:calc(var(--pad) * .9)}}
+.wkgrp{{display:grid;grid-template-columns:188px minmax(0,1fr);gap:10px;align-items:baseline}}
+.wkgrp .gl{{display:flex;align-items:center;gap:10px;font-size:calc(var(--sub) + 1px);font-weight:500;color:var(--ink-2)}}
+.wkgrp .gd{{width:10px;height:10px;border-radius:50%;flex:none;background:var(--ink-3)}}
+.wkgrp.k-close .gl{{color:var(--warn);font-weight:700}} .wkgrp.k-close .gd{{background:var(--warn)}}
+.wkgrp.k-open .gd{{background:var(--good)}} .wkgrp.k-list .gd{{background:var(--brand)}}
+.wkrows{{display:flex;flex-direction:column;gap:3px;min-width:0}}
+.wkrow{{display:flex;justify-content:space-between;align-items:baseline;gap:16px}}
+.wkrow .nm,.wkinline .nm{{font-size:var(--nm);font-weight:700;line-height:1.15}}
+.wkrow .dt{{font-size:var(--sub);color:var(--ink-2);white-space:nowrap}}
+.wkinline{{display:flex;flex-wrap:wrap;gap:2px 0}}
+.wkinline .nm{{font-size:calc(var(--nm) - 3px);font-weight:700}}
+.wkinline .nm:not(:last-child):after{{content:"·";color:var(--ink-3);margin:0 12px;font-weight:400}}
 .fine{{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:4px;font-size:var(--fine);color:var(--ink-3)}}
 .fine .f+.f:before{{margin:0 12px}}
 .fine .fl{{font-size:12.5px}}
@@ -559,17 +571,27 @@ def build_listing_html(results: list, run_date, tier: int = 0) -> str:
 
 
 def build_week_html(wa, run_date, tier: int = 0) -> str:
-    """The Week-Ahead card: a day-by-day calendar of what to do and by when, in the daily image's style."""
-    from .weekahead import day_label
+    """The Week-Ahead card: one card per day, the date as the hero, the deadline in amber."""
     days_html = ""
-    for i, (d, evs) in enumerate(wa.days):
-        rows = "".join(
-            f'<div class="wkev"><span class="chip k-{e.kind}" data-verify="d{i}e{j}.kind">{_e(e.label)}</span>'
-            f'<span class="nm" data-verify="d{i}e{j}.name">{_e(e.name)}</span>'
-            + (f'<span class="dt" data-verify="d{i}e{j}.detail">{_e(e.detail)}</span>' if e.detail else "<span></span>")
-            + "</div>" for j, e in enumerate(evs))
-        days_html += (f'<div class="wkday"><span class="dn" data-verify="d{i}.day">{_e(day_label(d))}</span>'
-                      f'<span class="rule"></span></div><div class="rows">{rows}</div>')
+    for i, day in enumerate(wa.days):
+        groups = ""
+        for g, grp in enumerate(day.groups):
+            key = f"d{i}g{g}"
+            if grp.kind in ("allot", "list"):
+                body = '<div class="wkinline">' + "".join(
+                    f'<span class="nm" data-verify="{key}e{j}.name">{_e(e.name)}</span>' for j, e in enumerate(grp.events)) + "</div>"
+            else:
+                body = '<div class="wkrows">' + "".join(
+                    f'<div class="wkrow"><span class="nm" data-verify="{key}e{j}.name">{_e(e.name)}</span>'
+                    f'<span class="dt" data-verify="{key}e{j}.detail">{_e(e.detail)}</span></div>' for j, e in enumerate(grp.events)) + "</div>"
+            groups += (f'<div class="wkgrp k-{grp.kind}"><div class="gl"><i class="gd"></i>'
+                       f'<span data-verify="{key}.kind">{_e(grp.label)}</span></div>{body}</div>')
+        tag = f'<span class="tag" data-verify="d{i}.tag">{_e(day.tag)}</span>' if day.tag else ""
+        urgent = " deadline" if any(grp.kind == "close" for grp in day.groups) else ""
+        days_html += (f'<div class="wkcard{urgent}"><div class="wkrail"><span class="dow" data-verify="d{i}.dow">{_e(day.date.strftime("%a"))}</span>'
+                      f'<span class="dd num" data-verify="d{i}.date">{_e(day.date.strftime("%d"))}</span>'
+                      f'<span class="dmon" data-verify="d{i}.mon">{_e(day.date.strftime("%b"))}</span>{tag}</div>'
+                      f'<div class="wkbody">{groups}</div></div>')
     date_txt = run_date.strftime("%d %b %Y") if run_date else ""
     body = days_html or '<div class="empty">No Mainboard IPO dates fall in the next 7 days.</div>'
     return f"""<!doctype html><html><head><meta charset="utf-8">
@@ -580,10 +602,11 @@ def build_week_html(wa, run_date, tier: int = 0) -> str:
     <div class="when"><span class="num" data-verify="wk.title">{_e(wa.title)}</span><small>Issued {_e(date_txt)}</small></div>
   </div>
   <main>
+    <div class="wkglance" data-verify="wk.glance">{_e(wa.glance)}</div>
     {body}
     <div class="ftr">
-      <div class="legend"><span>Last day to apply = final day bids are accepted</span><span>Dates can change; NSE's date wins for listings</span></div>
-      <div class="legend"><span>Open and upcoming Mainboard IPOs, plus closed ones awaiting listing with GMP above {GMP_HIGHLIGHT_THRESHOLD_PCT:g}%</span><span>Not investment advice</span></div>
+      <div class="legend"><span>Last day to apply = the final day bids are accepted</span><span>Dates can change; NSE's date wins for listings</span></div>
+      <div class="legend"><span>Includes allotment and listing dates of IPOs that closed in the last 7 days</span><span>Not investment advice</span></div>
       <div class="src"><div>Source: <b>{_e(SOURCE_NAME)}</b></div>{_brand_html()}<div></div></div>
     </div>
   </main>

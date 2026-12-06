@@ -364,7 +364,8 @@ def apply_nse_listing_dates(ds: Dataset, equities: list[dict]) -> None:
 
 
 def find_awaiting(ds: Dataset, directory: str, today: date,
-                  window_days: int = 14, equities: Optional[list] = None) -> list[IPO]:
+                  window_days: int = 14, equities: Optional[list] = None,
+                  hot_only: bool = True) -> list[IPO]:
     """Closed Mainboard IPOs that have not listed yet and whose GMP is above the
     High GMP line (the user's rule, 18 Oct 2026). Allotment and listing dates
     come from our own saved reports of the IPO while it was open."""
@@ -382,7 +383,7 @@ def find_awaiting(ds: Dataset, directory: str, today: date,
     for ipo in ds.recently_closed:
         key = norm_key(ipo.name)
         if (not ipo.close_date or not 0 < (today - ipo.close_date).days <= window_days
-                or key in listed or not ipo.is_hot):
+                or key in listed or (hot_only and not ipo.is_hot)):
             continue
         ipo.allotment_date, ipo.listing_date = dates.get(key, (None, None))
         if equities:

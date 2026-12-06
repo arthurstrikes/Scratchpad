@@ -539,7 +539,13 @@ def _week_mode(args, today: date) -> int:
         _log("week: no saved daily report to build from - nothing to send")
         return 0
     ds = dataset_from_json(os.path.join(args.outdir, files[-1]))
-    wa = week_ahead(ds, today)
+    closed = []
+    try:                                  # recently closed IPOs: dates only (owner's call, 6 Dec 2026)
+        nse = fetch_equities() or []
+        closed = find_awaiting(ds, args.outdir, today, window_days=7, equities=nse, hot_only=False)
+    except Exception as exc:  # noqa: BLE001  best-effort: the card is still useful without them
+        _log(f"week: could not add recently closed IPOs ({type(exc).__name__}: {exc})")
+    wa = week_ahead(ds, today, closed)
     if not wa.days:
         _log("week: no Mainboard IPO dates fall in the next 7 days - nothing to send")
         return 0
