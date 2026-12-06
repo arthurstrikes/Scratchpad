@@ -29,7 +29,7 @@ CARD_W = 1080
 # WhatsApp crops very tall images in the chat thread, so the card is held to
 # 4:5 or squarer by stepping through denser layout tiers until it fits.
 MAX_H = 1350
-TIERS = (0, 1, 2, 3, 4, 5)
+TIERS = (0, 3, 5, 6)   # design pass v2 (7 Dec): three sizes instead of six, so type is consistent from day to day
 
 _RING_SVG = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='5'>"
              "<circle cx='50' cy='50' r='44'/><circle cx='50' cy='50' r='27'/><circle cx='50' cy='50' r='10' fill='white' stroke='none'/></svg>")
@@ -219,6 +219,31 @@ svg.spark{{display:block;flex:none}}
          overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 .kpi .kn.na{{color:var(--ink-3);font-weight:400;font-style:italic}}
 
+/* ---------- design pass v2, option 2: one compact context card (leaders + track record) ---------- */
+.ctx{{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 16px 9px}}
+.crow{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px}}
+.crow.four{{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cx{{min-width:0;padding:2px 0}}
+.cl{{font-size:13.5px;font-weight:500;letter-spacing:.4px;color:var(--ink-3);white-space:nowrap}}
+.cv{{font-size:30px;line-height:1.05;margin-top:1px;color:var(--ink)}}
+.cv.good,.cv.up{{color:var(--good)}} .cv.down{{color:var(--bad)}} .cv.mute{{color:var(--ink-3)}}
+.cn{{font-size:15px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}}
+.cn.na{{color:var(--ink-3);font-weight:400;font-style:italic}}
+.chead{{margin:7px 0 3px;padding-top:7px;border-top:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--ink-3)}}
+.crow.four .cn{{font-weight:400;font-size:13.5px;color:var(--ink-3)}}
+.t3 .ctx{{margin-top:10px;padding:6px 14px 7px}} .t3 .cv{{font-size:27px}} .t3 .cn{{font-size:14px}}
+.t5 .ctx,.t6 .ctx{{margin-top:6px;padding:4px 12px 5px}} .t5 .cv,.t6 .cv{{font-size:24px}} .t5 .cl,.t6 .cl{{font-size:12.5px}}
+.t5 .cn,.t6 .cn{{font-size:13px}} .t5 .chead,.t6 .chead{{margin:4px 0 2px;padding-top:4px;font-size:12.5px}}
+
+/* ---------- breathing room (owner, 7 Dec: the third block looked rushed): the tight tiers keep a floor of space
+   between sections and inside the closed / recently-listed rows ---------- */
+.t5 .sec-h,.t6 .sec-h{{margin-top:9px;margin-bottom:5px}}
+.t5 .sec-h.slim,.t6 .sec-h.slim{{margin-top:10px;margin-bottom:5px}}
+.t5 .arow,.t6 .arow{{padding-top:5px;padding-bottom:5px}}
+.t5 .lrow,.t6 .lrow{{padding-top:4px;padding-bottom:4px}}
+.t5 .ctx,.t6 .ctx{{margin-top:9px}}
+.t5 .ftr,.t6 .ftr{{margin-top:8px;padding-top:7px}}
+
 /* ---------- footer ---------- */
 .ftr{{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}}
 .warn{{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:4px;
@@ -237,6 +262,23 @@ svg.spark{{display:block;flex:none}}
 .brand .sig{{font-style:normal;text-transform:none;letter-spacing:.5px;font-size:16px;font-weight:700;
             color:var(--brand);opacity:.9;margin-left:2px;padding-left:12px;border-left:1px solid var(--line)}}
 .src .stale{{color:var(--warn)}}
+
+/* ---------- design pass v2: one calm type system ----------
+   Labels are sentence case and quiet (the structure, not the shouting, carries the hierarchy); figures and
+   names carry the weight; fine print is larger and shorter-lined. Status pills stay as the only capitals. */
+.fl{{text-transform:none;letter-spacing:.2px;font-size:calc(var(--sub) - 1px);font-weight:500;color:var(--ink-3)}}
+.fine .fl{{font-size:calc(var(--fine) - 1px)}}
+.sec-h h2{{font-size:15px;letter-spacing:3.2px}}
+.tile .kl,.kpi .kl{{text-transform:none;letter-spacing:.6px;font-size:15px;color:var(--ink-3)}}
+.t3 .tile .kl,.t3 .kpi .kl{{font-size:14px}}
+.t5 .tile .kl,.t5 .kpi .kl{{font-size:13.5px}}
+.t5{{--nm:20px; --sub:14.5px; --fine:13.5px; --pad:3px}}
+.t5 .legend{{font-size:13.5px}} .t5 .src{{font-size:13.5px}}
+.t6{{--nm:19.5px; --sub:14px; --fine:13px; --pad:2.5px; --pct:29px}}
+.legend{{font-size:15.5px;line-height:1.5}}
+.t3 .legend{{font-size:14.5px}}
+.row.hot{{background:linear-gradient(90deg,rgba(255,107,53,.07),transparent 38%)}}
+.nm{{letter-spacing:.1px}}
 """
 
 
@@ -374,51 +416,53 @@ def _await_row(ipo: IPO, idx: int) -> str:
     </div>"""
 
 
-def _track_tiles(tr) -> str:
-    def tile(label: str, value: Optional[str], note: str, key: str, tone: str = "") -> str:
+def _context_strip(ds: Dataset) -> str:
+    """Design pass v2, option 2 (owner, 7 Dec): the leaders and the GMP track record folded into ONE quiet
+    card, so the IPO rows above keep the height. Every figure keeps the data-verify key it always had."""
+    from .merge import leader
+    top_gmp = next((i for i in rank_by_gmp(ds) if i.gmp_pct is not None), None)
+    top_ret, top_tot = leader(ds, "retail_sub"), leader(ds, "total_sub")
+
+    def lead(label: str, ipo: Optional[IPO], value: str, key: str, good: bool) -> str:
+        if ipo is None:
+            return (f'<div class="cx"><div class="cl">{_e(label)}</div>'
+                    f'<div class="cv num mute">—</div>'
+                    f'<div class="cn na">{"No IPO open today" if not ds.open_ipos else "Not updated"}</div></div>')
+        return (f'<div class="cx"><div class="cl">{_e(label)}</div>'
+                f'<div class="cv num{" good" if good else ""}" data-verify="{key}.val">{_e(value)}</div>'
+                f'<div class="cn" data-verify="{key}.name">{_e(ipo.name)}</div></div>')
+
+    def stat(label: str, value: Optional[str], key: str, tone: str = "", note: str = "") -> str:
         if value is None:
             return ""
-        return (f'<div class="tile"><div class="kl">{_e(label)}</div>'
-                f'<div class="tv num {tone}" data-verify="{key}">{_e(value)}</div>'
-                f'<div class="tn">{_e(note)}</div></div>')
+        return (f'<div class="cx"><div class="cl">{_e(label)}</div>'
+                f'<div class="cv num {tone}" data-verify="{key}">{_e(value)}</div>'
+                f'<div class="cn">{_e(note)}</div></div>')
+
     sign = lambda t: "up" if t.startswith("+") else "down" if t.startswith("-") else ""  # noqa: E731
-    return f"""<div class="sec-h slim2"><span class="dot lst"></span><h2 data-verify="trk.title">{_e(tr.title)}</h2><span class="rule"></span></div>
-    <div class="tiles">
-      {tile("Avg listing gain", tr.gain_text, "issue price → first-day open", "trk.gain", sign(tr.gain_text))}
-      {tile("Opened above issue", tr.up_text, "listings that gained on day one", "trk.up")}
-      {tile("Avg first day", tr.day1_text, "open → close", "trk.day1", sign(tr.day1_text or ""))}
-      {tile("GMP accuracy", tr.acc_text, tr.acc_note or "", "trk.acc") if tr.acc_text else ""}
-    </div>"""
+    out = ['<div class="ctx">',
+           '<div class="crow">',
+           lead("Highest GMP", top_gmp, top_gmp.gmp_pct_text if top_gmp else "", "lead_gmp", True),
+           lead("Top Retail", top_ret, top_ret.retail_text if top_ret else "", "lead_ret", False),
+           lead("Top Total", top_tot, top_tot.total_text if top_tot else "", "lead_tot", False),
+           "</div>"]
+    tr = ds.track_record
+    if tr:
+        out += [f'<div class="chead" data-verify="trk.title">{_e(tr.title)}</div>',
+                '<div class="crow four">',
+                stat("Avg listing gain", tr.gain_text, "trk.gain", sign(tr.gain_text or ""), "issue → first-day open"),
+                stat("Opened above issue", tr.up_text, "trk.up", "", "gained on day one"),
+                stat("Avg first day", tr.day1_text, "trk.day1", sign(tr.day1_text or ""), "open → close"),
+                stat("GMP accuracy", tr.acc_text, "trk.acc", "", tr.acc_note or "") if tr.acc_text else "",
+                "</div>"]
+    out.append("</div>")
+    return "".join(out)
 
 
 def _section(title: str, dot: str, rows: list[str], empty: str, count: Optional[int] = None) -> str:
     body = f'<div class="rows">{"".join(rows)}</div>' if rows else f'<div class="empty">{_e(empty)}</div>'
     return (f'<div class="sec-h"><span class="dot {dot}"></span><h2>{_e(title)}</h2>'
             f'<span class="rule"></span><span class="num">{len(rows) if count is None else count}</span></div>{body}')
-
-
-def _leaders(ds: Dataset) -> str:
-    from .merge import leader
-    ranked = rank_by_gmp(ds)
-    top_gmp = next((i for i in ranked if i.gmp_pct is not None), None)
-    top_ret = leader(ds, "retail_sub")
-    top_tot = leader(ds, "total_sub")
-
-    def box(label: str, ipo: Optional[IPO], value: str, key: str, good: bool) -> str:  # noqa: C901
-        if ipo is None:
-            return (f'<div class="kpi"><div class="kl">{_e(label)}</div>'
-                    f'<div class="kv num" style="color:var(--ink-3)">—</div>'
-                    f'<div class="kn na">{"No IPO open today" if not ds.open_ipos else "Not updated"}</div></div>')
-        cls = "kv num good" if good else "kv num"
-        return (f'<div class="kpi"><div class="kl">{_e(label)}</div>'
-                f'<div class="{cls}" data-verify="{key}.val">{_e(value)}</div>'
-                f'<div class="kn" data-verify="{key}.name">{_e(ipo.name)}</div></div>')
-
-    return f"""<div class="kpis">
-      {box("Highest GMP", top_gmp, top_gmp.gmp_pct_text if top_gmp else "", "lead_gmp", True)}
-      {box("Top Retail", top_ret, top_ret.retail_text if top_ret else "", "lead_ret", False)}
-      {box("Top Total", top_tot, top_tot.total_text if top_tot else "", "lead_tot", False)}
-    </div>"""
 
 
 def _brand_html() -> str:
@@ -449,7 +493,6 @@ def build_html(ds: Dataset, tier: int = 0, strip_rows: Optional[int] = None) -> 
             '<div class="sec-h"><span class="dot up"></span><h2>Closed · awaiting listing</h2>'
             f'<span class="rule"></span><span class="num">{len(ds.awaiting)}</span></div>'
             '<div class="rows">' + "".join(_await_row(i, n) for n, i in enumerate(ds.awaiting)) + "</div>")
-    track_html = _track_tiles(ds.track_record) if ds.track_record else ""
 
     strip = strip_listings(ds.recent_listings, ds.run_date)
     strip = strip if strip_rows is None else strip[:strip_rows]
@@ -486,8 +529,7 @@ def build_html(ds: Dataset, tier: int = 0, strip_rows: Optional[int] = None) -> 
     {_section("Upcoming", "up", up_rows, "No Mainboard IPOs are scheduled yet.", len(ds.upcoming_ipos))}
     {await_html}
     {strip_html}
-    {_leaders(ds)}
-    {track_html}
+    {_context_strip(ds)}
     <div class="ftr">
       {warn_html}
       <div class="legend"><span>GMP = Grey Market Premium</span><span>High GMP = above {GMP_HIGHLIGHT_THRESHOLD_PCT:g}%</span><span>▲/▼ = change since our previous update</span>{"<span>Awaiting listing = closed, GMP above " + f"{GMP_HIGHLIGHT_THRESHOLD_PCT:g}" + "%</span>" if ds.awaiting else ""}{"<span>Listed = issue to first-day open · Day 1 = open to close · GMP said = last reported</span>" if strip else ""}</div>
