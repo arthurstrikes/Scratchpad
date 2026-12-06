@@ -388,7 +388,7 @@ def build_caption(ds: Dataset, whatsapp: bool = False) -> str:
         lines.append(f"{dot} {b}{ipo.name}{b} · {b}{ipo.gmp_pct_text}{b} ({ipo.gmp_text}){arrow}{closing}")
     out = [head, ""]
     used = len(head) + len(tail) + 4
-    more = len("+99 more in the image") + 1
+    more = len("+99 more not shown here") + 1
     shown = 0
     for line in lines:
         if used + len(line) + 1 + more > limit:
@@ -397,8 +397,33 @@ def build_caption(ds: Dataset, whatsapp: bool = False) -> str:
         used += len(line) + 1
         shown += 1
     if shown < len(lines):
-        out.append(f"+{len(lines) - shown} more in the image")
+        out.append(f"+{len(lines) - shown} more not shown here")
     return "\n".join(out + ["", tail])
+
+
+IMAGE_MAX_ROWS = 10
+
+
+def image_rows(ds: Dataset):
+    """The IPO rows the image draws, at most IMAGE_MAX_ROWS (user, 5 Dec 2026: "cap the image at 10 rows").
+
+    Open IPOs come first. Upcoming IPOs fill the room that is left, nearest start date first (ties: higher
+    GMP first); the ones that do not fit are counted, not drawn, and the short caption lists them all.
+    The list keeps the existing on-image order (open, then upcoming by GMP). Returns (open, upcoming, hidden)."""
+    open_ = list(ds.open_ipos[:IMAGE_MAX_ROWS])
+    room = IMAGE_MAX_ROWS - len(open_)
+    ups = list(ds.upcoming_ipos)
+    if len(ups) > room:
+        far = date.max
+        order = sorted(range(len(ups)), key=lambda k: (ups[k].open_date or far, -(ups[k].gmp_pct if ups[k].gmp_pct is not None else -1)))
+        keep = set(order[:max(room, 0)])
+        ups = [u for k, u in enumerate(ups) if k in keep]
+    hidden = len(ds.open_ipos) - len(open_) + len(ds.upcoming_ipos) - len(ups)
+    return open_, ups, hidden
+
+
+def image_more_text(hidden: int) -> str:
+    return f"+{hidden} more IPO{'s' if hidden != 1 else ''} not drawn here · all listed in the caption below"
 
 
 def build_photo_caption(ds: Dataset) -> str:

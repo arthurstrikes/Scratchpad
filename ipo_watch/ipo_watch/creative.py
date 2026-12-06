@@ -22,7 +22,7 @@ from .config import BRAND_INITIAL, BRAND_NAME, CHROMIUM_PATH, GMP_HIGHLIGHT_THRE
 from .fonts import DISPLAY_STACK, FONT_STACK, font_face_css
 from .listing import strip_listings
 from .merge import Dataset, rank_by_gmp
-from .report import glance_text, subscription_stale_date
+from .report import glance_text, image_more_text, image_rows, subscription_stale_date
 from .models import IPO
 
 CARD_W = 1080
@@ -179,6 +179,7 @@ main{{padding:4px 40px 0}}
 .tr.na{{color:var(--ink-3);font-weight:400;font-style:italic;font-size:16px}}
 svg.spark{{display:block;flex:none}}
 .lab{{display:block;font-size:13px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}}
+.more{{padding:var(--pad) 24px var(--pad) 27px;border-top:1px solid var(--line);font-size:var(--sub);color:var(--ink-3);font-style:italic}}
 .fine{{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:4px;font-size:var(--fine);color:var(--ink-3)}}
 .fine .f+.f:before{{margin:0 12px}}
 .fine .fl{{font-size:12.5px}}
@@ -368,10 +369,10 @@ def _track_tiles(tr) -> str:
     </div>"""
 
 
-def _section(title: str, dot: str, rows: list[str], empty: str) -> str:
+def _section(title: str, dot: str, rows: list[str], empty: str, count: Optional[int] = None) -> str:
     body = f'<div class="rows">{"".join(rows)}</div>' if rows else f'<div class="empty">{_e(empty)}</div>'
     return (f'<div class="sec-h"><span class="dot {dot}"></span><h2>{_e(title)}</h2>'
-            f'<span class="rule"></span><span class="num">{len(rows)}</span></div>{body}')
+            f'<span class="rule"></span><span class="num">{len(rows) if count is None else count}</span></div>{body}')
 
 
 def _leaders(ds: Dataset) -> str:
@@ -413,9 +414,12 @@ def build_html(ds: Dataset, tier: int = 0, strip_rows: Optional[int] = None) -> 
     """strip_rows: how many Recently-listed rows to draw (None = all that qualify, 0 = none)."""
     date_txt = ds.run_date.strftime("%d %b %Y") if ds.run_date else ""
 
-    open_rows = [_row(i, n, True, ds.run_date) for n, i in enumerate(ds.open_ipos)]
-    off = len(ds.open_ipos)
-    up_rows = [_row(i, off + n, False, ds.run_date) for n, i in enumerate(ds.upcoming_ipos)]
+    shown_open, shown_up, hidden = image_rows(ds)
+    open_rows = [_row(i, n, True, ds.run_date) for n, i in enumerate(shown_open)]
+    off = len(shown_open)
+    up_rows = [_row(i, off + n, False, ds.run_date) for n, i in enumerate(shown_up)]
+    if hidden:
+        up_rows.append(f'<div class="more" data-verify="more">{_e(image_more_text(hidden))}</div>')
 
     await_html = ""
     if ds.awaiting:
@@ -456,8 +460,8 @@ def build_html(ds: Dataset, tier: int = 0, strip_rows: Optional[int] = None) -> 
   </div>
   <main>
     <div class="glance" data-verify="glance">{_e(glance_text(ds))}</div>
-    {_section("Open now", "open", open_rows, "No Mainboard IPOs are open today.")}
-    {_section("Upcoming", "up", up_rows, "No Mainboard IPOs are scheduled yet.")}
+    {_section("Open now", "open", open_rows, "No Mainboard IPOs are open today.", len(ds.open_ipos))}
+    {_section("Upcoming", "up", up_rows, "No Mainboard IPOs are scheduled yet.", len(ds.upcoming_ipos))}
     {await_html}
     {strip_html}
     {_leaders(ds)}

@@ -869,10 +869,10 @@ def test_photo_caption_is_compact_ranked_and_within_telegram_limit():
     cap = build_caption(ds)
     assert len(cap) <= 1024 and cap.startswith("📊 IPO Watch · 15 Oct") and "*" not in cap
     assert cap.index("Company number 40") < cap.index("Company number 39")   # ranked by GMP %
-    assert "more in the image" in cap
+    assert "more not shown here" in cap
     small = build_caption(build_dataset([], [mk("Acme", Decimal("5"), Decimal("100"),
                                                 o=date(2026, 10, 13), c=D)], D))
-    assert "⏰ closes today" in small and "more in the image" not in small
+    assert "⏰ closes today" in small and "more not shown here" not in small
 
 
 def test_whatsapp_caption_stays_under_whatsapps_limit_and_keeps_markup():
@@ -881,7 +881,7 @@ def test_whatsapp_caption_stays_under_whatsapps_limit_and_keeps_markup():
             for i in range(1, 41)]
     cap = build_caption(build_dataset([], ipos, D), whatsapp=True)
     assert len(cap) <= 1000 and cap.startswith("*📊 IPO Watch · 15 Oct*")
-    assert "*Company number 40*" in cap and "more in the image" in cap and cap.rstrip().endswith("_")
+    assert "*Company number 40*" in cap and "more not shown here" in cap and cap.rstrip().endswith("_")
     assert cap.index("Company number 40") < cap.index("Company number 39")
     plain = build_caption(build_dataset([], ipos, D))
     assert "*" not in plain                       # the Telegram caption stays plain
@@ -1656,3 +1656,28 @@ def test_an_eleven_ipo_day_with_four_open_still_fits_four_by_five():
                            "Minimum investment not available for: A (not found on IPOWatch, or did not equal shares x cap price)"])
     render_png(ds, tmp_path_factory_dir() + "/t11.png")
     assert last_render_info()["height"] <= MAX_H
+
+
+def test_image_is_capped_at_ten_rows_and_says_how_many_are_left_out():
+    # 5 Dec 2026 (user: "cap the image at 10 rows"): open IPOs first, upcoming fill the rest,
+    # nearest start date first; the rest are counted on the image and all listed in the caption.
+    from ipo_watch.creative import MAX_H, build_html, last_render_info, render_png
+    from ipo_watch.merge import Dataset
+    from ipo_watch.models import Status
+    from ipo_watch.report import IMAGE_MAX_ROWS, build_caption, image_rows
+    open_ = [_open(f"Open {i}", date(2026, 12, 5), Decimal("3"), Decimal("2"), gmp=Decimal("40")) for i in range(4)]
+    up = [mk(f"Up {i:02d}", Decimal("20"), Decimal("100"), o=date(2026, 12, 8) + timedelta(days=i)) for i in range(9)]
+    for u in up:
+        u.status = Status.UPCOMING
+    ds = Dataset(open_ipos=open_, upcoming_ipos=up, run_date=date(2026, 12, 5))
+    o, u, hidden = image_rows(ds)
+    assert len(o) + len(u) == IMAGE_MAX_ROWS and hidden == 3
+    assert [x.name for x in u] == [f"Up {i:02d}" for i in range(6)]        # nearest dates kept
+    html = build_html(ds)
+    assert 'data-verify="more"' in html and "+3 more IPOs" in html and "Up 08" not in html
+    render_png(ds, tmp_path_factory_dir() + "/cap.png")                    # verify.py checks the "more" line too
+    assert last_render_info()["height"] <= MAX_H
+    cap = build_caption(ds)
+    assert "Up 08" in cap and "Up 00" in cap                               # the caption still lists every IPO
+    small = Dataset(open_ipos=open_[:2], upcoming_ipos=up[:3], run_date=date(2026, 12, 5))
+    assert image_rows(small)[2] == 0 and 'data-verify="more"' not in build_html(small)
