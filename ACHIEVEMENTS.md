@@ -158,8 +158,13 @@ Think of it as a newsroom of one, working a fixed shift:
   21 listings that had a GMP on record (as of 5 Dec): GMP landed within 10 points of the real listing gain in
   14, the average miss was 9.7 points, and GMP was too high in 12. That is a genuine, original data set.
 - **Three delivery paths** (Telegram, chat, GitHub) with a clear owner for each, and a health check.
-- **Good habits:** about 90 merged changes, 129 tests, a plain-language guide, a living roadmap, an honest
+- **Good habits:** about 100 merged changes, 131 tests, a plain-language guide, a living roadmap, an honest
   gaps list (including our own mistakes), and a decisions log.
+- **One copy a day, by design (6 Dec):** a silent safety-net mode and a health check on the routine, so the owner gets a single report and the backup still keeps the memory.
+- **Week-Ahead card (6 Dec):** a calendar of what to apply for, and when allotment and listing fall, built from already-verified data and checked figure by figure like the daily picture.
+- **A busy-day rule that holds:** a 10-row cap, six density tiers and tests that keep every picture within WhatsApp's 4:5 shape.
+- **A lesson turned into a guard (6 Dec):** the first real GitHub send got a cut-down page from the source site; we found it, removed the bad record, and now the run refuses to publish on that signal.
+- **Design pass v2 (7 Dec, previewed):** calmer type and one compact context card; every figure still verified, 131 tests green.
 - **Brand and polish:** the owner's house style, a quiet signature, a polished, phone-first picture.
 
 ---

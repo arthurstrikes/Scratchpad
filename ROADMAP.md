@@ -10,7 +10,34 @@ the rules and the technical history; this page holds the plan.
 (done, found, decided, still open). Dated entries, newest first. Nothing here
 is ever deleted, only marked done.
 
-Last updated: 29 Nov 2026. **Fresh session? Read section 0 first.**
+Last updated: 7 Dec 2026. **Fresh session? Read section 0 first.**
+
+### 7 Dec 2026: SAVE POINT before compaction - read this first, then the 29 Nov block below for older history
+
+**Delivery now (one copy a day, user: "send me only 1 copy everyday").** The 5:00 PM routine `trig_01RLth6vAxrBZNfhHCXmWNDV` (fires about 5:12 PM IST) is the one
+Telegram sender. The safety net `trig_01AnmiV5iED3Xe8jVFkVd7zD` now fires at 5:25 PM IST (11:55 UTC), bound to THIS persistent session: it checks the routine's `last_run`
+(SUCCEEDED, fired today, at least 55 s; a blocked run is 33-35 s, a real one about 72 s). Healthy -> `python3 -m ipo_watch.run --silent` (saves history, sends nothing).
+Not healthy or unsure -> run normally and send. Sundays also: `--mode week` (Week-Ahead card) after the silent run. **Compact this session, never start a fresh one** (triggers and reminders are bound to it).
+
+**Built and merged 6 Dec:** Week-Ahead card (`--mode week`, dates only for closed IPOs awaiting listing; redesigned, no one-line summary, one name size), `--silent`,
+real run time in the header, image capped at 10 rows plus tiers 4 and 5, listing date only (no Allot), brand mark (Inner Circle, `_mj`), text file dropped from Telegram,
+cut-down-page guard in `check_pages`, `% CHANGE` column handled. 131 tests. `ACHIEVEMENTS.md` is the build story.
+
+**Design pass v2 on the DAILY image (user: "go with option 2") - BUILT, PREVIEWED, NOT MERGED, awaiting the owner's yes.** Branch `claude/design-pass-v2` (commits 7ef102e type system,
+d3acb07 option 2). Option 2 folds "Highest GMP / Top Retail / Top Total" and the GMP track-record tiles into ONE compact card (all data-verify keys unchanged, 131 tests pass).
+Real days: 1 Dec 1080x1203 (tier 3, was 1245), 4 Dec 1080x1314 (tier 5, was 1332), 5 Dec 1080x1302 (tier 5, was 1319). Honest finding: the saving is modest (17-42 px);
+busy days still need tier 5 (tier 4 does not fit 4 Dec / 5 Dec), so the gain is consistency and calm, not much bigger type on busy days. Previews sent. **Ask before merging.**
+The listing scorecard design has not been touched; it follows whichever direction is chosen.
+
+**Decisions (6 Dec):** GitHub go-live deferred (a real test showed GitHub can be served a cut-down page; guard added; needs a clean second real test and the owner's yes). Backup stays
+(it is also the memory-keeper). Audience: a small trading community plus the people the owner applies through. Public version and logo: not yet (swap the logo in for the ring mark when shared).
+
+**Open / next:** (1) owner's yes on design pass v2 option 2. (2) Sunday 6 Dec 11:40 UTC weekly wrap (`trig_01GCvZDPEjCKMoctZ2X2FCNy`): run `--mode weekly`, paste, re-arm 13 Dec 11:40 UTC, and
+schedule the coming week's closing-day reminders (08:30 UTC) and listing scorecards (14:00 UTC): closing 8 Dec Integris, Tmc, Travelstack; 9 Dec Gujarat Victory; 10 Dec Mehta Hitech, Milestone Gears;
+11 Dec InCred, Veritas (Encube 7 Dec already set, `trig_01LNsoVNPtXYDjwPG5w2HoNV`). Listings existing: 8 Dec Matangi `trig_01TbnQqh3niTETV1wQwgybHx`, 9 Dec Swara + Monomark `trig_01L1sjQKZN5YYZPGRG2KJNRm`,
+10 Dec Encube `trig_01FNjb8ndLW9ReNvK9mC5VyM`; missing 11 Dec (Integris, Tmc, Travelstack), 14 Dec Gujarat, 15 Dec Mehta + Milestone, 16 Dec InCred + Veritas (NSE's date wins).
+(3) Mon 7 Dec 12:15 UTC GitHub dry-run check (`trig_01P5bUqYnxfojzDfwuMvF7JZ`): dry run only, may FAIL on the new guard if GitHub gets a cut-down page; never message the user on a FAIL, log a row.
+(4) Check each day's run log `1080xNNNN` (4:5 limit) and `LAYOUT CHANGE`. (5) Ideas, in order: monthly "GMP Reality Check" card, allotment-day nudge, SME Watch (only if the SME rule is widened).
 
 ### 29 Nov 2026: STATE OF PLAY - save point, read this first (everything below it is history)
 
