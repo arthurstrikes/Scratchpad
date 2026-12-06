@@ -1,5 +1,7 @@
 # IPO Watch: living roadmap
 
+> **The build story and achievements page is `ACHIEVEMENTS.md`** (plain language, written 6 Dec 2026; update it when something notable ships).
+
 The one page that answers: where are we, what went wrong, what is open, and
 what would make this world class. Written in plain language. `CLAUDE.md` holds
 the rules and the technical history; this page holds the plan.
