@@ -122,7 +122,8 @@ def check(ds: Dataset, rendered: dict[str, str], strip_rows: Optional[int] = Non
 
 def expected_listing_map(results: list) -> dict[str, str]:
     """What the listing-day card must display, from the same properties it paints."""
-    out: dict[str, str] = {}
+    from .listing import listing_glance_text
+    out: dict[str, str] = {"glance": listing_glance_text(results)} if results else {}
     for i, r in enumerate(results):
         k = f"l{i}"
         out.update({f"{k}.name": r.name, f"{k}.symbol": r.symbol, f"{k}.issue": r.issue_text,

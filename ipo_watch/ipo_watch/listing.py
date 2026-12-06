@@ -523,6 +523,17 @@ IMAGE_LISTING_DAYS = 2       # the daily image shows listings from the last two 
 IMAGE_LISTING_MAX = 3        # and at most this many rows (the text shows all of the last 3 days)
 
 
+def listing_glance_text(results: list) -> str:
+    """One counts-only line for the scorecard picture (same idea as the daily glance line)."""
+    above = sum(1 for r in results if r.listing_gain_pct is not None and r.listing_gain_pct > 0)
+    below = sum(1 for r in results if r.listing_gain_pct is not None and r.listing_gain_pct < 0)
+    flat = sum(1 for r in results if r.listing_gain_pct is not None and r.listing_gain_pct == 0)
+    parts = [f"{len(results)} listed today", f"{above} opened above issue", f"{below} below"]
+    if flat:
+        parts.append(f"{flat} flat")
+    return " · ".join(parts)
+
+
 def strip_listings(recent: list, run_date: Optional[date]) -> list:
     """Which recent listings get a row in the daily image (newest first)."""
     if not recent or run_date is None:

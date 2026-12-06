@@ -1763,3 +1763,12 @@ def test_week_ahead_lists_the_dates_that_matter_and_the_picture_is_verified(tmp_
     # a tampered picture must fail the check
     rendered["d0g0e0.name"] = "Wrong Co"
     assert check_week(wa, rendered)
+
+
+def test_listing_glance_line_counts_only_and_is_verified():
+    from ipo_watch.listing import listing_glance_text
+    from ipo_watch.verify import expected_listing_map
+    res = _results()
+    g = listing_glance_text(res)
+    assert g.startswith(f"{len(res)} listed today") and "opened above issue" in g
+    assert expected_listing_map(res)["glance"] == g
