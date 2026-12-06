@@ -109,7 +109,7 @@ def _block(ipo: IPO, today, with_sub: bool) -> str:
 
 def build_report(ds: Dataset) -> str:
     d = ds.run_date.strftime("%d %b %Y") if ds.run_date else ""
-    L: list[str] = ["*📊 DAILY MAINBOARD IPO WATCH*", f"📅 {d} | 5:00 PM IST",
+    L: list[str] = ["*📊 DAILY MAINBOARD IPO WATCH*", f"📅 {d} | {run_time_label(ds)}",
                     f"🔎 {glance_text(ds)}"]
     stale = subscription_stale_date(ds)
     if stale:
@@ -399,6 +399,15 @@ def build_caption(ds: Dataset, whatsapp: bool = False) -> str:
     if shown < len(lines):
         out.append(f"+{len(lines) - shown} more not shown here")
     return "\n".join(out + ["", tail])
+
+
+def run_time_label(ds: Dataset) -> str:
+    """When this report was actually produced, in IST ("5:06 PM IST"). It used to be a fixed
+    "5:00 PM IST" label (user, 6 Dec 2026: "why is the time static"); falls back to that label
+    only if the run time is unknown."""
+    if ds.generated_at:
+        return ds.generated_at.strftime("%I:%M %p").lstrip("0") + " IST"
+    return "5:00 PM IST"
 
 
 IMAGE_MAX_ROWS = 10

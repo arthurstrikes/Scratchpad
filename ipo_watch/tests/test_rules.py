@@ -1681,3 +1681,15 @@ def test_image_is_capped_at_ten_rows_and_says_how_many_are_left_out():
     assert "Up 08" in cap and "Up 00" in cap                               # the caption still lists every IPO
     small = Dataset(open_ipos=open_[:2], upcoming_ipos=up[:3], run_date=date(2026, 12, 5))
     assert image_rows(small)[2] == 0 and 'data-verify="more"' not in build_html(small)
+
+
+def test_report_and_image_show_the_real_run_time_not_a_fixed_five_pm():
+    # 6 Dec 2026 (user: "why is the time static"): the header time is when the report was produced.
+    from datetime import datetime
+    from ipo_watch.config import IST
+    from ipo_watch.creative import build_html
+    ds = build_dataset([mk("Alpha Co", Decimal("20"), Decimal("100"), o=D, c=D)], [], D)
+    ds.generated_at = datetime(2026, 12, 6, 17, 6, tzinfo=IST)
+    assert "| 5:06 PM IST" in build_report(ds) and "5:06 PM IST" in build_html(ds)
+    ds.generated_at = datetime(2026, 12, 6, 14, 1, tzinfo=IST)
+    assert "| 2:01 PM IST" in build_report(ds) and "5:00 PM IST" not in build_html(ds)

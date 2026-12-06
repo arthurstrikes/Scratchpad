@@ -22,7 +22,7 @@ from .config import BRAND_INITIAL, BRAND_NAME, CHROMIUM_PATH, GMP_HIGHLIGHT_THRE
 from .fonts import DISPLAY_STACK, FONT_STACK, font_face_css
 from .listing import strip_listings
 from .merge import Dataset, rank_by_gmp
-from .report import glance_text, image_more_text, image_rows, subscription_stale_date
+from .report import glance_text, image_more_text, image_rows, run_time_label, subscription_stale_date
 from .models import IPO
 
 CARD_W = 1080
@@ -456,7 +456,7 @@ def build_html(ds: Dataset, tier: int = 0, strip_rows: Optional[int] = None) -> 
 <body><div class="sheet {" ".join(f"t{k}" for k in range(3, tier + 1)) if tier >= 4 else f"t{tier}"}">
   <div class="band">
     <div><div class="eyebrow">Daily update · Mainboard</div><h1>IPO Watch</h1></div>
-    <div class="when"><span class="num">{_e(date_txt)}</span><small>5:00 PM IST</small></div>
+    <div class="when"><span class="num">{_e(date_txt)}</span><small>{_e(run_time_label(ds))}</small></div>
   </div>
   <main>
     <div class="glance" data-verify="glance">{_e(glance_text(ds))}</div>
