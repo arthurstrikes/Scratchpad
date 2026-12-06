@@ -20,7 +20,7 @@ from typing import Optional
 
 from .config import BRAND_INITIAL, BRAND_NAME, CHROMIUM_PATH, GMP_HIGHLIGHT_THRESHOLD_PCT, SOURCE_NAME
 from .fonts import DISPLAY_STACK, FONT_STACK, font_face_css
-from .listing import strip_listings
+from .listing import listing_glance_text, strip_listings
 from .merge import Dataset, rank_by_gmp
 from .report import glance_text, image_more_text, image_rows, run_time_label, subscription_stale_date
 from .models import IPO
@@ -243,6 +243,14 @@ svg.spark{{display:block;flex:none}}
 .t5 .lrow,.t6 .lrow{{padding-top:4px;padding-bottom:4px}}
 .t5 .ctx,.t6 .ctx{{margin-top:9px}}
 .t5 .ftr,.t6 .ftr{{margin-top:8px;padding-top:7px}}
+
+/* ---------- listing scorecard, same pass (7 Dec): sentence-case labels, roomier rows, the gap as the point ---------- */
+.lcard .row{{padding:20px 26px 20px 22px}}
+.lcard .lab{{text-transform:none;letter-spacing:.6px;font-size:16px}}
+.lcard .rs{{font-size:19px}}
+.lcard .fine{{margin-top:8px;font-size:calc(var(--fine) + 1px)}}
+.lcard .fine .fl{{font-size:calc(var(--fine))}}
+.lcard .fine .f:last-child .fv{{color:var(--ink);font-weight:700}}
 
 /* ---------- footer ---------- */
 .ftr{{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}}
@@ -582,7 +590,7 @@ def _listing_row(r, idx: int) -> str:
       <div class="gmp">
         <span class="lab">At listing</span>
         <span class="{gcls}" data-verify="{k}.gain">{_e(r.listing_gain_text)}</span>
-        <div class="gmp2"><span class="rs">DAY 1</span><span class="tr {dcls}" data-verify="{k}.day1">{_e(r.day1_text)}</span></div>
+        <div class="gmp2"><span class="rs">Day 1</span><span class="tr {dcls}" data-verify="{k}.day1">{_e(r.day1_text)}</span></div>
       </div>
     </div>"""
 
@@ -599,12 +607,13 @@ def build_listing_html(results: list, run_date, tier: int = 0) -> str:
     <div class="when"><span class="num">{_e(date_txt)}</span><small>Actual vs GMP</small></div>
   </div>
   <main>
+    <div class="glance" data-verify="glance">{_e(listing_glance_text(results))}</div>
     <div class="sec-h"><span class="dot open"></span><h2>Listed today</h2><span class="rule"></span><span class="num">{len(results)}</span></div>
-    <div class="rows">{rows}</div>
+    <div class="rows lcard">{rows}</div>
     <div class="ftr">
       <div class="legend"><span>Issue = NSE base price</span><span>Listing gain = issue to first-day open</span><span>Day 1 = open to close</span></div>
       <div class="legend"><span>Gap = listing gain minus the GMP % last reported</span><span>GMP is unofficial</span></div>
-      <div class="src"><div>Prices: <b>NSE</b> · GMP: <b>{_e(SOURCE_NAME)}</b></div><div></div></div>
+      <div class="src"><div>Prices: <b>NSE</b> · GMP: <b>{_e(SOURCE_NAME)}</b></div>{_brand_html()}<div></div></div>
     </div>
   </main>
 </div></body></html>"""
