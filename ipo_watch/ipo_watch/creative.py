@@ -29,7 +29,7 @@ CARD_W = 1080
 # WhatsApp crops very tall images in the chat thread, so the card is held to
 # 4:5 or squarer by stepping through denser layout tiers until it fits.
 MAX_H = 1350
-TIERS = (0, 1, 2, 3, 4, 5)
+TIERS = (0, 3, 5, 6)   # design pass v2 (7 Dec): three sizes instead of six, so type is consistent from day to day
 
 _RING_SVG = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='white' stroke-width='5'>"
              "<circle cx='50' cy='50' r='44'/><circle cx='50' cy='50' r='27'/><circle cx='50' cy='50' r='10' fill='white' stroke='none'/></svg>")
@@ -237,6 +237,23 @@ svg.spark{{display:block;flex:none}}
 .brand .sig{{font-style:normal;text-transform:none;letter-spacing:.5px;font-size:16px;font-weight:700;
             color:var(--brand);opacity:.9;margin-left:2px;padding-left:12px;border-left:1px solid var(--line)}}
 .src .stale{{color:var(--warn)}}
+
+/* ---------- design pass v2: one calm type system ----------
+   Labels are sentence case and quiet (the structure, not the shouting, carries the hierarchy); figures and
+   names carry the weight; fine print is larger and shorter-lined. Status pills stay as the only capitals. */
+.fl{{text-transform:none;letter-spacing:.2px;font-size:calc(var(--sub) - 1px);font-weight:500;color:var(--ink-3)}}
+.fine .fl{{font-size:calc(var(--fine) - 1px)}}
+.sec-h h2{{font-size:15px;letter-spacing:3.2px}}
+.tile .kl,.kpi .kl{{text-transform:none;letter-spacing:.6px;font-size:15px;color:var(--ink-3)}}
+.t3 .tile .kl,.t3 .kpi .kl{{font-size:14px}}
+.t5 .tile .kl,.t5 .kpi .kl{{font-size:13.5px}}
+.t5{{--nm:20px; --sub:14.5px; --fine:13.5px; --pad:3px}}
+.t5 .legend{{font-size:13.5px}} .t5 .src{{font-size:13.5px}}
+.t6{{--nm:19.5px; --sub:14px; --fine:13px; --pad:2.5px; --pct:29px}}
+.legend{{font-size:15.5px;line-height:1.5}}
+.t3 .legend{{font-size:14.5px}}
+.row.hot{{background:linear-gradient(90deg,rgba(255,107,53,.07),transparent 38%)}}
+.nm{{letter-spacing:.1px}}
 """
 
 
