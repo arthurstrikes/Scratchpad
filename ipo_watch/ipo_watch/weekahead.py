@@ -63,12 +63,6 @@ class WeekAhead:
     def event_count(self) -> int:
         return sum(len(g.events) for d in self.days for g in d.groups)
 
-    @property
-    def glance(self) -> str:
-        c, o, a, l = (self.count(k) for k in ("close", "open", "allot", "list"))
-        return (f"{c} last day{'s' if c != 1 else ''} to apply · {o} open{'s' if o != 1 else 'ing'} · "
-                f"{a} allotment{'s' if a != 1 else ''} · {l} listing{'s' if l != 1 else ''}").replace("1 openings", "1 opening")
-
 
 def week_ahead(ds: Dataset, today: date, closed=()) -> WeekAhead:
     """`closed` = IPOs that closed recently and have not listed (dates recovered by enrich.find_awaiting)."""
@@ -103,7 +97,7 @@ def week_text(wa: WeekAhead) -> str:
     """WhatsApp-ready block (bold with *stars*), kept under the caption limit."""
     head = f"*📅 WEEK AHEAD · {wa.title}*"
     tail = "_Dates from IPOWatch (NSE's date wins for listings) and can change. Not investment advice._"
-    out, used, shown = [head, wa.glance, ""], len(head) + len(wa.glance) + len(tail) + 5, 0
+    out, used, shown = [head, ""], len(head) + len(tail) + 4, 0
     for day in wa.days:
         title = day.date.strftime("%a %d %b") + (" (tomorrow)" if day.tag else "")
         block = [f"*{title}*"]
@@ -125,7 +119,7 @@ def week_text(wa: WeekAhead) -> str:
 
 def expected_week_map(wa: WeekAhead) -> dict[str, str]:
     """What the picture must display, read from the same structure it is drawn from."""
-    out = {"wk.title": wa.title, "wk.glance": wa.glance}
+    out = {"wk.title": wa.title}
     for i, day in enumerate(wa.days):
         out[f"d{i}.dow"] = day.date.strftime("%a")
         out[f"d{i}.date"] = day.date.strftime("%d")

@@ -180,7 +180,6 @@ main{{padding:4px 40px 0}}
 svg.spark{{display:block;flex:none}}
 .lab{{display:block;font-size:13px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}}
 .more{{padding:var(--pad) 24px var(--pad) 27px;border-top:1px solid var(--line);font-size:var(--sub);color:var(--ink-3);font-style:italic}}
-.wkglance{{font-size:20px;font-weight:500;color:var(--ink-2);padding:14px 2px 2px;letter-spacing:.2px}}
 .wkcard{{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:start;margin-top:var(--gap);
         background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;
         padding:var(--pad) 24px var(--pad) 20px}}
@@ -202,7 +201,6 @@ svg.spark{{display:block;flex:none}}
 .wkrow .nm,.wkinline .nm{{font-size:var(--nm);font-weight:700;line-height:1.15}}
 .wkrow .dt{{font-size:var(--sub);color:var(--ink-2);white-space:nowrap}}
 .wkinline{{display:flex;flex-wrap:wrap;gap:2px 0}}
-.wkinline .nm{{font-size:calc(var(--nm) - 3px);font-weight:700}}
 .wkinline .nm:not(:last-child):after{{content:"·";color:var(--ink-3);margin:0 12px;font-weight:400}}
 .fine{{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:4px;font-size:var(--fine);color:var(--ink-3)}}
 .fine .f+.f:before{{margin:0 12px}}
@@ -602,7 +600,6 @@ def build_week_html(wa, run_date, tier: int = 0) -> str:
     <div class="when"><span class="num" data-verify="wk.title">{_e(wa.title)}</span><small>Issued {_e(date_txt)}</small></div>
   </div>
   <main>
-    <div class="wkglance" data-verify="wk.glance">{_e(wa.glance)}</div>
     {body}
     <div class="ftr">
       <div class="legend"><span>Last day to apply = the final day bids are accepted</span><span>Dates can change; NSE's date wins for listings</span></div>
