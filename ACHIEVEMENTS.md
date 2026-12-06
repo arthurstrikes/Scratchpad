@@ -62,6 +62,7 @@ Think of it as a newsroom of one, working a fixed shift:
 | Closing-day update | 2:00 PM on an IPO's last day | Short text: subscription and GMP at the busiest moment |
 | Listing-day scorecard | evening of a listing | What the IPO actually did (issue to open, open to close) beside what GMP had said |
 | Sunday wrap | Sunday evening | The week's listings versus our GMP, what is coming, the scoreboard |
+| Week-Ahead card (6 Dec) | Sunday evening | A day-by-day calendar for the next 7 days: opens, last day to apply, allotment, listing, with price band and minimum amount |
 | Failure notice | only when needed | "Could not run today, nothing was guessed" |
 
 ---
