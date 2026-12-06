@@ -653,6 +653,8 @@ text; (4) the awaiting-listing rows show the **issue price** (`aw<i>.price`).
 
 ## Plain-language guide and living plan
 
+`ACHIEVEMENTS.md` is the owner's build story and achievements page (what we built, why, problems solved, learnings, innovation potential). **Add a line to it whenever something notable ships or goes wrong and gets fixed; the owner wants it kept as part of their build-work and achievements list.**
+
 `EXPLAINER.md` explains the whole project in simple words (what, why, how, when,
 where, who) and the GitHub secrets steps. `ROADMAP.md` section 0 says where we
 left off; section 5d is the UI/UX and user-empathy backlog. Keep both current.
