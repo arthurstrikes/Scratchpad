@@ -1744,7 +1744,7 @@ def test_week_ahead_lists_the_dates_that_matter_and_the_picture_is_verified(tmp_
     old.open_date, old.close_date = date(2026, 11, 20), date(2026, 11, 24)               # long gone: never listed
     ds = Dataset(open_ipos=[a], upcoming_ipos=[b, old], run_date=today)
     wa = week_ahead(ds, today)
-    flat = [(d.isoformat(), e.kind, e.name) for d, evs in wa.days for e in evs]
+    flat = [(day.date.isoformat(), e.kind, e.name) for day in wa.days for g in day.groups for e in g.events]
     assert ("2026-12-07", "close", "Alpha Co") in flat and ("2026-12-08", "allot", "Alpha Co") in flat
     assert ("2026-12-08", "open", "Beta Co") in flat and ("2026-12-10", "list", "Alpha Co") in flat
     assert not any(n == "Gamma Co" for _, _, n in flat) and ("2026-12-15", "list", "Beta Co") not in flat
@@ -1752,6 +1752,14 @@ def test_week_ahead_lists_the_dates_that_matter_and_the_picture_is_verified(tmp_
     assert check_week(wa, rendered) == [] and last_render_info()["height"] <= MAX_H
     assert set(rendered) == set(expected_week_map(wa))
     assert "Last day to apply: Alpha Co" in week_text(wa) and len(week_text(wa)) <= 1000
+    assert wa.days[0].tag == "Tomorrow" and wa.days[1].tag == ""
+    # closed-this-week IPOs add their allotment and listing dates only, never their open/close days
+    z = mk("Zeta Co", Decimal("20"), Decimal("100"))
+    z.open_date, z.close_date = date(2026, 12, 2), date(2026, 12, 4)
+    z.allotment_date, z.listing_date = date(2026, 12, 8), date(2026, 12, 10)
+    wz = week_ahead(ds, today, closed=[z])
+    zk = [(day.date.isoformat(), e.kind) for day in wz.days for g in day.groups for e in g.events if e.name == "Zeta Co"]
+    assert sorted(zk) == [("2026-12-08", "allot"), ("2026-12-10", "list")]
     # a tampered picture must fail the check
-    rendered["d0e0.name"] = "Wrong Co"
+    rendered["d0g0e0.name"] = "Wrong Co"
     assert check_week(wa, rendered)
