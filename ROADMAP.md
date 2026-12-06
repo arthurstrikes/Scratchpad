@@ -29,6 +29,8 @@ Real days: 1 Dec 1080x1203 (tier 3, was 1245), 4 Dec 1080x1314 (tier 5, was 1332
 busy days still need tier 5 (tier 4 does not fit 4 Dec / 5 Dec), so the gain is consistency and calm, not much bigger type on busy days. Previews sent. 
 The listing scorecard design has not been touched; it follows whichever direction is chosen.
 
+**Listing scorecard, same design pass (7 Dec, owner: "do the same for the listing scorecard", then "merge it") - MERGED (PR 101), live from the next scorecard (first one: Tue 8 Dec, Matangi Rubber, 7:30 PM IST).** Counts-only glance line (new verified key `glance`, `listing.listing_glance_text`), sentence-case labels, roomier rows, bold gap, brand signature. 132 tests. A three-listing day is 1080x810.
+
 **Decisions (6 Dec):** GitHub go-live deferred (a real test showed GitHub can be served a cut-down page; guard added; needs a clean second real test and the owner's yes). Backup stays
 (it is also the memory-keeper). Audience: a small trading community plus the people the owner applies through. Public version and logo: not yet (swap the logo in for the ring mark when shared).
 
