@@ -1,0 +1,11 @@
+*🏁 LISTING DAY SCORECARD*
+📅 08 Dec 2026 | NSE
+
+*MATANGI RUBBER* (NSE: MATANGI)
+💰 Issue ₹172 → Listed ₹172 | *0.00%*
+📈 Day 1: Open ₹172 → Close ₹180.60 | *+5.00%*
+📊 Close vs issue: +5.00%
+🎯 GMP said ₹40 (23.26%) | Gap -23.26 pts
+
+_Issue = NSE base price. Listing gain = issue to first-day open. Day 1 = first-day open to close. Gap = listing gain minus the GMP % we last reported. GMP is unofficial._
+Source: NSE (prices), IPOWatch (GMP shown before listing)
