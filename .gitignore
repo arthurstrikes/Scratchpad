@@ -6,3 +6,5 @@ __pycache__/
 # A 1x reference creative lives in docs/samples/ instead.
 ipo_watch/output/
 ipo_watch/logs/
+theme_watch/data/
+theme_watch/output/
