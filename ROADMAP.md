@@ -12,6 +12,13 @@ is ever deleted, only marked done.
 
 Last updated: 7 Dec 2026. **Fresh session? Read section 0 first.**
 
+### 9 Dec 2026: new sibling report, Theme Strength (lives in arthurstrikes/nse-data)
+
+Owner asked for a daily "Strong themes" card (sector/theme breadth ranking, sample from an X post of 6 Dec). Built in
+`arthurstrikes/nse-data` (`nsedata/themes.py`, branch `claude/theme-strength`), not here: that repo holds the price history and
+classification. The draft in `theme_watch/` is superseded. Fine (basic-industry) groups wait on a one-time fetch from the owner's PC
+(NSE blocks its per-stock industry lookup for cloud and GitHub machines). Not part of IPO Watch delivery.
+
 ### 7 Dec 2026: SAVE POINT before compaction - read this first, then the 29 Nov block below for older history
 
 **Delivery now (one copy a day, user: "send me only 1 copy everyday").** The 5:00 PM routine `trig_01RLth6vAxrBZNfhHCXmWNDV` (fires about 5:12 PM IST) is the one
