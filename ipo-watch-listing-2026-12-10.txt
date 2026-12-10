@@ -1,0 +1,11 @@
+*🏁 LISTING DAY SCORECARD*
+📅 10 Dec 2026 | NSE
+
+*ENCUBE ETHICALS* (NSE: ENCUBE)
+💰 Issue ₹657 → Listed ₹945 | *+43.84%*
+📈 Day 1: Open ₹945 → Close ₹996.75 | *+5.48%*
+📊 Close vs issue: +51.71%
+🎯 GMP said ₹229 (34.86%) | Gap +8.98 pts
+
+_Issue = NSE base price. Listing gain = issue to first-day open. Day 1 = first-day open to close. Gap = listing gain minus the GMP % we last reported. GMP is unofficial._
+Source: NSE (prices), IPOWatch (GMP shown before listing)
