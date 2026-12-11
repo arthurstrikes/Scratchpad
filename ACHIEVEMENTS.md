@@ -224,3 +224,4 @@ and a weekly wrap, and keeps a running scoreboard of how GMP compared with real 
 about a dozen source-site changes without publishing a wrong figure that we know of."
 
 *Reports show numbers, never investment advice.*
+- **11 Dec 2026: caught a column swap before it could matter.** IPOWatch replaced the GMP table's `% CHANGE` with `Unlisted Price` (its own estimated gain). The layout canary flagged it the same hour, the published numbers were unaffected, and the column is now permanently banned from being read (test added).

@@ -4,6 +4,6 @@
  ],
  "gmp": [
   "company | list date | issue price | list price | list gain | returns",
-  "ipo name | ipo gmp | trend | price band | % change | date | type | status | last updated"
+  "ipo name | ipo gmp | trend | price band | unlisted price | date | type | status | last updated"
  ]
 }
