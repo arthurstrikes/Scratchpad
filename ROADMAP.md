@@ -31,6 +31,8 @@ The listing scorecard design has not been touched; it follows whichever directio
 
 **Listing scorecard, same design pass (7 Dec, owner: "do the same for the listing scorecard", then "merge it") - MERGED (PR 101), live from the next scorecard (first one: Tue 8 Dec, Matangi Rubber, 7:30 PM IST).** Counts-only glance line (new verified key `glance`, `listing.listing_glance_text`), sentence-case labels, roomier rows, bold gap, brand signature. 132 tests. A three-listing day is 1080x810.
 
+**11 Dec: IPOWatch swapped the GMP table's `% CHANGE` column for `Unlisted Price`** (its own estimated listing price and gain, e.g. `₹167.00 (31.50%)`). Nothing published was wrong (it sat after Price Band so the band won), but a reordered table could have taken it for the price. `parse.BANNED` now lists "unlisted", fingerprint re-pinned, test added (133 tests). Merged as a parser repair.
+
 **Reminders armed 6 Dec (weekly wrap done, sent):** closing-day 08:30 UTC: 8 Dec `trig_015jPgEPJH7ByJqaPJ9bjVSh`, 9 Dec `trig_01HxfrvfzDffnCejdNFjdq3j`, 10 Dec `trig_01GL5XXCeWHpm1Fc8W91LdRv`, 11 Dec `trig_01GvA6XPLfFJ4XyKFoKXKLtK`. Listing scorecards 14:00 UTC: 11 Dec `trig_01WiLGWZXV3tAta3aK1far2x`, 14 Dec `trig_011broMiPP67v6vDSFZ3XjVC`, 15 Dec `trig_01XDF1WKNBYZarvGFcuA2H5K`, 16 Dec `trig_01F3so3LjxNAzSSbgyZuHmd3`. Next weekly wrap: Sun 13 Dec 11:40 UTC `trig_01XzSeRYwL21NtT9v7hfxt8f` (it re-arms itself and the next week's reminders).
 
 **Decisions (6 Dec):** GitHub go-live deferred (a real test showed GitHub can be served a cut-down page; guard added; needs a clean second real test and the owner's yes). Backup stays

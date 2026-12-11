@@ -1367,6 +1367,20 @@ def test_the_percent_change_column_is_never_read(tmp_path):
     assert len(ds.upcoming_ipos) == 6
 
 
+def test_the_unlisted_price_column_is_never_read_even_if_it_moves_first():
+    # 11 Dec 2026: IPOWatch swapped "% CHANGE" for "Unlisted Price" (its own estimated listing price and
+    # gain, e.g. "Rs167.00 (31.50%)"). It sat after "Price Band" so the band won by luck of order; if the
+    # columns ever swap, it must still never be taken for the price.
+    from ipo_watch.parse import parse_page
+    from ipo_watch.config import GMP_URL
+    h = ("<html><body><h2>Current Mainboard IPO</h2><table><thead><tr><th>IPO NAME</th><th>IPO GMP</th>"
+         "<th>Unlisted Price</th><th>Price Band</th><th>DATE</th><th>TYPE</th><th>STATUS</th></tr></thead><tbody>"
+         "<tr><td>Atomberg Technologies</td><td>+\u20b9 40</td><td>\u20b9167.00 (31.50%)</td><td>\u20b9127</td>"
+         "<td>11 Dec - 15 Dec</td><td>Mainboard</td><td>Open</td></tr></tbody></table></body></html>")
+    rows = parse_page(h, GMP_URL, _date(2026, 12, 11))
+    assert len(rows) == 1 and rows[0].gmp == 40 and rows[0].price_max == 127
+
+
 def test_a_paged_gmp_table_is_read_across_all_its_pages():
     # 25 Nov 2026: IPOWatch showed 11 IPOs at 10 a page ("Prev 1 2 Next") and the count
     # check stopped the run. The browser reader now clicks through every page.
