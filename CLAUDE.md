@@ -1,3 +1,6 @@
+## Shared rules
+Global rules: arthurstrikes/command-centre GLOBAL_RULES.md (v8.2). Session start: read this repo's status board and HEARTBEAT.md, then the latest entry of command-centre/DAILY.md. Record all work in this repo's own tracker.
+
 # Daily Mainboard IPO Watch
 
 A recurring 5:00 PM IST workflow that reads IPOWatch, verifies the numbers,
