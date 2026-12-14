@@ -1,0 +1,11 @@
+*🏁 LISTING DAY SCORECARD*
+📅 14 Dec 2026 | NSE
+
+*GUJARAT VICTORY FORGINGS* (NSE: GUJVICTORY)
+💰 Issue ₹152 → Listed ₹152 | *0.00%*
+📈 Day 1: Open ₹152 → Close ₹150.81 | *-0.78%*
+📊 Close vs issue: -0.78%
+🎯 GMP said ₹5 (3.29%) | Gap -3.29 pts
+
+_Issue = NSE base price. Listing gain = issue to first-day open. Day 1 = first-day open to close. Gap = listing gain minus the GMP % we last reported. GMP is unofficial._
+Source: NSE (prices), IPOWatch (GMP shown before listing)
