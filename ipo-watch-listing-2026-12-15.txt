@@ -1,0 +1,17 @@
+*🏁 LISTING DAY SCORECARD*
+📅 15 Dec 2026 | NSE
+
+*MEHTA HITECH* (NSE: MEHTAHITEC)
+💰 Issue ₹240 → Listed ₹270 | *+12.50%*
+📈 Day 1: Open ₹270 → Close ₹268.90 | *-0.41%*
+📊 Close vs issue: +12.04%
+🎯 GMP said ₹25 (10.42%) | Gap +2.08 pts
+
+*MILESTONE GEARS* (NSE: MILEGEARS)
+💰 Issue ₹222 → Listed ₹227 | *+2.25%*
+📈 Day 1: Open ₹227 → Close ₹230.48 | *+1.53%*
+📊 Close vs issue: +3.82%
+🎯 GMP said ₹5 (2.25%) | Gap 0.00 pts
+
+_Issue = NSE base price. Listing gain = issue to first-day open. Day 1 = first-day open to close. Gap = listing gain minus the GMP % we last reported. GMP is unofficial._
+Source: NSE (prices), IPOWatch (GMP shown before listing)
