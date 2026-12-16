@@ -1,0 +1,17 @@
+*🏁 LISTING DAY SCORECARD*
+📅 16 Dec 2026 | NSE
+
+*INCRED HOLDINGS* (NSE: INCRDFIN)
+💰 Issue ₹130 → Listed ₹129.80 | *-0.15%*
+📈 Day 1: Open ₹129.80 → Close ₹141.09 | *+8.70%*
+📊 Close vs issue: +8.53%
+🎯 GMP said ₹2 (1.54%) | Gap -1.69 pts
+
+*VERITAS FINANCE* (NSE: VERITASFIN)
+💰 Issue ₹351 → Listed ₹325 | *-7.41%*
+📈 Day 1: Open ₹325 → Close ₹312.80 | *-3.75%*
+📊 Close vs issue: -10.88%
+🎯 GMP said ₹2 (0.57%) | Gap -7.98 pts
+
+_Issue = NSE base price. Listing gain = issue to first-day open. Day 1 = first-day open to close. Gap = listing gain minus the GMP % we last reported. GMP is unofficial._
+Source: NSE (prices), IPOWatch (GMP shown before listing)
