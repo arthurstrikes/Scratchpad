@@ -1,0 +1,123 @@
+*📊 DAILY MAINBOARD IPO WATCH*
+📅 16 Dec 2026 | 5:25 PM IST
+🔎 2 open · 5 upcoming · 1 awaiting listing · 2 above 25% GMP
+
+*🟢 OPEN MAINBOARD IPOs*
+
+*SILLVERTON INDUSTRIES*
+📅 16 Dec – 18 Dec
+💰 Price: ₹68–72 | Min ₹14,976 (208 shares)
+👥 Retail: 0.52x
+📊 Total: 0.77x
+🟢 GMP: ₹10 | *14%*
+📈 GMP trend: Not updated
+🗓️ Allotment: 21 Dec | Listing: 23 Dec
+
+*SVATANTRA MICROFIN*
+📅 16 Dec – 18 Dec
+💰 Price: ₹104–110 | Min ₹14,960 (136 shares)
+👥 Retail: 0.1x
+📊 Total: 0.26x
+🟢 GMP: ₹2 | *1.82%*
+📈 GMP trend: Not updated
+🗓️ Allotment: 21 Dec | Listing: 23 Dec
+
+*🔵 UPCOMING MAINBOARD IPOs*
+
+*🔥 ANJALI LABTECH*
+📅 18 Dec – 22 Dec
+💰 Price: ₹539 | Min ₹14,553 (27 shares)
+🟢 GMP: ₹300 | *56%*
+📈 GMP trend: ▲ ₹50 vs yesterday (₹250 → ₹300)
+🗓️ Allotment: 23 Dec | Listing: 28 Dec
+
+*TRANSLINE TECHNOLOGIES*
+📅 21 Dec – 23 Dec
+💰 Price: ₹280 | Min ₹14,840 (53 shares)
+🟢 GMP: ₹0 | *0.00%*
+📈 GMP trend: ▬ No change vs yesterday (₹0)
+🗓️ Allotment: 24 Dec | Listing: 29 Dec
+
+*NDR INVIT TRUST*
+📅 18 Dec – 22 Dec
+💰 Price: ₹145
+🟢 GMP: ₹0 | *0.00%*
+📈 GMP trend: ▬ No change vs yesterday (₹0)
+🗓️ Allotment: 28 Dec | Listing: 31 Dec
+
+*SUPREET CHEMICALS*
+📅 22 Dec – 24 Dec
+💰 Price: Not updated
+🟢 GMP: ₹0 | *Not verified*
+📈 GMP trend: Not updated
+🗓️ Allotment: 28 Dec | Listing: 30 Dec
+
+*KRISHNA BUILDSPACE*
+📅 22 Dec – 24 Dec
+💰 Price: Not updated
+🟢 GMP: ₹0 | *Not verified*
+📈 GMP trend: Not updated
+🗓️ Allotment: 28 Dec | Listing: 30 Dec
+
+*🕓 CLOSED, AWAITING LISTING* (GMP above 25%)
+
+*🔥 ATOMBERG TECHNOLOGIES*
+📅 Closed 15 Dec | 💰 Issue price: ₹120–127
+👥 Final subscription: Retail 82.16x | Total 132.57x
+🟢 GMP: ₹56 | *44%*
+🗓️ Allotment: 16 Dec | Listing: 18 Dec
+
+*🏁 RECENTLY LISTED*
+
+*MILESTONE GEARS* - listed 15 Dec
+💰 Issue ₹222 → Listed ₹227 | *+2.25%*
+📈 Day 1 close ₹230.48 (+1.53% from open)
+🎯 GMP said ₹5 (2.25%) | Gap 0.00 pts
+
+*MEHTA HITECH* - listed 15 Dec
+💰 Issue ₹240 → Listed ₹270 | *+12.50%*
+📈 Day 1 close ₹268.90 (-0.41% from open)
+🎯 GMP said ₹25 (10.42%) | Gap +2.08 pts
+
+*GUJARAT VICTORY FORGINGS* - listed 14 Dec
+💰 Issue ₹152 → Listed ₹152 | *0.00%*
+📈 Day 1 close ₹150.81 (-0.78% from open)
+🎯 GMP said ₹5 (3.29%) | Gap -3.29 pts
+
+_Prices from NSE. Gap = actual listing gain minus the GMP % we last reported._
+
+*🏆 CURRENT GMP RANKING*
+
+1. Anjali Labtech — *56%* (₹300) 🔵 ▲ ₹50
+2. Sillverton Industries — *14%* (₹10) 🟢
+3. Svatantra Microfin — *1.82%* (₹2) 🟢
+4. Transline Technologies — *0.00%* (₹0) 🔵 ▬ ₹0
+5. NDR InvIT Trust — *0.00%* (₹0) 🔵 ▬ ₹0
+6. Supreet Chemicals — *Not verified* (₹0) 🔵
+7. Krishna Buildspace — *Not verified* (₹0) 🔵
+
+🔥 Highest GMP: Anjali Labtech — 56%
+👥 Highest Retail Subscription: Sillverton Industries — 0.52x
+📊 Highest Total Subscription: Sillverton Industries — 0.77x
+
+*📊 GMP TRACK RECORD · LAST 25 LISTINGS*
+
+📈 Average listing gain: *+12.0%*
+✅ Opened above issue price: *19 of 25*
+🕘 Average first day (open to close): *+1.1%*
+🎯 GMP accuracy: listed within 10 points of GMP in *19 of 23* (average miss 6.1 pts; GMP was too high in 11)
+_Listing gain = issue price to first-day open, from NSE._
+
+📌 _GMP = Grey Market Premium_
+📈 _GMP % calculated on upper price band_
+🔥 _Flag = GMP above 25%_
+👥 _▲/▼ on subscription = change since our previous update._
+⚠️ _GMP is unofficial and can change before listing._
+Source: IPOWatch
+🕒 Subscription data: 16 Dec 2026 | GMP data: 16 Dec 2026
+
+ℹ️ Data notes:
+• Supreet Chemicals: GMP present but no upper price band - GMP % not verifiable
+• Krishna Buildspace: GMP present but no upper price band - GMP % not verifiable
+• Minimum investment not available for: NDR InvIT Trust, Supreet Chemicals, Krishna Buildspace (not found on IPOWatch, or did not equal shares x cap price)
+• GMP trend not updated for: Sillverton Industries, Svatantra Microfin, Supreet Chemicals, Krishna Buildspace (IPOWatch page could not be read)
