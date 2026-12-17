@@ -1,6 +1,6 @@
 {
   "run_date": "2026-12-17",
-  "generated_at": "2026-12-17T17:27:44.196013+05:30",
+  "generated_at": "2026-12-17T17:28:35.362347+05:30",
   "source": "IPOWatch",
   "source_mode": "live",
   "subscription_timestamp": "17 Dec 2026",
@@ -83,7 +83,7 @@
       "price_max": "153",
       "gmp": "5",
       "gmp_pct": "3.27",
-      "retail_sub": "0.19",
+      "retail_sub": "0.20",
       "total_sub": "0.43",
       "unverified": [],
       "gmp_url": "https://ipowatch.in/ujin-pharma-ipo-details/",
