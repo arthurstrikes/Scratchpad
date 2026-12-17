@@ -375,7 +375,43 @@ def parse_page(html: str, source_url: str, today: date) -> list[IPO]:
         except Exception:  # one malformed table must not kill the run
             continue
     found.extend(parse_subscription_cards(soup, source_url, today))
+    _fill_gmp_from_cards(soup, found)
     return found
+
+
+def _fill_gmp_from_cards(soup, rows: list[IPO]) -> None:
+    """17 Dec 2026: IPOWatch dropped the GMP and trend columns from the GMP table (it kept
+    name, price band, date, type, status, last updated) and now shows GMP only in the card
+    list under it (`gmp-mobile-box`: a label/value pair per figure). Rows whose GMP is
+    missing take it from the card with the SAME name, but only when the card's own price band
+    agrees with the table's (a disagreement leaves the GMP empty, shown as Not updated, never
+    guessed). IPOWatch's estimated "Unlisted Price" and its trend arrow are never read."""
+    cards: dict[str, tuple[Optional[str], Optional[str]]] = {}
+    for box in soup.select(".gmp-mobile-box"):
+        name_el = box.select_one(".ipo-name-text")
+        if not name_el:
+            continue
+        vals: dict[str, object] = {}
+        for metric in box.select(".gmp-mobile-metric"):
+            label = metric.select_one(".gmp-mobile-label")
+            value = metric.select_one(".gmp-mobile-value")
+            if label and value:
+                vals[_norm(label.get_text(" ", strip=True))] = value
+        gmp_el, band_el = vals.get("gmp"), vals.get("price band")
+        if gmp_el is None:
+            continue
+        first = gmp_el.find("span")            # the figure; the trend arrow is a later span
+        gmp_txt = (first or gmp_el).get_text("", strip=True)
+        band_txt = band_el.get_text(" ", strip=True) if band_el is not None else None
+        cards[_clean_name(name_el.get_text(" ", strip=True))] = (gmp_txt, band_txt)
+    for r in rows:
+        if r.gmp is not None or r.name not in cards:
+            continue
+        gmp_txt, band_txt = cards[r.name]
+        _, card_max = parse_price_band(band_txt)
+        if r.price_max is not None and card_max is not None and card_max != r.price_max:
+            continue
+        r.gmp = to_decimal(gmp_txt)
 
 
 # ------------------------------------------------- 8 Nov 2026 redesign: JS pages

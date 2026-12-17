@@ -1381,6 +1381,36 @@ def test_the_unlisted_price_column_is_never_read_even_if_it_moves_first():
     assert len(rows) == 1 and rows[0].gmp == 40 and rows[0].price_max == 127
 
 
+def test_gmp_is_read_from_the_card_list_when_the_table_has_no_gmp_column():
+    # 17 Dec 2026: IPOWatch dropped the GMP and trend columns from the GMP table (name, price band,
+    # date, type, status, last updated remain) and shows GMP only in a card list under it. Every
+    # GMP came back "Not updated" until the reader learned the cards. The card's price band must
+    # agree with the table's, and IPOWatch's "Unlisted Price" estimate is never read.
+    from ipo_watch.parse import parse_page
+    from ipo_watch.config import GMP_URL
+    def card(name, gmp, band, arrow="\u2191"):
+        return ("<a class='gmp-mobile-box' href='/x-ipo-details/'><div class='gmp-mobile-top'><div class='gmp-mobile-name'>"
+                f"<span class='ipo-name-text'>{name}</span></div></div><div class='gmp-mobile-metrics'>"
+                f"<div class='gmp-mobile-metric'><span class='gmp-mobile-label'>GMP</span><div class='gmp-mobile-value'>"
+                f"<span>{gmp}</span><span title='Up'>{arrow}</span></div></div>"
+                f"<div class='gmp-mobile-metric'><span class='gmp-mobile-label'>Price Band</span><div class='gmp-mobile-value'>{band}</div></div>"
+                "<div class='gmp-mobile-metric'><span class='gmp-mobile-label'>Unlisted Price</span><div class='gmp-mobile-value'>"
+                "<span>\u20b9999.00 (99.00%)</span></div></div></div></a>")
+    def row(name, band):
+        return (f"<tr><td>{name}</td><td>\u20b9{band}</td><td>17 Dec - 21 Dec</td><td>Mainboard</td>"
+                "<td>Open</td><td>17 Dec 2026</td></tr>")
+    h = ("<html><body><h2>Current Mainboard IPO</h2><table><thead><tr><th>IPO NAME</th><th>PRICE BAND</th><th>DATE</th>"
+         "<th>TYPE</th><th>STATUS</th><th>LAST UPDATED</th></tr></thead><tbody>"
+         + row("Carlsberg India", 425) + row("Hotel Polo Towers", 268) + row("Mismatch Co", 100)
+         + "</tbody></table><div class='gmp-grid-mobile'>"
+         + card("Carlsberg India", "+\u20b990", "\u20b9425", "\u2193") + card("Hotel Polo Towers", "\u20b90", "\u20b9268")
+         + card("Mismatch Co", "+\u20b95", "\u20b9150") + "</div></body></html>")
+    rows = {r.name: r for r in parse_page(h, GMP_URL, _date(2026, 12, 17))}
+    assert rows["Carlsberg India"].gmp == 90 and rows["Carlsberg India"].price_max == 425
+    assert rows["Hotel Polo Towers"].gmp == 0
+    assert rows["Mismatch Co"].gmp is None          # band disagrees: nothing guessed
+
+
 def test_a_paged_gmp_table_is_read_across_all_its_pages():
     # 25 Nov 2026: IPOWatch showed 11 IPOs at 10 a page ("Prev 1 2 Next") and the count
     # check stopped the run. The browser reader now clicks through every page.
