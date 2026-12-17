@@ -1,0 +1,17 @@
+*🏁 LISTING DAY SCORECARD*
+📅 17 Dec 2026 | NSE
+
+*LALBABA ENGINEERING* (NSE: LALBABA)
+💰 Issue ₹422 → Listed ₹530.05 | *+25.60%*
+📈 Day 1: Open ₹530.05 → Close ₹539.75 | *+1.83%*
+📊 Close vs issue: +27.90%
+🎯 GMP said ₹82 (19.43%) | Gap +6.17 pts
+
+*SOCIAL WORTH TECHNOLOGIES* (NSE: FIBE)
+💰 Issue ₹179 → Listed ₹177.95 | *-0.59%*
+📈 Day 1: Open ₹177.95 → Close ₹193.24 | *+8.59%*
+📊 Close vs issue: +7.96%
+🎯 GMP said ₹5 (2.79%) | Gap -3.38 pts
+
+_Issue = NSE base price. Listing gain = issue to first-day open. Day 1 = first-day open to close. Gap = listing gain minus the GMP % we last reported. GMP is unofficial._
+Source: NSE (prices), IPOWatch (GMP shown before listing)
