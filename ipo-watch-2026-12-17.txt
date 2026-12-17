@@ -1,6 +1,6 @@
 *📊 DAILY MAINBOARD IPO WATCH*
-📅 17 Dec 2026 | 5:25 PM IST
-🔎 6 open (2 close tomorrow) · 4 upcoming · none above 25% GMP
+📅 17 Dec 2026 | 5:27 PM IST
+🔎 6 open (2 close tomorrow) · 4 upcoming · 1 awaiting listing · 2 above 25% GMP
 
 *🟢 OPEN MAINBOARD IPOs*
 
@@ -9,8 +9,26 @@
 💰 Price: ₹425 | Min ₹14,875 (35 shares)
 👥 Retail: Not updated
 📊 Total: Not updated
-🟢 GMP: Not updated | *Not updated*
-📈 GMP trend: Not updated
+🟢 GMP: ₹90 | *21%*
+📈 GMP trend: ▼ ₹10 vs 15 Dec (₹100 → ₹90)
+🗓️ Allotment: 22 Dec | Listing: 24 Dec
+
+*SILLVERTON INDUSTRIES*
+📅 16 Dec – 18 Dec | ⏰ Closes tomorrow
+💰 Price: ₹68–72 | Min ₹14,976 (208 shares)
+👥 Retail: 1.91x (▲ from 0.52x)
+📊 Total: 2.06x (▲ from 0.77x)
+🟢 GMP: ₹6 | *8.33%*
+📈 GMP trend: ▼ ₹4 vs yesterday (₹10 → ₹6)
+🗓️ Allotment: 21 Dec | Listing: 23 Dec
+
+*UJIN PHARMA*
+📅 17 Dec – 21 Dec
+💰 Price: ₹145–153 | Min ₹13,770 (90 shares)
+👥 Retail: 0.19x
+📊 Total: 0.43x
+🟢 GMP: ₹5 | *3.27%*
+📈 GMP trend: ▬ No change vs 15 Dec (₹5)
 🗓️ Allotment: 22 Dec | Listing: 24 Dec
 
 *APPL CONTAINERS*
@@ -18,26 +36,8 @@
 💰 Price: ₹774–819 | Min ₹14,742 (18 shares)
 👥 Retail: 0.3x
 📊 Total: 3.25x
-🟢 GMP: Not updated | *Not updated*
-📈 GMP trend: Not updated
-🗓️ Allotment: 22 Dec | Listing: 24 Dec
-
-*HOTEL POLO TOWERS*
-📅 17 Dec – 21 Dec
-💰 Price: ₹255–268 | Min ₹14,740 (55 shares)
-👥 Retail: 0.04x
-📊 Total: 0.05x
-🟢 GMP: Not updated | *Not updated*
-📈 GMP trend: Not updated
-🗓️ Allotment: 22 Dec | Listing: 24 Dec
-
-*UJIN PHARMA*
-📅 17 Dec – 21 Dec
-💰 Price: ₹145–153 | Min ₹13,770 (90 shares)
-👥 Retail: 0.2x
-📊 Total: 0.43x
-🟢 GMP: Not updated | *Not updated*
-📈 GMP trend: Not updated
+🟢 GMP: ₹26 | *3.17%*
+📈 GMP trend: ▲ ₹9 vs 14 Dec (₹17 → ₹26)
 🗓️ Allotment: 22 Dec | Listing: 24 Dec
 
 *SVATANTRA MICROFIN*
@@ -45,48 +45,56 @@
 💰 Price: ₹104–110 | Min ₹14,960 (136 shares)
 👥 Retail: 0.27x (▲ from 0.1x)
 📊 Total: 0.5x (▲ from 0.26x)
-🟢 GMP: Not updated | *Not updated*
-📈 GMP trend: Not updated
+🟢 GMP: ₹1 | *0.91%*
+📈 GMP trend: ▼ ₹1 vs yesterday (₹2 → ₹1)
 🗓️ Allotment: 21 Dec | Listing: 23 Dec
 
-*SILLVERTON INDUSTRIES*
-📅 16 Dec – 18 Dec | ⏰ Closes tomorrow
-💰 Price: ₹68–72 | Min ₹14,976 (208 shares)
-👥 Retail: 1.91x (▲ from 0.52x)
-📊 Total: 2.06x (▲ from 0.77x)
-🟢 GMP: Not updated | *Not updated*
-📈 GMP trend: Not updated
-🗓️ Allotment: 21 Dec | Listing: 23 Dec
+*HOTEL POLO TOWERS*
+📅 17 Dec – 21 Dec
+💰 Price: ₹255–268 | Min ₹14,740 (55 shares)
+👥 Retail: 0.04x
+📊 Total: 0.05x
+🟢 GMP: ₹0 | *0.00%*
+📈 GMP trend: ▬ No change vs 15 Dec (₹0)
+🗓️ Allotment: 22 Dec | Listing: 24 Dec
 
 *🔵 UPCOMING MAINBOARD IPOs*
 
-*SAGAR DEFENCE ENGINEERING*
+*🔥 SAGAR DEFENCE ENGINEERING*
 📅 22 Dec – 24 Dec
 💰 Price: ₹98 | Min ₹14,896 (152 shares)
-🟢 GMP: Not updated | *Not updated*
-📈 GMP trend: Not updated
-🗓️ Allotment: 28 Dec | Listing: 30 Dec
-
-*SUPREET CHEMICALS*
-📅 22 Dec – 24 Dec
-💰 Price: ₹142 | Min ₹14,910 (105 shares)
-🟢 GMP: Not updated | *Not updated*
-📈 GMP trend: Not updated
-🗓️ Allotment: 28 Dec | Listing: 30 Dec
-
-*KRISHNA BUILDSPACE*
-📅 22 Dec – 24 Dec
-💰 Price: ₹136 | Min ₹14,960 (110 shares)
-🟢 GMP: Not updated | *Not updated*
+🟢 GMP: ₹27 | *28%*
 📈 GMP trend: Not updated
 🗓️ Allotment: 28 Dec | Listing: 30 Dec
 
 *TRANSLINE TECHNOLOGIES*
 📅 21 Dec – 23 Dec
 💰 Price: ₹280 | Min ₹14,840 (53 shares)
-🟢 GMP: Not updated | *Not updated*
-📈 GMP trend: Not updated
+🟢 GMP: ₹7 | *2.50%*
+📈 GMP trend: ▲ ₹7 vs yesterday (₹0 → ₹7)
 🗓️ Allotment: 24 Dec | Listing: 29 Dec
+
+*SUPREET CHEMICALS*
+📅 22 Dec – 24 Dec
+💰 Price: ₹142 | Min ₹14,910 (105 shares)
+🟢 GMP: ₹0 | *0.00%*
+📈 GMP trend: ▬ No change vs yesterday (₹0)
+🗓️ Allotment: 28 Dec | Listing: 30 Dec
+
+*KRISHNA BUILDSPACE*
+📅 22 Dec – 24 Dec
+💰 Price: ₹136 | Min ₹14,960 (110 shares)
+🟢 GMP: ₹0 | *0.00%*
+📈 GMP trend: ▬ No change vs yesterday (₹0)
+🗓️ Allotment: 28 Dec | Listing: 30 Dec
+
+*🕓 CLOSED, AWAITING LISTING* (GMP above 25%)
+
+*🔥 ATOMBERG TECHNOLOGIES*
+📅 Closed 15 Dec | 💰 Issue price: ₹127
+👥 Final subscription: Retail Not updated | Total Not updated
+🟢 GMP: ₹49 | *39%*
+🗓️ Allotment: 16 Dec | Listing: 18 Dec
 
 *🏁 RECENTLY LISTED*
 
@@ -119,18 +127,18 @@ _Prices from NSE. Gap = actual listing gain minus the GMP % we last reported._
 
 *🏆 CURRENT GMP RANKING*
 
-1. Carlsberg India — *Not updated* (Not updated) 🟢
-2. Appl Containers — *Not updated* (Not updated) 🟢
-3. Hotel Polo Towers — *Not updated* (Not updated) 🟢
-4. Ujin Pharma — *Not updated* (Not updated) 🟢
-5. Svatantra Microfin — *Not updated* (Not updated) 🟢
-6. Sillverton Industries — *Not updated* (Not updated) 🟢
-7. Sagar Defence Engineering — *Not updated* (Not updated) 🔵
-8. Supreet Chemicals — *Not updated* (Not updated) 🔵
-9. Krishna Buildspace — *Not updated* (Not updated) 🔵
-10. Transline Technologies — *Not updated* (Not updated) 🔵
+1. Sagar Defence Engineering — *28%* (₹27) 🔵
+2. Carlsberg India — *21%* (₹90) 🟢 ▼ ₹10
+3. Sillverton Industries — *8.33%* (₹6) 🟢 ▼ ₹4
+4. Ujin Pharma — *3.27%* (₹5) 🟢 ▬ ₹0
+5. Appl Containers — *3.17%* (₹26) 🟢 ▲ ₹9
+6. Transline Technologies — *2.50%* (₹7) 🔵 ▲ ₹7
+7. Svatantra Microfin — *0.91%* (₹1) 🟢 ▼ ₹1
+8. Hotel Polo Towers — *0.00%* (₹0) 🟢 ▬ ₹0
+9. Supreet Chemicals — *0.00%* (₹0) 🔵 ▬ ₹0
+10. Krishna Buildspace — *0.00%* (₹0) 🔵 ▬ ₹0
 
-🔥 Highest GMP: Not updated
+🔥 Highest GMP: Sagar Defence Engineering — 28%
 👥 Highest Retail Subscription: Sillverton Industries — 1.91x
 📊 Highest Total Subscription: Appl Containers — 3.25x
 
@@ -151,4 +159,4 @@ Source: IPOWatch
 🕒 Subscription data: 17 Dec 2026 | GMP data: 17 Dec 2026
 
 ℹ️ Data notes:
-• GMP trend not updated for: Carlsberg India, Appl Containers, Hotel Polo Towers, Ujin Pharma, Svatantra Microfin, Sillverton Industries, Sagar Defence Engineering, Supreet Chemicals, Krishna Buildspace, Transline Technologies (IPOWatch page could not be read)
+• GMP trend not updated for: Sagar Defence Engineering (IPOWatch page could not be read)
