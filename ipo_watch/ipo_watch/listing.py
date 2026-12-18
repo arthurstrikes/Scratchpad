@@ -254,14 +254,23 @@ def match_symbol(c: Candidate, equities: list[dict]) -> Optional[dict]:
     such listing falls in the window - never a guess between several."""
     lo, hi = c.close_date, c.close_date + timedelta(days=LISTING_WINDOW_DAYS)
     pool = [e for e in equities if lo <= e["listing_date"] <= hi]
-    key = norm_key(c.name)
-    exact = [e for e in pool if norm_key(e["name"]) == key]
-    if len(exact) == 1:
-        return exact[0]
-    if exact:
-        return None
-    prefix = [e for e in pool if key and norm_key(e["name"]).startswith(key)]
-    return prefix[0] if len(prefix) == 1 else None
+    # 18 Dec 2026: IPOWatch calls it "Oravel Stays (Oyo)", NSE "Oravel Stays Limited" - a bracketed
+    # nickname made our key longer than NSE's name, so no match and no scorecard. The same name with
+    # its brackets removed is tried as well; exact and unique-prefix rules are unchanged.
+    keys = [norm_key(c.name)]
+    plain = norm_key(re.sub(r"\([^)]*\)", " ", c.name))
+    if plain and plain not in keys:
+        keys.append(plain)
+    for key in keys:
+        exact = [e for e in pool if norm_key(e["name"]) == key]
+        if len(exact) == 1:
+            return exact[0]
+        if exact:
+            return None
+        prefix = [e for e in pool if key and norm_key(e["name"]).startswith(key)]
+        if len(prefix) == 1:
+            return prefix[0]
+    return None
 
 
 def build_result(c: Candidate, eq: dict, bhav: Optional[dict]) -> Optional[ListingResult]:
