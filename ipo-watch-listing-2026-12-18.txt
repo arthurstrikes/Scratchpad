@@ -1,0 +1,11 @@
+*🏁 LISTING DAY SCORECARD*
+📅 18 Dec 2026 | NSE
+
+*ATOMBERG TECHNOLOGIES* (NSE: ATOMBERG)
+💰 Issue ₹127 → Listed ₹166 | *+30.71%*
+📈 Day 1: Open ₹166 → Close ₹178.07 | *+7.27%*
+📊 Close vs issue: +40.21%
+🎯 GMP said ₹49 (38.58%) | Gap -7.87 pts
+
+_Issue = NSE base price. Listing gain = issue to first-day open. Day 1 = first-day open to close. Gap = listing gain minus the GMP % we last reported. GMP is unofficial._
+Source: NSE (prices), IPOWatch (GMP shown before listing)
