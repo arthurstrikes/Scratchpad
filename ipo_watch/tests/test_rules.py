@@ -727,6 +727,17 @@ def test_listing_match_prefers_exact_then_unique_prefix_and_never_guesses():
     assert L.match_symbol(late, eq) is None                            # listed outside the window
 
 
+def test_a_bracketed_nickname_in_the_ipo_name_does_not_stop_the_listing_match():
+    # 18 Dec 2026: IPOWatch's "Oravel Stays (Oyo)" vs NSE's "Oravel Stays Limited": the bracket made our
+    # name longer than NSE's, so no scorecard was built. Brackets are ignored as a second try only.
+    eq = [{"symbol": "PRISMOYO", "name": "Oravel Stays Limited", "series": "EQ", "listing_date": date(2026, 12, 18)}]
+    c = L.Candidate("Oravel Stays (Oyo)", date(2026, 12, 15))
+    assert L.match_symbol(c, eq)["symbol"] == "PRISMOYO"
+    amb = [{"symbol": "A", "name": "Oravel Stays Alpha Limited", "series": "EQ", "listing_date": date(2026, 12, 18)},
+           {"symbol": "B", "name": "Oravel Stays Beta Limited", "series": "EQ", "listing_date": date(2026, 12, 18)}]
+    assert L.match_symbol(c, amb) is None                              # two prefixes, no exact -> still skipped
+
+
 def test_a_relisting_with_a_very_different_price_is_not_taken_for_the_ipo():
     eq = L.parse_equity_list(EQUITY_CSV)
     c = L.Candidate("Lancer Container Lines", date(2026, 10, 12), cap_price=Decimal("100"))
