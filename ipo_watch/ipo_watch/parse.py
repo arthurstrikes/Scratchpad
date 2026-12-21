@@ -39,7 +39,7 @@ ALIASES: dict[str, tuple[str, ...]] = {
 # Columns we must never surface (section 3).
 BANNED = ("qib", "nii", "hni", "snii", "bnii", "anchor", "employee", "shareholder",
           "est listing", "estimated listing", "listing price", "listing gain",
-          "expected listing", "trend", "est gain", "estimated gain", "change", "unlisted")
+          "expected listing", "trend", "est gain", "estimated gain", "change", "unlisted", "ipo rating", "rating")
 
 
 def _norm(s: str) -> str:

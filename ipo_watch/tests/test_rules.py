@@ -1422,6 +1422,19 @@ def test_gmp_is_read_from_the_card_list_when_the_table_has_no_gmp_column():
     assert rows["Mismatch Co"].gmp is None          # band disagrees: nothing guessed
 
 
+def test_the_ipo_rating_column_is_never_read_even_if_it_moves_first():
+    # 21 Dec 2026: IPOWatch added "IPO RATING" (its own opinion) to the GMP table. Its name starts with
+    # "ipo", which the name-column fallback would accept, so it is banned outright.
+    from ipo_watch.parse import parse_page
+    from ipo_watch.config import GMP_URL
+    h = ("<html><body><h2>Current Mainboard IPO</h2><table><thead><tr><th>IPO RATING</th><th>IPO NAME</th>"
+         "<th>PRICE BAND</th><th>DATE</th><th>TYPE</th><th>STATUS</th></tr></thead><tbody>"
+         "<tr><td>4 stars</td><td>Carlsberg India</td><td>\u20b9425</td><td>17 Dec - 21 Dec</td>"
+         "<td>Mainboard</td><td>Open</td></tr></tbody></table></body></html>")
+    rows = parse_page(h, GMP_URL, _date(2026, 12, 21))
+    assert len(rows) == 1 and rows[0].name == "Carlsberg India" and rows[0].price_max == 425
+
+
 def test_a_paged_gmp_table_is_read_across_all_its_pages():
     # 25 Nov 2026: IPOWatch showed 11 IPOs at 10 a page ("Prev 1 2 Next") and the count
     # check stopped the run. The browser reader now clicks through every page.
