@@ -12,6 +12,11 @@ is ever deleted, only marked done.
 
 Last updated: 7 Dec 2026. **Fresh session? Read section 0 first.**
 
+### 22 Dec 2026: IPOWATCH REMOVED ITS GMP PAGE - THE DAILY RUN CANNOT RUN AS BUILT (read this first)
+
+GMP figures vanished from IPOWatch's GMP table on 18 Dec (every GMP read "Not updated" for days 18-21 Dec; honest, nothing guessed). On 22 Dec at about 2 PM IST the page `/ipo-grey-market-premium-latest-ipo-gmp/` began answering **HTTP 308 permanent redirect to the home page** ("/"), which has no table and no mention of GMP at all (its menu is now Upcoming IPO, IPO Calendar, Live Subscription, Allotment, Review). The run stops by design ("returned no tables ... nothing published"), and **two failure notices went to the owner's Telegram** from the closing-day update attempts (the second was my one retry; never retry again: the page size was identical, 98741 bytes, so it is deterministic). The subscription page still works (HTTP 200, 10 cards). The 5:00 PM routine will also stop and send its own "could not run" notice until the owner decides.
+**Decisions needed from the owner (nothing built yet; all change what is published):** (A) rebuild the reader to use IPOWatch's remaining pages (home "Upcoming IPOs" list with dates and price band, Live Subscription cards, IPO Calendar, Allotment) and publish a report WITHOUT GMP (subscription, dates, price band, listing results from NSE); (B) pause the daily report until a GMP source exists; (C) find another GMP source (needs the owner's explicit yes; the standing rule is not to substitute another site). The evening listing scorecards (NSE data) and the Week-Ahead card are unaffected as long as they have saved reports to read; the "GMP said" lines will keep using the last GMP we published.
+
 ### 7 Dec 2026: SAVE POINT before compaction - read this first, then the 29 Nov block below for older history
 
 **Delivery now (one copy a day, user: "send me only 1 copy everyday").** The 5:00 PM routine `trig_01RLth6vAxrBZNfhHCXmWNDV` (fires about 5:12 PM IST) is the one
