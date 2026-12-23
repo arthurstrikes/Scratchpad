@@ -6,6 +6,12 @@ Global rules: arthurstrikes/command-centre GLOBAL_RULES.md (v8.2). Session start
 A recurring 5:00 PM IST workflow that reads IPOWatch, verifies the numbers,
 and produces a WhatsApp-shareable IPO update. Code lives in `ipo_watch/`.
 
+**Read this first - 23 Dec 2026: GMP now comes from IPOGyan, not IPOWatch.** IPOWatch removed GMP after SEBI's GMP
+advisory. The owner chose to keep reporting GMP, with a disclaimer. The IPO list, GMP and dates come from
+ipogyan.in (`ipo_watch/ipogyan.py`); IPOWatch is read only for Retail / Total subscription and its upcoming strip.
+Which sites may and may not be read, and why: `docs/GMP_SOURCES.md`. Everything below about IPOWatch's GMP page is
+history. The "never substitute another site" rule still applies to any NEW source: ask the owner first.
+
 **If you are a fresh session picking this up, read this whole file first, then
 `ROADMAP.md`** (the living plan: achievements, gaps and misses, open actions with
 owners, the innovation and automation backlog, and the decisions log). Update

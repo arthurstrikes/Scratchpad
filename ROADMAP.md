@@ -12,6 +12,15 @@ is ever deleted, only marked done.
 
 Last updated: 7 Dec 2026. **Fresh session? Read section 0 first.**
 
+### 23 Dec 2026: GMP IS BACK, FROM IPOGYAN (owner: "report gmp from whatever source you find, track them, make a note and add apt disclaimer", from a personal point of view)
+
+Live from this change. IPO list, GMP and dates: ipogyan.in; subscription and extra upcoming IPOs: IPOWatch. Every GMP
+shows its "as of" date; older than 3 days is hidden; disclaimer in the text, caption, midday message and image;
+"none above 25% GMP" is no longer claimed when no GMP is known. Sources compared and the reasons for each in
+`docs/GMP_SOURCES.md`. The Default environment now allows the seven sites checked. **Open:** ask ipotrack.in or
+ipomarket.in for written permission if the owner wants a second source to cross-check; watch IPOGyan's freshness
+(hand-entered); IPOGyan lists upcoming IPOs late, so some show GMP "Not updated".
+
 ### 23 Dec 2026: WHY GMP DISAPPEARED - a SEBI advisory (owner asked to check across sites)
 
 Web search only (sebi.gov.in and other sites are not on this environment's network allowlist, so **no primary text or other site was opened; treat wording as secondhand**). Reports say SEBI issued a caution on 23 Nov 2026 and an advisory on 16 Dec 2026 telling market infrastructure institutions, registered intermediaries and regulated entities (one report: and persons acting on their behalf) not to publish or circulate IPO GMP, nor link to or associate with sites that do. Reported as an advisory, not a regulation; no penalty named; reports say it does not itself bind unregistered websites. IPOWatch (our source) renamed it "Unlisted Price" (11 Dec), removed the GMP columns (17-18 Dec) and removed the page (22 Dec). Reported stopped: IPO Ji, IPO Decode, IPO Guru, IPO Dhan; InvestorGain reported dropped/frozen. Some small sites still appear in search with 22-23 Dec figures that disagree with each other (Sagar Defence Rs1 to Rs5). Note that our weekly wrap, listing scorecards and track record still print the GMP we reported earlier. **Owner to decide** whether GMP stays in any output, after checking their own position (employer/regulated-entity ties, and those of the people they forward to). No other source is to be used without an explicit yes; do not rename GMP to get round the advisory.

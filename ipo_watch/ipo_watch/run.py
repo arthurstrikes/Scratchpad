@@ -17,11 +17,14 @@ import time
 from datetime import date, datetime
 from decimal import Decimal
 
-from .config import (GMP_URL, IST, OUTPUT_DIR, SOURCE_NAME, SUBSCRIPTION_URL)
+from .config import (BASE_URL, GMP_URL, IST, OUTPUT_DIR, SOURCE_NAME, SUBSCRIPTION_URL)
 from .creative import last_render_info, render_listing_png, render_png
-from .enrich import apply_nse_listing_dates, attach_prev_subscription, enrich_dataset, find_awaiting
+from .enrich import (apply_nse_listing_dates, attach_prev_subscription, compute_trend, enrich_dataset,
+                     find_awaiting, load_local_history)
 from .fetch import FetchError, extract_page_timestamp, fetch_pages, load_fixture
-from .merge import Dataset, build_dataset
+from .merge import Dataset, build_dataset, norm_key
+from .ipogyan import (GMP_SOURCE, IPOGYAN_URL, SourceError, add_upcoming, align_names, drop_stale_gmp, gmp_span,
+                      parse_home_upcoming, parse_ipogyan)
 from .models import Board, IPO, Provenance, Status, Trend, parse_date
 from .parse import LayoutError, announced_counts, explicit_empty, layout_changes, parse_page
 from .listing import (BHAV_URL, ListingResult, backfill_older, backfill_results, find_results, fetch_equities, get_text,
@@ -48,6 +51,9 @@ def _log(msg: str) -> None:
 def collect(fixture_dir: str | None, today: date, snapshot_dir: str | None,
             history_dir: str | None = None, enrich_only=None) -> Dataset:
     """Fetch + parse + merge into the final verified dataset."""
+    gyan_fixture = os.path.join(fixture_dir, "ipogyan_sample.html") if fixture_dir else None
+    if not fixture_dir or os.path.exists(gyan_fixture):
+        return _collect_ipogyan(fixture_dir, today, snapshot_dir, history_dir)
     if fixture_dir:
         sub = load_fixture(SUBSCRIPTION_URL, os.path.join(fixture_dir, "sub_sample.html"))
         gmp = load_fixture(GMP_URL, os.path.join(fixture_dir, "gmp_sample.html"))
@@ -116,6 +122,125 @@ def collect(fixture_dir: str | None, today: date, snapshot_dir: str | None,
         if ds.recent_listings:
             _log(f"recently listed: {', '.join(r.name for r in ds.recent_listings)}")
     return ds
+
+
+def _collect_ipogyan(fixture_dir, today: date, snapshot_dir, history_dir) -> Dataset:
+    """IPO list, GMP and dates from IPOGyan; Retail / Total subscription from IPOWatch."""
+    if fixture_dir:
+        sub_page = load_fixture(SUBSCRIPTION_URL, os.path.join(fixture_dir, "sub_sample.html"))
+        gmp_page = load_fixture(IPOGYAN_URL, os.path.join(fixture_dir, "ipogyan_sample.html"))
+        mode = "fixture"
+    else:
+        _log(f"reading {SOURCE_NAME} (subscription) and {GMP_SOURCE} (GMP) ...")
+        sub_page = fetch_pages([SUBSCRIPTION_URL], snapshot_dir=snapshot_dir)[SUBSCRIPTION_URL]
+        gmp_page = fetch_pages([IPOGYAN_URL], snapshot_dir=snapshot_dir)[IPOGYAN_URL]
+        mode = "live"
+    try:
+        sub_rows = parse_page(sub_page.html, SUBSCRIPTION_URL, today)
+        gmp_rows = parse_ipogyan(gmp_page.html, today)
+    except (LayoutError, SourceError) as exc:
+        raise FetchError(str(exc)) from exc
+    _log(f"parsed {len(sub_rows)} subscription rows, {len(gmp_rows)} IPOGyan rows")
+    announced = announced_counts(sub_page.html)["open"]
+    if announced is not None and announced != len(sub_rows):
+        raise FetchError(f"IPOWatch's subscription page says {announced} open IPOs but "
+                         f"{len(sub_rows)} were read - nothing published")
+
+    earlier: list[str] = []
+    local = load_local_history(history_dir, today) if history_dir else {}
+    if history_dir:
+        earlier = _earlier_names(history_dir, today)
+    stale = drop_stale_gmp(gmp_rows, today)
+    notes = align_names(gmp_rows, sub_rows, earlier)
+    home = _home_upcoming(fixture_dir, today, snapshot_dir)
+    notes += add_upcoming(gmp_rows, home, today)
+    # IPOWatch's subscription cards say nothing reliable about SME; a name we already know is SME stays out quietly.
+    sme = {norm_key(r.name) for r in [*gmp_rows, *home] if r.board == Board.SME} | (
+        _earlier_sme(history_dir) if history_dir else set())
+    for row in sub_rows:
+        if norm_key(row.name) in sme:
+            row.board = Board.SME
+
+    ds = build_dataset(sub_rows, gmp_rows, today, sub_ts=extract_page_timestamp(sub_page.html),
+                       generated_at=datetime.now(IST), source_mode=mode)
+    ds.gmp_source = GMP_SOURCE
+    ds.gmp_timestamp = gmp_span(ds.published)
+    ds.warnings += notes
+    shown = {i.name for i in ds.published}
+    old = [s for s in stale if s.split(" (last")[0] in shown]
+    if old:
+        ds.warnings.append("GMP not shown because it is out of date: " + ", ".join(old))
+    _log(f"open={len(ds.open_ipos)} upcoming={len(ds.upcoming_ipos)} "
+         f"closed_retained={len(ds.recently_closed)} sme_excluded={len(ds.excluded_sme)}; "
+         f"GMP for {sum(1 for i in ds.published if i.gmp is not None)}/{len(ds.published)}, "
+         f"updated {ds.gmp_timestamp or 'never'}")
+
+    trend_history = load_local_history(history_dir, today, gmp_source=GMP_SOURCE) if history_dir else {}
+    for ipo in ds.published:
+        past = trend_history.get(norm_key(ipo.name))
+        # No earlier figure from this source: say nothing rather than "new" (it is only new to us).
+        ipo.trend = compute_trend(past, today, ipo.gmp) if past else None
+    if history_dir:
+        attach_prev_subscription(ds, history_dir, today)
+        ds.track_record = track_record(load_all_results(history_dir, today))
+        nse = [] if fixture_dir else (fetch_equities() or [])
+        ds.awaiting = find_awaiting(ds, history_dir, today, equities=nse)
+        apply_nse_listing_dates(ds, nse)
+        if ds.awaiting:
+            _log(f"closed, awaiting listing (GMP above the High GMP line): "
+                 f"{', '.join(i.name for i in ds.awaiting)}")
+        ds.recent_listings = load_recent_results(history_dir, today)
+        if ds.recent_listings:
+            _log(f"recently listed: {', '.join(r.name for r in ds.recent_listings)}")
+    return ds
+
+
+def _home_upcoming(fixture_dir, today: date, snapshot_dir) -> list[IPO]:
+    """IPOWatch's upcoming strip. Best-effort: the report still goes out without it."""
+    url = BASE_URL.rstrip("/") + "/"
+    try:
+        if fixture_dir:
+            path = os.path.join(fixture_dir, "home_sample.html")
+            if not os.path.exists(path):
+                return []
+            html = load_fixture(url, path).html
+        else:
+            html = get_text(url) or ""        # plain read: the home page has no tables to render
+        found = parse_home_upcoming(html, today)
+        _log(f"IPOWatch upcoming strip: {len(found)} dated IPOs")
+        return found
+    except Exception as exc:  # noqa: BLE001
+        _log(f"could not read IPOWatch's upcoming list ({type(exc).__name__}: {exc})")
+        return []
+
+
+def _earlier_sme(directory: str) -> set[str]:
+    out: set[str] = set()
+    for f in sorted((f for f in (os.listdir(directory) if os.path.isdir(directory) else [])
+                     if f.endswith("-dataset.json")), reverse=True)[:30]:
+            try:
+                with open(os.path.join(directory, f), encoding="utf-8") as fh:
+                    out |= {norm_key(n) for n in json.load(fh).get("excluded_sme") or []}
+            except (OSError, ValueError):
+                continue
+    return out
+
+
+def _earlier_names(directory: str, today: date) -> list[str]:
+    """Names used in our saved reports of the last few weeks, newest first."""
+    names: dict[str, None] = {}
+    files = sorted((f for f in os.listdir(directory) if f.endswith("-dataset.json")), reverse=True) \
+        if os.path.isdir(directory) else []
+    for f in files[:30]:
+        try:
+            with open(os.path.join(directory, f), encoding="utf-8") as fh:
+                raw = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        for group in ("open", "upcoming", "awaiting"):
+            for it in raw.get(group) or []:
+                names.setdefault(it.get("name", ""), None)
+    return [n for n in names if n]
 
 
 def _empty_sub_with_gmp(sub_html: str, sub_rows: list, gmp_rows: list) -> bool:
@@ -237,6 +362,7 @@ def dataset_to_json(ds: Dataset) -> dict:
             "lot_shares": i.lot_shares,
             "min_invest": str(i.min_invest) if i.min_invest is not None else None,
             "allotment_date": i.allotment_date.isoformat() if i.allotment_date else None,
+            "gmp_as_of": i.gmp_as_of.isoformat() if i.gmp_as_of else None,
             "listing_date": i.listing_date.isoformat() if i.listing_date else None,
             "prev_retail": str(i.prev_retail) if i.prev_retail is not None else None,
             "prev_total": str(i.prev_total) if i.prev_total is not None else None,
@@ -246,7 +372,7 @@ def dataset_to_json(ds: Dataset) -> dict:
     return {
         "run_date": ds.run_date.isoformat() if ds.run_date else None,
         "generated_at": ds.generated_at.isoformat() if ds.generated_at else None,
-        "source": SOURCE_NAME, "source_mode": ds.source_mode,
+        "source": SOURCE_NAME, "source_mode": ds.source_mode, "gmp_source": ds.gmp_source,
         "subscription_timestamp": ds.subscription_timestamp,
         "gmp_timestamp": ds.gmp_timestamp,
         "open": [one(i) for i in ds.open_ipos],
@@ -291,6 +417,7 @@ def dataset_from_json(path: str) -> Dataset:
         ipo.min_invest = dec("min_invest")
         ipo.allotment_date = parse_date(d.get("allotment_date"))
         ipo.listing_date = parse_date(d.get("listing_date"))
+        ipo.gmp_as_of = parse_date(d.get("gmp_as_of"))
         ipo.prev_retail, ipo.prev_total = dec("prev_retail"), dec("prev_total")
         ipo.prev_retail_date = parse_date(d.get("prev_retail_date"))
         ipo.prev_total_date = parse_date(d.get("prev_total_date"))
@@ -311,6 +438,7 @@ def dataset_from_json(path: str) -> Dataset:
         run_date=parse_date(raw.get("run_date")) or date.today(),
         generated_at=datetime.now(IST),
         source_mode=raw.get("source_mode", "dataset"),
+        gmp_source=raw.get("gmp_source", "IPOWatch"),
     )
     return ds
 

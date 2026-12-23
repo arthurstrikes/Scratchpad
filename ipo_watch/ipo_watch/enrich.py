@@ -62,7 +62,7 @@ def page_is_about(html: str, name: str) -> bool:
 
 # ---------------------------------------------------------------- GMP history
 
-def load_local_history(directory: str, today: date) -> dict[str, list[tuple[date, Optional[Decimal]]]]:
+def load_local_history(directory: str, today: date, gmp_source: Optional[str] = None) -> dict[str, list[tuple[date, Optional[Decimal]]]]:
     """Our own earlier reports: {name key: [(run date, GMP)]}, oldest first.
 
     Fallback for the trend when IPOWatch's history page cannot be read. These
@@ -78,6 +78,8 @@ def load_local_history(directory: str, today: date) -> dict[str, list[tuple[date
         d = parse_date(raw.get("run_date"))
         if d is None or d >= today:
             continue
+        if gmp_source and raw.get("gmp_source") != gmp_source:
+            continue                      # never compare one source's GMP with another's
         for group in ("open", "upcoming"):
             for it in raw.get(group) or []:
                 key = norm_key(it.get("name", ""))
@@ -357,7 +359,7 @@ def apply_nse_listing_dates(ds: Dataset, equities: list[dict]) -> None:
         d = nse_listing_date(ipo.name, ipo.close_date, equities)
         if d and ipo.listing_date and d != ipo.listing_date:
             ds.warnings.append(f"{ipo.name}: listing date taken from NSE ({d.strftime('%d %b')}); "
-                               f"IPOWatch had {ipo.listing_date.strftime('%d %b')}")
+                               f"{ds.gmp_source} had {ipo.listing_date.strftime('%d %b')}")
             ipo.listing_date = d
         elif d and not ipo.listing_date:
             ipo.listing_date = d
@@ -385,7 +387,7 @@ def find_awaiting(ds: Dataset, directory: str, today: date,
         if (not ipo.close_date or not 0 < (today - ipo.close_date).days <= window_days
                 or key in listed or (hot_only and not ipo.is_hot)):
             continue
-        ipo.allotment_date, ipo.listing_date = dates.get(key, (None, None))
+        ipo.allotment_date, ipo.listing_date = dates.get(key, (ipo.allotment_date, ipo.listing_date))
         if equities:
             from .listing import nse_listing_date
             ipo.listing_date = nse_listing_date(ipo.name, ipo.close_date, equities) or ipo.listing_date
