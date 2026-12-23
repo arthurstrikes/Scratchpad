@@ -12,6 +12,10 @@ is ever deleted, only marked done.
 
 Last updated: 7 Dec 2026. **Fresh session? Read section 0 first.**
 
+**23 Dec, evening:** the owner got the routine's report at 5:02 PM AND a second one from the safety net: the run took 53 s, under
+the old 55 s "healthy" line (the IPOGyan reader makes far fewer requests). Safety-net threshold now 45 s (trigger prompt updated).
+Sillverton and Svatantra scorecards sent; NSE's list matched.
+
 ### 23 Dec 2026: GMP IS BACK, FROM IPOGYAN (owner: "report gmp from whatever source you find, track them, make a note and add apt disclaimer", from a personal point of view)
 
 Live from this change. IPO list, GMP and dates: ipogyan.in; subscription and extra upcoming IPOs: IPOWatch. Every GMP
