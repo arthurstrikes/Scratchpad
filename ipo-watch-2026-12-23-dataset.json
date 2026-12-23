@@ -1,6 +1,6 @@
 {
   "run_date": "2026-12-23",
-  "generated_at": "2026-12-23T10:17:55.640979+05:30",
+  "generated_at": "2026-12-23T10:18:29.588661+05:30",
   "source": "IPOWatch",
   "source_mode": "live",
   "gmp_source": "IPOGyan",
@@ -637,7 +637,8 @@
     "Watrana Rentals",
     "Wiscon Industries",
     "Utazzo Services",
-    "Conceptia Technologies"
+    "Conceptia Technologies",
+    "Neptune Holidays"
   ],
   "recent_listings": [],
   "track_record": {
@@ -678,8 +679,6 @@
       "prev_total_date": null
     }
   ],
-  "warnings": [
-    "Neptune Holidays: could not confirm Mainboard vs SME - excluded"
-  ],
+  "warnings": [],
   "conflicts": []
 }

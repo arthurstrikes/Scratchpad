@@ -1,5 +1,5 @@
 *📊 DAILY MAINBOARD IPO WATCH*
-📅 23 Dec 2026 | 10:17 AM IST
+📅 23 Dec 2026 | 10:18 AM IST
 🔎 3 open (3 close tomorrow) · 3 upcoming · 1 awaiting listing · 1 above 25% GMP
 ⏳ Subscription figures are from 22 Dec (IPOWatch has not refreshed since)
 
@@ -84,6 +84,3 @@ _Listing gain = issue price to first-day open, from NSE._
 ⚠️ _GMP is unofficial grey-market talk, typed in by hand at IPOGyan. It is not exchange or SEBI data, we cannot verify it, and SEBI has asked regulated firms not to publish it. Not investment advice._
 Source: IPOGyan (IPO list, GMP, dates) · IPOWatch (subscription)
 🕒 Subscription data: 22 Dec 2026 | GMP updated: 20 Dec to 22 Dec
-
-ℹ️ Data notes:
-• Neptune Holidays: could not confirm Mainboard vs SME - excluded
