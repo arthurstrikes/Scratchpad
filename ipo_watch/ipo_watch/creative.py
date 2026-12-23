@@ -541,8 +541,8 @@ def build_html(ds: Dataset, tier: int = 0, strip_rows: Optional[int] = None) -> 
     <div class="ftr">
       {warn_html}
       <div class="legend"><span>GMP = Grey Market Premium</span><span>High GMP = above {GMP_HIGHLIGHT_THRESHOLD_PCT:g}%</span><span>▲/▼ = change since our previous update</span>{"<span>Awaiting listing = closed, GMP above " + f"{GMP_HIGHLIGHT_THRESHOLD_PCT:g}" + "%</span>" if ds.awaiting else ""}{"<span>Listed = issue to first-day open · Day 1 = open to close · GMP said = last reported</span>" if strip else ""}</div>
-      <div class="legend"><span>GMP % on upper price band</span><span>GMP is unofficial and can change before listing</span></div>
-      <div class="src"><div>Source: <b>{_e(SOURCE_NAME)}</b></div>{_brand_html()}{stamp_html}</div>
+      <div class="legend"><span>GMP % on upper price band</span><span>{"GMP: unofficial, via IPOGyan · not exchange or SEBI data · not advice" if ds.gmp_source == "IPOGyan" else "GMP is unofficial and can change before listing"}</span></div>
+      <div class="src"><div>Source: <b>{_e("IPOGyan · IPOWatch" if ds.gmp_source == "IPOGyan" else SOURCE_NAME)}</b></div>{_brand_html()}{stamp_html}</div>
     </div>
   </main>
 </div></body></html>"""
@@ -613,7 +613,7 @@ def build_listing_html(results: list, run_date, tier: int = 0) -> str:
     <div class="ftr">
       <div class="legend"><span>Issue = NSE base price</span><span>Listing gain = issue to first-day open</span><span>Day 1 = open to close</span></div>
       <div class="legend"><span>Gap = listing gain minus the GMP % last reported</span><span>GMP is unofficial</span></div>
-      <div class="src"><div>Prices: <b>NSE</b> · GMP: <b>{_e(SOURCE_NAME)}</b></div>{_brand_html()}<div></div></div>
+      <div class="src"><div>Prices: <b>NSE</b> · GMP: <b>as we reported it</b></div>{_brand_html()}<div></div></div>
     </div>
   </main>
 </div></body></html>"""
@@ -655,7 +655,7 @@ def build_week_html(wa, run_date, tier: int = 0) -> str:
     <div class="ftr">
       <div class="legend"><span>Last day to apply = the final day bids are accepted</span><span>Dates can change; NSE's date wins for listings</span></div>
       <div class="legend"><span>Includes allotment and listing dates of IPOs that closed in the last 7 days</span><span>Not investment advice</span></div>
-      <div class="src"><div>Source: <b>{_e(SOURCE_NAME)}</b></div>{_brand_html()}<div></div></div>
+      <div class="src"><div>Source: <b>{_e(wa.source)}</b></div>{_brand_html()}<div></div></div>
     </div>
   </main>
 </div></body></html>"""

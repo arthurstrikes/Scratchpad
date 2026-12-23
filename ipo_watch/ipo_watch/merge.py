@@ -47,6 +47,7 @@ class Dataset:
     generated_at: Optional[datetime] = None
     run_date: Optional[date] = None
     source_mode: str = "live"
+    gmp_source: str = "IPOWatch"      # "IPOGyan" from 23 Dec 2026
     # Listing results from the last few days (from NSE, via listing.py).
     recent_listings: list = field(default_factory=list)
     # Averages over the most recent listings (listing.TrackRecord); None until

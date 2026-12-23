@@ -1,5 +1,5 @@
 """Tests for the accuracy rules in spec sections 3, 4 and 5."""
-import sys, os
+import sys, os, json
 from datetime import date, timedelta
 from decimal import Decimal
 
@@ -1840,3 +1840,78 @@ def test_listing_glance_line_counts_only_and_is_verified():
     g = listing_glance_text(res)
     assert g.startswith(f"{len(res)} listed today") and "opened above issue" in g
     assert expected_listing_map(res)["glance"] == g
+
+
+# ------------------------------------------------ 23 Dec 2026: GMP from IPOGyan
+
+def _gyan_html():
+    return open(os.path.join(os.path.dirname(__file__), "..", "fixtures", "ipogyan", "ipogyan_sample.html"),
+                encoding="utf-8").read()
+
+
+def test_ipogyan_rows_carry_board_gmp_dates_and_the_day_the_gmp_was_updated():
+    from ipo_watch.ipogyan import parse_ipogyan
+    rows = {r.name: r for r in parse_ipogyan(_gyan_html(), date(2026, 12, 23))}
+    s = rows["Supreet Chemicals"]
+    assert (s.board.name, s.price_max, s.gmp, s.gmp_as_of) == ("MAINBOARD", 142, 12, date(2026, 12, 22))
+    assert (s.open_date, s.close_date, s.listing_date) == (date(2026, 12, 22), date(2026, 12, 24), date(2026, 12, 30))
+    assert s.min_invest == 105 * 142
+    assert rows["Maharaja Polyfab"].board.name == "SME" and rows["Maharaja Polyfab"].gmp is None
+    t = rows["Transline Technologies"]                      # price TBA: nothing made up
+    assert t.price_max is None and t.listing_date == date(2027, 1, 4)
+
+
+def test_ipogyan_refuses_a_page_it_does_not_recognise():
+    import pytest
+    from ipo_watch.ipogyan import SourceError, parse_ipogyan
+    for broken in (_gyan_html().replace("GMP", "Premium", 1),           # headings changed
+                   _gyan_html().replace(">IPO<", ">REIT<", 1),          # unknown type badge
+                   "<html><body><p>Just a moment...</p></body></html>"):
+        with pytest.raises(SourceError):
+            parse_ipogyan(broken, date(2026, 12, 23))
+
+
+def test_an_old_gmp_is_not_shown():
+    from ipo_watch.ipogyan import drop_stale_gmp, parse_ipogyan
+    rows = parse_ipogyan(_gyan_html(), date(2026, 12, 23))
+    drop_stale_gmp(rows, date(2026, 12, 23))
+    by = {r.name: r for r in rows}
+    assert by["Carlsberg India"].gmp is None                # 17 Dec is 6 days old
+    assert by["Supreet Chemicals"].gmp == 12
+
+
+def test_ipogyan_names_are_matched_to_ours_and_ipowatch_price_band_wins():
+    from ipo_watch.ipogyan import align_names
+    from ipo_watch.models import IPO
+    g = [IPO(name="NDR InvIT Trust InvIT", price_max=Decimal(150), lot_shares=103)]
+    s = [IPO(name="NDR InvIT Trust", price_min=Decimal(144), price_max=Decimal(145))]
+    notes = align_names(g, s, [])
+    assert g[0].name == "NDR InvIT Trust" and (g[0].price_min, g[0].price_max) == (144, 145)
+    assert g[0].min_invest == 103 * 145 and "price band taken from IPOWatch" in notes[0]
+    h = [IPO(name="Mehta Hitech Industries"), IPO(name="Krishna Build")]
+    align_names(h, [], ["Mehta Hitech", "Krishna Buildspace One", "Krishna Buildspace Two"])
+    assert [r.name for r in h] == ["Mehta Hitech", "Krishna Build"]      # two candidates: left alone
+
+
+def test_the_report_built_from_ipogyan_says_where_the_gmp_came_from(tmp_path):
+    from ipo_watch import run
+    from ipo_watch.report import build_caption, build_report
+    ds = run.collect(os.path.join(os.path.dirname(__file__), "..", "fixtures", "ipogyan"), date(2026, 12, 23),
+                     None, history_dir=str(tmp_path))
+    names = {i.name for i in ds.published}
+    assert "Supreet Chemicals" in names and "Apar Advertisers" not in names and ds.gmp_source == "IPOGyan"
+    text = build_report(ds)
+    assert "typed in by hand at IPOGyan" in text and "SEBI" in text and "(as of 22 Dec)" in text
+    assert "IPOGyan" in build_caption(ds, whatsapp=True)
+    # a trend is never measured against another source's figure
+    raw = {"run_date": "2026-12-22", "open": [{"name": "Supreet Chemicals", "gmp": "99"}]}
+    (tmp_path / "ipo-watch-2026-12-22-dataset.json").write_text(json.dumps(raw))
+    ds = run.collect(os.path.join(os.path.dirname(__file__), "..", "fixtures", "ipogyan"), date(2026, 12, 23),
+                     None, history_dir=str(tmp_path))
+    assert next(i for i in ds.published if i.name == "Supreet Chemicals").trend is None
+    # the upcoming IPOs IPOGyan does not list yet come from IPOWatch's home strip, with no GMP
+    shriram = next(i for i in ds.upcoming_ipos if i.name == "Shriram Food Industry")
+    assert shriram.gmp is None and (shriram.price_min, shriram.price_max) == (52, 57)
+    assert "Conceptia Technologies" not in {i.name for i in ds.published}            # NSE Emerge
+    transline = next(i for i in ds.upcoming_ipos if i.name == "Transline Technologies")
+    assert transline.price_max == 265 and transline.gmp == 0

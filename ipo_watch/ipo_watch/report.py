@@ -90,9 +90,28 @@ def glance_text(ds: Dataset) -> str:
         parts.append(f"{len(ds.awaiting)} awaiting listing")
     # Closed-awaiting IPOs are in that section because their GMP is above the line.
     hot = sum(1 for i in ds.published if i.is_hot) + len(ds.awaiting)
-    parts.append(f"{hot} above {GMP_HIGHLIGHT_THRESHOLD_PCT:g}% GMP" if hot
-                 else f"none above {GMP_HIGHLIGHT_THRESHOLD_PCT:g}% GMP")
+    listed = ds.published + ds.awaiting
+    known = not listed or any(i.gmp_pct is not None for i in listed)
+    if hot:
+        parts.append(f"{hot} above {GMP_HIGHLIGHT_THRESHOLD_PCT:g}% GMP")
+    else:                       # "none above" is a claim: only make it when some GMP is known
+        parts.append(f"none above {GMP_HIGHLIGHT_THRESHOLD_PCT:g}% GMP" if known else "GMP not available")
     return " · ".join(parts)
+
+
+def _as_of(ipo: IPO, today) -> str:
+    """ " (as of 22 Dec)" when the GMP figure is older than the report."""
+    return f" (as of {ipo.gmp_as_of:%d %b})" if ipo.gmp is not None and ipo.gmp_as_of and ipo.gmp_as_of != today else ""
+
+
+GMP_DISCLAIMER = ("GMP is unofficial grey-market talk, typed in by hand at IPOGyan. It is not exchange or SEBI data, "
+                  "we cannot verify it, and SEBI has asked regulated firms not to publish it. Not investment advice.")
+
+
+def _sources_line(ds: Dataset) -> str:
+    if ds.gmp_source == "IPOGyan":
+        return "Source: IPOGyan (IPO list, GMP, dates) · IPOWatch (subscription)"
+    return f"Source: {SOURCE_NAME}"
 
 
 def _block(ipo: IPO, today, with_sub: bool) -> str:
@@ -102,7 +121,7 @@ def _block(ipo: IPO, today, with_sub: bool) -> str:
     if with_sub:
         lines += [_sub_line("👥", "Retail", ipo, "retail", today),
                   _sub_line("📊", "Total", ipo, "total", today)]
-    lines.append(f"🟢 GMP: {ipo.gmp_text} | *{ipo.gmp_pct_text}*")
+    lines.append(f"🟢 GMP: {ipo.gmp_text} | *{ipo.gmp_pct_text}*{_as_of(ipo, today)}")
     lines += [x for x in (_trend_line(ipo, today), _dates_line(ipo)) if x]
     return "\n".join(lines)
 
@@ -156,7 +175,7 @@ def _awaiting(ds: Dataset) -> str:
         L += [_title(ipo),
               f"📅 Closed {_d(ipo.close_date)} | 💰 Issue price: {ipo.price_display}",
               f"👥 Final subscription: Retail {ipo.retail_text} | Total {ipo.total_text}",
-              f"🟢 GMP: {ipo.gmp_text} | *{ipo.gmp_pct_text}*",
+              f"🟢 GMP: {ipo.gmp_text} | *{ipo.gmp_pct_text}*{_as_of(ipo, ds.run_date)}",
               f"🗓️ Allotment: {ipo.allotment_text or NOT_UPDATED} | Listing: {ipo.listing_text or NOT_UPDATED}",
               ""]
     return "\n".join(L).rstrip()
@@ -213,13 +232,14 @@ def _footer(ds: Dataset) -> str:
         f"🔥 _Flag = GMP above {GMP_HIGHLIGHT_THRESHOLD_PCT:g}%_",
         "👥 _▲/▼ on subscription = change since our previous update._",
         "⚠️ _GMP is unofficial and can change before listing._",
-        f"Source: {SOURCE_NAME}",
+        *([f"⚠️ _{GMP_DISCLAIMER}_"] if ds.gmp_source == "IPOGyan" else []),
+        _sources_line(ds),
     ]
     stamps = []
     if ds.subscription_timestamp:
         stamps.append(f"Subscription data: {ds.subscription_timestamp}")
     if ds.gmp_timestamp:
-        stamps.append(f"GMP data: {ds.gmp_timestamp}")
+        stamps.append(f"GMP {'updated' if ds.gmp_source == 'IPOGyan' else 'data'}: {ds.gmp_timestamp}")
     if stamps:
         L.append("🕒 " + " | ".join(stamps))   # rule 5.5: stamps kept separate
     if ds.warnings:
@@ -251,13 +271,15 @@ def build_midday_report(ds: Dataset) -> Optional[str]:
         L.append(_title(ipo))
         L.append(f"👥 Retail: {ipo.retail_text}")
         L.append(f"📊 Total: {ipo.total_text}")
-        L.append(f"🟢 GMP: {ipo.gmp_text} | *{ipo.gmp_pct_text}*")
+        L.append(f"🟢 GMP: {ipo.gmp_text} | *{ipo.gmp_pct_text}*{_as_of(ipo, ds.run_date)}")
         tl = _trend_line(ipo, ds.run_date)
         if tl:
             L.append(tl)
         L.append("")
     L.append("_Final numbers follow in the 5:00 PM update._")
-    L.append(f"Source: {SOURCE_NAME}")
+    if ds.gmp_source == "IPOGyan":
+        L.append(f"⚠️ _{GMP_DISCLAIMER}_")
+    L.append(_sources_line(ds))
     if ds.subscription_timestamp:
         L.append(f"🕒 Subscription data: {ds.subscription_timestamp}")
     return "\n".join(L) + "\n"
@@ -298,7 +320,7 @@ def build_listing_report(results: list, run_date) -> str:
     L.append("_Issue = NSE base price. Listing gain = issue to first-day open. "
              "Day 1 = first-day open to close. Gap = listing gain minus the GMP % we last reported. "
              "GMP is unofficial._")
-    L.append("Source: NSE (prices), IPOWatch (GMP shown before listing)")
+    L.append("Source: NSE (prices). GMP is what we reported before listing: unofficial, not exchange or SEBI data.")
     notes = [n for r in results for n in r.notes]
     if notes:
         L += ["", "ℹ️ Data notes:"] + [f"• {n}" for n in notes]
@@ -353,7 +375,7 @@ def build_weekly_report(week_end: date, listed: list, ds: Optional[Dataset],
     if track:
         L += [track_block(track), ""]
     L += ["⚠️ _GMP is unofficial and can change before listing._",
-          f"Source: NSE (prices), {SOURCE_NAME} (GMP and dates)"]
+          f"Source: NSE (prices), {'IPOGyan (GMP, dates) and IPOWatch' if ds is not None and ds.gmp_source == 'IPOGyan' else SOURCE_NAME + ' (GMP and dates)'}"]
     return "\n".join(L) + "\n"
 
 
@@ -377,7 +399,8 @@ def build_caption(ds: Dataset, whatsapp: bool = False) -> str:
     d = ds.run_date.strftime("%d %b") if ds.run_date else ""
     b = "*" if whatsapp else ""
     head = f"{b}📊 IPO Watch · {d}{b}"
-    tail = "_Full numbers in the image. GMP is unofficial._" if whatsapp else "Full numbers in the image. GMP is unofficial."
+    note = "GMP is unofficial (IPOGyan), not advice." if ds.gmp_source == "IPOGyan" else "GMP is unofficial."
+    tail = f"_Full numbers in the image. {note}_" if whatsapp else f"Full numbers in the image. {note}"
     limit = WHATSAPP_CAPTION_LIMIT if whatsapp else CAPTION_LIMIT
     lines = []
     for ipo in rank_by_gmp(ds):

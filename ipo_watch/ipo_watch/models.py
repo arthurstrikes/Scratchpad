@@ -100,6 +100,7 @@ class IPO:
     # True when IPOWatch printed the status itself rather than us deriving it
     # from dates. An explicit status always wins.
     status_from_page: bool = False
+    gmp_as_of: Optional[date] = None          # day the GMP figure was last updated at its source
 
     # ---- enrichment, read from IPOWatch's own per-IPO pages (enrich.py) ----
     gmp_url: str = ""                         # the IPO's own GMP page

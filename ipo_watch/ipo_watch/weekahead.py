@@ -51,6 +51,7 @@ class WeekAhead:
     start: date
     end: date
     days: list = field(default_factory=list)
+    source: str = "IPOWatch"
 
     @property
     def title(self) -> str:
@@ -90,13 +91,13 @@ def week_ahead(ds: Dataset, today: date, closed=()) -> WeekAhead:
     for d in sorted(by_day):
         groups = [Group(k, sorted(by_day[d][k], key=lambda e: e.name)) for k in KIND_ORDER if k in by_day[d]]
         days.append(Day(d, groups, "Tomorrow" if d == start else ""))
-    return WeekAhead(start, end, days)
+    return WeekAhead(start, end, days, "IPOGyan · IPOWatch" if ds.gmp_source == "IPOGyan" else "IPOWatch")
 
 
 def week_text(wa: WeekAhead) -> str:
     """WhatsApp-ready block (bold with *stars*), kept under the caption limit."""
     head = f"*📅 WEEK AHEAD · {wa.title}*"
-    tail = "_Dates from IPOWatch (NSE's date wins for listings) and can change. Not investment advice._"
+    tail = f"_Dates from {wa.source} (NSE's date wins for listings) and can change. Not investment advice._"
     out, used, shown = [head, ""], len(head) + len(tail) + 4, 0
     for day in wa.days:
         title = day.date.strftime("%a %d %b") + (" (tomorrow)" if day.tag else "")
