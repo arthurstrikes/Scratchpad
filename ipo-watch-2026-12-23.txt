@@ -1,0 +1,82 @@
+*📊 DAILY MAINBOARD IPO WATCH*
+📅 23 Dec 2026 | 10:16 AM IST
+🔎 3 open (3 close tomorrow) · 1 upcoming · 1 awaiting listing · 1 above 25% GMP
+⏳ Subscription figures are from 22 Dec (IPOWatch has not refreshed since)
+
+*🟢 OPEN MAINBOARD IPOs*
+
+*SUPREET CHEMICALS*
+📅 22 Dec – 24 Dec | ⏰ Closes tomorrow
+💰 Price: ₹134–142 | Min ₹14,910 (105 shares)
+👥 Retail: 0.48x
+📊 Total: 0.76x
+🟢 GMP: ₹12 | *8.45%* (as of 22 Dec)
+📈 GMP trend: New (first GMP today)
+🗓️ Allotment: 28 Dec | Listing: 30 Dec
+
+*KRISHNA BUILDSPACE*
+📅 22 Dec – 24 Dec | ⏰ Closes tomorrow
+💰 Price: ₹129–136 | Min ₹14,960 (110 shares)
+👥 Retail: 0.51x
+📊 Total: 0.53x
+🟢 GMP: ₹7 | *5.15%* (as of 22 Dec)
+📈 GMP trend: New (first GMP today)
+🗓️ Allotment: 28 Dec | Listing: 30 Dec
+
+*SAGAR DEFENCE ENGINEERING*
+📅 22 Dec – 24 Dec | ⏰ Closes tomorrow
+💰 Price: ₹93–98 | Min ₹14,994 (153 shares)
+👥 Retail: 0.4x
+📊 Total: 0.1x
+🟢 GMP: ₹4 | *4.08%* (as of 22 Dec)
+📈 GMP trend: New (first GMP today)
+🗓️ Allotment: 28 Dec | Listing: 30 Dec
+
+*🔵 UPCOMING MAINBOARD IPOs*
+
+*TRANSLINE TECHNOLOGIES*
+📅 28 Dec – 30 Dec
+💰 Price: Not updated
+🟢 GMP: ₹0 | *Not verified* (as of 20 Dec)
+📈 GMP trend: New (first GMP today)
+🗓️ Allotment: 31 Dec | Listing: 04 Jan
+
+*🕓 CLOSED, AWAITING LISTING* (GMP above 25%)
+
+*🔥 ANJALI LABTECH*
+📅 Closed 22 Dec | 💰 Issue price: ₹512–539
+👥 Final subscription: Retail 25.2x | Total 103.27x
+🟢 GMP: ₹275 | *51%* (as of 22 Dec)
+🗓️ Allotment: 23 Dec | Listing: 28 Dec
+
+*🏆 CURRENT GMP RANKING*
+
+1. Supreet Chemicals — *8.45%* (₹12) 🟢
+2. Krishna Buildspace — *5.15%* (₹7) 🟢
+3. Sagar Defence Engineering — *4.08%* (₹4) 🟢
+4. Transline Technologies — *Not verified* (₹0) 🔵
+
+🔥 Highest GMP: Supreet Chemicals — 8.45%
+👥 Highest Retail Subscription: Krishna Buildspace — 0.51x
+📊 Highest Total Subscription: Supreet Chemicals — 0.76x
+
+*📊 GMP TRACK RECORD · LAST 25 LISTINGS*
+
+📈 Average listing gain: *+12.4%*
+✅ Opened above issue price: *18 of 25*
+🕘 Average first day (open to close): *+2.9%*
+🎯 GMP accuracy: listed within 10 points of GMP in *22 of 24* (average miss 5.1 pts; GMP was too high in 12)
+_Listing gain = issue price to first-day open, from NSE._
+
+📌 _GMP = Grey Market Premium_
+📈 _GMP % calculated on upper price band_
+🔥 _Flag = GMP above 25%_
+👥 _▲/▼ on subscription = change since our previous update._
+⚠️ _GMP is unofficial and can change before listing._
+⚠️ _GMP is unofficial grey-market talk, typed in by hand at IPOGyan. It is not exchange or SEBI data, we cannot verify it, and SEBI has asked regulated firms not to publish it. Not investment advice._
+Source: IPOGyan (IPO list, GMP, dates) · IPOWatch (subscription)
+🕒 Subscription data: 22 Dec 2026 | GMP updated: 20 Dec to 22 Dec
+
+ℹ️ Data notes:
+• Transline Technologies: GMP present but no upper price band - GMP % not verifiable
+• Neptune Holidays: could not confirm Mainboard vs SME - excluded
