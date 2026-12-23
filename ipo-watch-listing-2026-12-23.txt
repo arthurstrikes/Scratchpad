@@ -1,0 +1,17 @@
+*🏁 LISTING DAY SCORECARD*
+📅 23 Dec 2026 | NSE
+
+*SILLVERTON INDUSTRIES* (NSE: SILLVERTON)
+💰 Issue ₹72 → Listed ₹71 | *-1.39%*
+📈 Day 1: Open ₹71 → Close ₹73.39 | *+3.37%*
+📊 Close vs issue: +1.93%
+🎯 GMP said ₹6 (8.33%) | Gap -9.72 pts
+
+*SVATANTRA MICROFIN* (NSE: SVATANTRA)
+💰 Issue ₹110 → Listed ₹112 | *+1.82%*
+📈 Day 1: Open ₹112 → Close ₹112.45 | *+0.40%*
+📊 Close vs issue: +2.23%
+🎯 GMP said ₹1 (0.91%) | Gap +0.91 pts
+
+_Issue = NSE base price. Listing gain = issue to first-day open. Day 1 = first-day open to close. Gap = listing gain minus the GMP % we last reported. GMP is unofficial._
+Source: NSE (prices). GMP is what we reported before listing: unofficial, not exchange or SEBI data.
