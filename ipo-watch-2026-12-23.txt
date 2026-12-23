@@ -1,40 +1,39 @@
 *📊 DAILY MAINBOARD IPO WATCH*
-📅 23 Dec 2026 | 10:18 AM IST
+📅 23 Dec 2026 | 5:26 PM IST
 🔎 3 open (3 close tomorrow) · 3 upcoming · 1 awaiting listing · 1 above 25% GMP
-⏳ Subscription figures are from 22 Dec (IPOWatch has not refreshed since)
 
 *🟢 OPEN MAINBOARD IPOs*
 
 *SUPREET CHEMICALS*
 📅 22 Dec – 24 Dec | ⏰ Closes tomorrow
 💰 Price: ₹134–142 | Min ₹14,910 (105 shares)
-👥 Retail: 0.48x
-📊 Total: 0.76x
-🟢 GMP: ₹12 | *8.45%* (as of 22 Dec)
+👥 Retail: 1.89x
+📊 Total: 2.43x
+🟢 GMP: ₹13 | *9.15%*
 🗓️ Allotment: 28 Dec | Listing: 30 Dec
 
 *KRISHNA BUILDSPACE*
 📅 22 Dec – 24 Dec | ⏰ Closes tomorrow
 💰 Price: ₹129–136 | Min ₹14,960 (110 shares)
-👥 Retail: 0.51x
-📊 Total: 0.53x
-🟢 GMP: ₹7 | *5.15%* (as of 22 Dec)
+👥 Retail: 1.17x
+📊 Total: 1x
+🟢 GMP: ₹7 | *5.15%*
 🗓️ Allotment: 28 Dec | Listing: 30 Dec
 
 *SAGAR DEFENCE ENGINEERING*
 📅 22 Dec – 24 Dec | ⏰ Closes tomorrow
 💰 Price: ₹93–98 | Min ₹14,994 (153 shares)
-👥 Retail: 0.4x
-📊 Total: 0.1x
-🟢 GMP: ₹4 | *4.08%* (as of 22 Dec)
+👥 Retail: 0.94x
+📊 Total: 0.25x
+🟢 GMP: ₹3 | *3.06%*
 🗓️ Allotment: 28 Dec | Listing: 30 Dec
 
 *🔵 UPCOMING MAINBOARD IPOs*
 
 *TRANSLINE TECHNOLOGIES*
 📅 28 Dec – 30 Dec
-💰 Price: ₹252–265
-🟢 GMP: ₹0 | *0.00%* (as of 20 Dec)
+💰 Price: ₹252–265 | Min ₹14,840 (56 shares)
+🟢 GMP: ₹18 | *6.79%*
 🗓️ Allotment: 31 Dec | Listing: 04 Jan
 
 *OSWAL CABLES*
@@ -57,16 +56,16 @@
 
 *🏆 CURRENT GMP RANKING*
 
-1. Supreet Chemicals — *8.45%* (₹12) 🟢
-2. Krishna Buildspace — *5.15%* (₹7) 🟢
-3. Sagar Defence Engineering — *4.08%* (₹4) 🟢
-4. Transline Technologies — *0.00%* (₹0) 🔵
+1. Supreet Chemicals — *9.15%* (₹13) 🟢
+2. Transline Technologies — *6.79%* (₹18) 🔵
+3. Krishna Buildspace — *5.15%* (₹7) 🟢
+4. Sagar Defence Engineering — *3.06%* (₹3) 🟢
 5. Oswal Cables — *Not updated* (Not updated) 🔵
 6. Shriram Food Industry — *Not updated* (Not updated) 🔵
 
-🔥 Highest GMP: Supreet Chemicals — 8.45%
-👥 Highest Retail Subscription: Krishna Buildspace — 0.51x
-📊 Highest Total Subscription: Supreet Chemicals — 0.76x
+🔥 Highest GMP: Supreet Chemicals — 9.15%
+👥 Highest Retail Subscription: Supreet Chemicals — 1.89x
+📊 Highest Total Subscription: Supreet Chemicals — 2.43x
 
 *📊 GMP TRACK RECORD · LAST 25 LISTINGS*
 
@@ -83,4 +82,4 @@ _Listing gain = issue price to first-day open, from NSE._
 ⚠️ _GMP is unofficial and can change before listing._
 ⚠️ _GMP is unofficial grey-market talk, typed in by hand at IPOGyan. It is not exchange or SEBI data, we cannot verify it, and SEBI has asked regulated firms not to publish it. Not investment advice._
 Source: IPOGyan (IPO list, GMP, dates) · IPOWatch (subscription)
-🕒 Subscription data: 22 Dec 2026 | GMP updated: 20 Dec to 22 Dec
+🕒 Subscription data: 23 Dec 2026 | GMP updated: 23 Dec
