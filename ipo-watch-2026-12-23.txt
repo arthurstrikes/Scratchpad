@@ -1,6 +1,6 @@
 *📊 DAILY MAINBOARD IPO WATCH*
-📅 23 Dec 2026 | 10:16 AM IST
-🔎 3 open (3 close tomorrow) · 1 upcoming · 1 awaiting listing · 1 above 25% GMP
+📅 23 Dec 2026 | 10:17 AM IST
+🔎 3 open (3 close tomorrow) · 3 upcoming · 1 awaiting listing · 1 above 25% GMP
 ⏳ Subscription figures are from 22 Dec (IPOWatch has not refreshed since)
 
 *🟢 OPEN MAINBOARD IPOs*
@@ -11,7 +11,6 @@
 👥 Retail: 0.48x
 📊 Total: 0.76x
 🟢 GMP: ₹12 | *8.45%* (as of 22 Dec)
-📈 GMP trend: New (first GMP today)
 🗓️ Allotment: 28 Dec | Listing: 30 Dec
 
 *KRISHNA BUILDSPACE*
@@ -20,7 +19,6 @@
 👥 Retail: 0.51x
 📊 Total: 0.53x
 🟢 GMP: ₹7 | *5.15%* (as of 22 Dec)
-📈 GMP trend: New (first GMP today)
 🗓️ Allotment: 28 Dec | Listing: 30 Dec
 
 *SAGAR DEFENCE ENGINEERING*
@@ -29,17 +27,25 @@
 👥 Retail: 0.4x
 📊 Total: 0.1x
 🟢 GMP: ₹4 | *4.08%* (as of 22 Dec)
-📈 GMP trend: New (first GMP today)
 🗓️ Allotment: 28 Dec | Listing: 30 Dec
 
 *🔵 UPCOMING MAINBOARD IPOs*
 
 *TRANSLINE TECHNOLOGIES*
 📅 28 Dec – 30 Dec
-💰 Price: Not updated
-🟢 GMP: ₹0 | *Not verified* (as of 20 Dec)
-📈 GMP trend: New (first GMP today)
+💰 Price: ₹252–265
+🟢 GMP: ₹0 | *0.00%* (as of 20 Dec)
 🗓️ Allotment: 31 Dec | Listing: 04 Jan
+
+*OSWAL CABLES*
+📅 28 Dec – 30 Dec
+💰 Price: ₹100–106
+🟢 GMP: Not updated | *Not updated*
+
+*SHRIRAM FOOD INDUSTRY*
+📅 28 Dec – 30 Dec
+💰 Price: ₹52–57
+🟢 GMP: Not updated | *Not updated*
 
 *🕓 CLOSED, AWAITING LISTING* (GMP above 25%)
 
@@ -54,7 +60,9 @@
 1. Supreet Chemicals — *8.45%* (₹12) 🟢
 2. Krishna Buildspace — *5.15%* (₹7) 🟢
 3. Sagar Defence Engineering — *4.08%* (₹4) 🟢
-4. Transline Technologies — *Not verified* (₹0) 🔵
+4. Transline Technologies — *0.00%* (₹0) 🔵
+5. Oswal Cables — *Not updated* (Not updated) 🔵
+6. Shriram Food Industry — *Not updated* (Not updated) 🔵
 
 🔥 Highest GMP: Supreet Chemicals — 8.45%
 👥 Highest Retail Subscription: Krishna Buildspace — 0.51x
@@ -78,5 +86,4 @@ Source: IPOGyan (IPO list, GMP, dates) · IPOWatch (subscription)
 🕒 Subscription data: 22 Dec 2026 | GMP updated: 20 Dec to 22 Dec
 
 ℹ️ Data notes:
-• Transline Technologies: GMP present but no upper price band - GMP % not verifiable
 • Neptune Holidays: could not confirm Mainboard vs SME - excluded
