@@ -1,0 +1,105 @@
+*📊 DAILY MAINBOARD IPO WATCH*
+📅 24 Dec 2026 | 5:26 PM IST
+🔎 3 open (3 close today) · 3 upcoming · 1 awaiting listing · 1 above 25% GMP
+
+*🟢 OPEN MAINBOARD IPOs*
+
+*SUPREET CHEMICALS*
+📅 22 Dec – 24 Dec | ⏰ Closes today
+💰 Price: ₹134–142 | Min ₹14,910 (105 shares)
+👥 Retail: 18.83x (▲ from 1.89x)
+📊 Total: 42.63x (▲ from 2.43x)
+🟢 GMP: ₹6 | *4.23%*
+📈 GMP trend: ▼ ₹7 vs yesterday (₹13 → ₹6)
+🗓️ Allotment: 28 Dec | Listing: 30 Dec
+
+*KRISHNA BUILDSPACE*
+📅 22 Dec – 24 Dec | ⏰ Closes today
+💰 Price: ₹129–136 | Min ₹14,960 (110 shares)
+👥 Retail: 7.62x (▲ from 1.17x)
+📊 Total: 6.5x (▲ from 1x)
+🟢 GMP: ₹5 | *3.68%*
+📈 GMP trend: ▼ ₹2 vs yesterday (₹7 → ₹5)
+🗓️ Allotment: 28 Dec | Listing: 30 Dec
+
+*SAGAR DEFENCE ENGINEERING*
+📅 22 Dec – 24 Dec | ⏰ Closes today
+💰 Price: ₹93–98 | Min ₹14,994 (153 shares)
+👥 Retail: 2.81x (▲ from 0.94x)
+📊 Total: 1.74x (▲ from 0.25x)
+🟢 GMP: ₹3 | *3.06%*
+📈 GMP trend: ▬ No change vs yesterday (₹3)
+🗓️ Allotment: 28 Dec | Listing: 30 Dec
+
+*🔵 UPCOMING MAINBOARD IPOs*
+
+*TRANSLINE TECHNOLOGIES*
+📅 28 Dec – 30 Dec
+💰 Price: ₹252–265 | Min ₹14,840 (56 shares)
+🟢 GMP: ₹18 | *6.79%*
+📈 GMP trend: ▬ No change vs yesterday (₹18)
+🗓️ Allotment: 31 Dec | Listing: 04 Jan
+
+*SHRIRAM FOOD INDUSTRY*
+📅 28 Dec – 30 Dec
+💰 Price: ₹52–57
+🟢 GMP: Not updated | *Not updated*
+📈 GMP trend: Not updated
+
+*OSWAL CABLES*
+📅 28 Dec – 30 Dec
+💰 Price: ₹100–106
+🟢 GMP: Not updated | *Not updated*
+📈 GMP trend: Not updated
+
+*🕓 CLOSED, AWAITING LISTING* (GMP above 25%)
+
+*🔥 ANJALI LABTECH*
+📅 Closed 22 Dec | 💰 Issue price: ₹512–539
+👥 Final subscription: Retail 25.2x | Total 103.27x
+🟢 GMP: ₹275 | *51%* (as of 22 Dec)
+🗓️ Allotment: 23 Dec | Listing: 28 Dec
+
+*🏁 RECENTLY LISTED*
+
+*SVATANTRA MICROFIN* - listed 23 Dec
+💰 Issue ₹110 → Listed ₹112 | *+1.82%*
+📈 Day 1 close ₹112.45 (+0.40% from open)
+🎯 GMP said ₹1 (0.91%) | Gap +0.91 pts
+
+*SILLVERTON INDUSTRIES* - listed 23 Dec
+💰 Issue ₹72 → Listed ₹71 | *-1.39%*
+📈 Day 1 close ₹73.39 (+3.37% from open)
+🎯 GMP said ₹6 (8.33%) | Gap -9.72 pts
+
+_Prices from NSE. Gap = actual listing gain minus the GMP % we last reported._
+
+*🏆 CURRENT GMP RANKING*
+
+1. Transline Technologies — *6.79%* (₹18) 🔵 ▬ ₹0
+2. Supreet Chemicals — *4.23%* (₹6) 🟢 ▼ ₹7
+3. Krishna Buildspace — *3.68%* (₹5) 🟢 ▼ ₹2
+4. Sagar Defence Engineering — *3.06%* (₹3) 🟢 ▬ ₹0
+5. Shriram Food Industry — *Not updated* (Not updated) 🔵
+6. Oswal Cables — *Not updated* (Not updated) 🔵
+
+🔥 Highest GMP: Transline Technologies — 6.79%
+👥 Highest Retail Subscription: Supreet Chemicals — 18.83x
+📊 Highest Total Subscription: Supreet Chemicals — 42.63x
+
+*📊 GMP TRACK RECORD · LAST 25 LISTINGS*
+
+📈 Average listing gain: *+9.6%*
+✅ Opened above issue price: *17 of 25*
+🕘 Average first day (open to close): *+3.7%*
+🎯 GMP accuracy: listed within 10 points of GMP in *23 of 25* (average miss 5.0 pts; GMP was too high in 12)
+_Listing gain = issue price to first-day open, from NSE._
+
+📌 _GMP = Grey Market Premium_
+📈 _GMP % calculated on upper price band_
+🔥 _Flag = GMP above 25%_
+👥 _▲/▼ on subscription = change since our previous update._
+⚠️ _GMP is unofficial and can change before listing._
+⚠️ _GMP is unofficial grey-market talk, typed in by hand at IPOGyan. It is not exchange or SEBI data, we cannot verify it, and SEBI has asked regulated firms not to publish it. Not investment advice._
+Source: IPOGyan (IPO list, GMP, dates) · IPOWatch (subscription)
+🕒 Subscription data: 24 Dec 2026 | GMP updated: 24 Dec
