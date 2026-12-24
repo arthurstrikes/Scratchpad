@@ -1,0 +1,29 @@
+*🏁 LISTING DAY SCORECARD*
+📅 24 Dec 2026 | NSE
+
+*APPL CONTAINERS* (NSE: APPLCONTNR)
+💰 Issue ₹819 → Listed ₹850 | *+3.79%*
+📈 Day 1: Open ₹850 → Close ₹974 | *+14.59%*
+📊 Close vs issue: +18.93%
+🎯 GMP said ₹26 (3.17%) | Gap +0.62 pts
+
+*CARLSBERG INDIA* (NSE: CARLINDIA)
+💰 Issue ₹425 → Listed ₹509 | *+19.76%*
+📈 Day 1: Open ₹509 → Close ₹503.80 | *-1.02%*
+📊 Close vs issue: +18.54%
+🎯 GMP said ₹90 (21.18%) | Gap -1.42 pts
+
+*HOTEL POLO TOWERS* (NSE: HOTELPOLO)
+💰 Issue ₹268 → Listed ₹240 | *-10.45%*
+📈 Day 1: Open ₹240 → Close ₹242 | *+0.83%*
+📊 Close vs issue: -9.70%
+🎯 GMP said ₹0 (0.00%) | Gap -10.45 pts
+
+*UJIN PHARMA* (NSE: UJINPHARMA)
+💰 Issue ₹153 → Listed ₹166 | *+8.50%*
+📈 Day 1: Open ₹166 → Close ₹166.86 | *+0.52%*
+📊 Close vs issue: +9.06%
+🎯 GMP said ₹5 (3.27%) | Gap +5.23 pts
+
+_Issue = NSE base price. Listing gain = issue to first-day open. Day 1 = first-day open to close. Gap = listing gain minus the GMP % we last reported. GMP is unofficial._
+Source: NSE (prices). GMP is what we reported before listing: unofficial, not exchange or SEBI data.
