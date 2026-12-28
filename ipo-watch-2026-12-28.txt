@@ -1,0 +1,71 @@
+*📊 DAILY MAINBOARD IPO WATCH*
+📅 28 Dec 2026 | 5:26 PM IST
+🔎 3 open · none upcoming · 1 awaiting listing · 1 above 25% GMP
+
+*🟢 OPEN MAINBOARD IPOs*
+
+*SHRIRAM FOOD INDUSTRY*
+📅 28 Dec – 30 Dec
+💰 Price: ₹52–57 | Min ₹14,820 (260 shares)
+👥 Retail: 0.48x
+📊 Total: 2.81x
+🟢 GMP: ₹5 | *8.77%*
+📈 GMP trend: ▲ ₹5 vs yesterday (₹0 → ₹5)
+🗓️ Allotment: 31 Dec | Listing: 01 Jan
+
+*OSWAL CABLES*
+📅 28 Dec – 30 Dec
+💰 Price: ₹100–106 | Min ₹14,946 (141 shares)
+👥 Retail: 0.56x
+📊 Total: 0.42x
+🟢 GMP: ₹6 | *5.66%*
+📈 GMP trend: ▲ ₹1 vs yesterday (₹5 → ₹6)
+🗓️ Allotment: 31 Dec | Listing: 04 Jan
+
+*TRANSLINE TECHNOLOGIES*
+📅 28 Dec – 30 Dec
+💰 Price: ₹252–265 | Min ₹14,840 (56 shares)
+👥 Retail: 0.63x
+📊 Total: 1.62x
+🟢 GMP: ₹10 | *3.77%*
+📈 GMP trend: ▼ ₹6 vs yesterday (₹16 → ₹10)
+🗓️ Allotment: 31 Dec | Listing: 04 Jan
+
+*🔵 UPCOMING MAINBOARD IPOs*
+
+No Mainboard IPOs are scheduled yet.
+
+*🕓 CLOSED, AWAITING LISTING* (GMP above 25%)
+
+*🔥 ANJALI LABTECH*
+📅 Closed 22 Dec | 💰 Issue price: ₹539
+👥 Final subscription: Retail Not updated | Total Not updated
+🟢 GMP: ₹264 | *49%* (as of 26 Dec)
+🗓️ Allotment: 23 Dec | Listing: 28 Dec
+
+*🏆 CURRENT GMP RANKING*
+
+1. Shriram Food Industry — *8.77%* (₹5) 🟢 ▲ ₹5
+2. Oswal Cables — *5.66%* (₹6) 🟢 ▲ ₹1
+3. Transline Technologies — *3.77%* (₹10) 🟢 ▼ ₹6
+
+🔥 Highest GMP: Shriram Food Industry — 8.77%
+👥 Highest Retail Subscription: Transline Technologies — 0.63x
+📊 Highest Total Subscription: Shriram Food Industry — 2.81x
+
+*📊 GMP TRACK RECORD · LAST 25 LISTINGS*
+
+📈 Average listing gain: *+6.5%*
+✅ Opened above issue price: *16 of 25*
+🕘 Average first day (open to close): *+2.9%*
+🎯 GMP accuracy: listed within 10 points of GMP in *23 of 25* (average miss 4.6 pts; GMP was too high in 13)
+_Listing gain = issue price to first-day open, from NSE._
+
+📌 _GMP = Grey Market Premium_
+📈 _GMP % calculated on upper price band_
+🔥 _Flag = GMP above 25%_
+👥 _▲/▼ on subscription = change since our previous update._
+⚠️ _GMP is unofficial and can change before listing._
+⚠️ _GMP is unofficial grey-market talk, typed in by hand at IPOGyan. It is not exchange or SEBI data, we cannot verify it, and SEBI has asked regulated firms not to publish it. Not investment advice._
+Source: IPOGyan (IPO list, GMP, dates) · IPOWatch (subscription)
+🕒 Subscription data: 28 Dec 2026 | GMP updated: 28 Dec
