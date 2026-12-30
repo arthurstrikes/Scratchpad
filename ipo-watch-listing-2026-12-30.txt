@@ -1,0 +1,23 @@
+*🏁 LISTING DAY SCORECARD*
+📅 30 Dec 2026 | NSE
+
+*KRISHNA BUILDSPACE* (NSE: KBUILD)
+💰 Issue ₹136 → Listed ₹138.99 | *+2.20%*
+📈 Day 1: Open ₹138.99 → Close ₹132.21 | *-4.88%*
+📊 Close vs issue: -2.79%
+🎯 GMP said ₹5 (3.68%) | Gap -1.48 pts
+
+*SAGAR DEFENCE ENGINEERING* (NSE: SDE)
+💰 Issue ₹98 → Listed ₹105 | *+7.14%*
+📈 Day 1: Open ₹105 → Close ₹97.11 | *-7.51%*
+📊 Close vs issue: -0.91%
+🎯 GMP said ₹3 (3.06%) | Gap +4.08 pts
+
+*SUPREET CHEMICALS* (NSE: SUPREET)
+💰 Issue ₹142 → Listed ₹153 | *+7.75%*
+📈 Day 1: Open ₹153 → Close ₹143.38 | *-6.29%*
+📊 Close vs issue: +0.97%
+🎯 GMP said ₹6 (4.23%) | Gap +3.52 pts
+
+_Issue = NSE base price. Listing gain = issue to first-day open. Day 1 = first-day open to close. Gap = listing gain minus the GMP % we last reported. GMP is unofficial._
+Source: NSE (prices). GMP is what we reported before listing: unofficial, not exchange or SEBI data.
