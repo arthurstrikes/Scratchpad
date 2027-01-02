@@ -12,6 +12,10 @@ is ever deleted, only marked done.
 
 Last updated: 7 Dec 2026. **Fresh session? Read section 0 first.**
 
+**2 Jan 2027 (owner's requests):** safety-net "healthy" line is now 40 s (was 45). The Sunday wrap trigger now re-arms itself first and
+sets the week's listing and closing reminders even if the wrap fails. The owner allowed IPO4u (ipo4u.in) as another source: NOT in use yet.
+The session's network blocks the site, its terms and robots.txt have not been read, and they must be checked before anything reads it.
+
 **23 Dec, evening:** the owner got the routine's report at 5:02 PM AND a second one from the safety net: the run took 53 s, under
 the old 55 s "healthy" line (the IPOGyan reader makes far fewer requests). Safety-net threshold now 45 s (trigger prompt updated).
 Sillverton and Svatantra scorecards sent; NSE's list matched.
