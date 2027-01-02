@@ -1,0 +1,50 @@
+*📊 DAILY MAINBOARD IPO WATCH*
+📅 02 Jan 2027 | 5:25 PM IST
+🔎 none open · none upcoming · none above 25% GMP
+
+*🟢 OPEN MAINBOARD IPOs*
+
+No Mainboard IPOs are open today.
+
+*🔵 UPCOMING MAINBOARD IPOs*
+
+No Mainboard IPOs are scheduled yet.
+
+*🏁 RECENTLY LISTED*
+
+*SUPREET CHEMICALS* - listed 30 Dec
+💰 Issue ₹142 → Listed ₹153 | *+7.75%*
+📈 Day 1 close ₹143.38 (-6.29% from open)
+🎯 GMP said ₹6 (4.23%) | Gap +3.52 pts
+
+*SAGAR DEFENCE ENGINEERING* - listed 30 Dec
+💰 Issue ₹98 → Listed ₹105 | *+7.14%*
+📈 Day 1 close ₹97.11 (-7.51% from open)
+🎯 GMP said ₹3 (3.06%) | Gap +4.08 pts
+
+*KRISHNA BUILDSPACE* - listed 30 Dec
+💰 Issue ₹136 → Listed ₹138.99 | *+2.20%*
+📈 Day 1 close ₹132.21 (-4.88% from open)
+🎯 GMP said ₹5 (3.68%) | Gap -1.48 pts
+
+_Prices from NSE. Gap = actual listing gain minus the GMP % we last reported._
+
+*🏆 CURRENT GMP RANKING*
+
+No IPOs to rank.
+
+*📊 GMP TRACK RECORD · LAST 25 LISTINGS*
+
+📈 Average listing gain: *+9.2%*
+✅ Opened above issue price: *18 of 25*
+🕘 Average first day (open to close): *+2.2%*
+🎯 GMP accuracy: listed within 10 points of GMP in *24 of 25* (average miss 3.9 pts; GMP was too high in 11)
+_Listing gain = issue price to first-day open, from NSE._
+
+📌 _GMP = Grey Market Premium_
+📈 _GMP % calculated on upper price band_
+🔥 _Flag = GMP above 25%_
+👥 _▲/▼ on subscription = change since our previous update._
+⚠️ _GMP is unofficial and can change before listing._
+⚠️ _GMP is unofficial grey-market talk, typed in by hand at IPOGyan. It is not exchange or SEBI data, we cannot verify it, and SEBI has asked regulated firms not to publish it. Not investment advice._
+Source: IPOGyan (IPO list, GMP, dates) · IPOWatch (subscription)
